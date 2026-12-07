@@ -1,0 +1,760 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NORPREG LLM klinisk ekstraksjon - skjema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "filtype": {
+      "const": "schema"
+    },
+    "format": {
+      "type": "string",
+      "const": "NORPREG LLM klinisk ekstraksjon"
+    },
+    "versjon": {
+      "type": "string"
+    },
+    "språk": {
+      "type": "string",
+      "const": "nb-NO"
+    },
+    "kilder_i_repo": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "kodeverdier_rammeverk": {
+      "type": "string",
+      "description": "Navngivning følger norpreg/Dataclasses/EPJ/DIPS/InnrapporteringDataclass.py: Code(v,dn,term), CodeValue(magnitude,unit), CodeValueBoth(v,dn,term,magnitude,unit)",
+      "const": "InnrapporteringDataclass"
+    },
+    "pasientforløp": {
+      "$ref": "#/$defs/Pasientforlop"
+    }
+  },
+  "required": [
+    "filtype",
+    "format",
+    "versjon",
+    "språk",
+    "pasientforløp"
+  ],
+  "$defs": {
+    "Code": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "type": ["string", "null"],
+          "description": "Kode"
+        },
+        "dn": {
+          "type": ["string", "null"],
+          "description": "Vist verdi / tekst"
+        },
+        "term": {
+          "type": ["string", "null"],
+          "description": "Terminologi / kodeverk"
+        }
+      }
+    },
+    "CodeJaNei": {
+      "allOf": [
+        {"$ref": "#/$defs/Code"},
+        {
+          "type": "object",
+          "properties": {
+            "dn": {"enum": ["Ja", "Nei", null]}
+          }
+        }
+      ]
+    },
+    "CodeJaNeiUsikker": {
+      "allOf": [
+        {"$ref": "#/$defs/Code"},
+        {
+          "type": "object",
+          "properties": {
+            "dn": {"enum": ["Ja", "Nei", "Usikker", null]}
+          }
+        }
+      ]
+    },
+    "CodeForlopstype": {
+      "allOf": [
+        {"$ref": "#/$defs/Code"},
+        {
+          "type": "object",
+          "properties": {
+            "dn": {
+              "enum": [
+                "Barnekreft", "Benmargs- og blodkreft", "Brystkreft", "Gynekologisk kreft",
+                "Hjernesvulst", "Hode- og halskreft", "Hudkreft", "Kreft i endokrine kjertler",
+                "Kreft i fordøyelsessystemet", "Kreft i mannlige kjønnsorganer", "Kreft i nyre og urinveier",
+                "Lungekreft", "Lymfom", "Nevroendokrin kreft", "Sarkom",
+                "Svulst av ukjent opprinnelse / Annen kreft", "Ørekreft", null
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "CodeKroppsside": {
+      "allOf": [
+        {"$ref": "#/$defs/Code"},
+        {
+          "type": "object",
+          "properties": {
+            "dn": {"enum": ["Høyre", "Venstre", "Høyre og venstre", "Midtlinje", "Ukjent", null]}
+          }
+        }
+      ]
+    },
+    "CodeUtredningsmetodeMetastase": {
+      "allOf": [
+        {"$ref": "#/$defs/Code"},
+        {
+          "type": "object",
+          "properties": {
+            "dn": {"enum": ["Biopsi", "Annet", "Bildediagnostikk", "Cytologi", "Fjerning av SN", "Reseksjon", "Ukjent", "PET", null]}
+          }
+        }
+      ]
+    },
+    "CodeModalitet": {
+      "allOf": [
+        {"$ref": "#/$defs/Code"},
+        {
+          "type": "object",
+          "properties": {
+            "dn": {"enum": ["Røntgen", "MR", "CT", "PET", "Ultralyd", "Skjelettscintigrafi", null]}
+          }
+        }
+      ]
+    },
+    "CodeBehandlingsintensjon": {
+      "allOf": [
+        {"$ref": "#/$defs/Code"},
+        {
+          "type": "object",
+          "properties": {
+            "dn": {"enum": ["Kurativt", "Ikke kurativt (livsforlengende)", "Ikke kurativt (symptomlindrende)", "Ikke kurativt (lokalkontroll)", null]}
+          }
+        }
+      ]
+    },
+    "CodeBehandlingskategoriKirurgi": {
+      "allOf": [
+        {"$ref": "#/$defs/Code"},
+        {
+          "type": "object",
+          "properties": {
+            "dn": {"type": ["string", "null"], "description": "Ett eller flere av: Neoadjuvant, Konkomitant, Adjuvant"}
+          }
+        }
+      ]
+    },
+    "CodeStraleterapiType": {
+      "allOf": [
+        {"$ref": "#/$defs/Code"},
+        {
+          "type": "object",
+          "properties": {
+            "dn": {"enum": ["Foton", "Elektron", "Proton", "Karbon", "Brachyterapi", "Radioisotop", null]}
+          }
+        }
+      ]
+    },
+    "CodeRebestraling": {
+      "allOf": [
+        {"$ref": "#/$defs/Code"},
+        {
+          "type": "object",
+          "properties": {
+            "dn": {
+              "enum": [
+                "Rebestråling i overlappende volum (type I)",
+                "Rebestråling i samme organ med fare for økt toksisitet fra kumulative doser (type II)",
+                "Rebestråling i samme organ uten fare for økt toksisitet fra kumulative doser (rebestråling samme organ)",
+                "Rebestråling i ulikt organ (rebestråling)",
+                "Nei",
+                null
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "CodeOperasjonUtførtFor": {
+      "allOf": [
+        {"$ref": "#/$defs/Code"},
+        {
+          "type": "object",
+          "properties": {
+            "dn": {"enum": ["Primærtumor", "Lokalt residiv av primærtumor", "Metastase", "Komplikasjoner", "Annet", null]}
+          }
+        }
+      ]
+    },
+    "CodeMKBType": {
+      "allOf": [
+        {"$ref": "#/$defs/Code"},
+        {
+          "type": "object",
+          "properties": {
+            "dn": {"enum": ["Kjemoterapi", "Immunterapi", "Hormonell behandling", "Målrettet terapi (small molecules)", null]}
+          }
+        }
+      ]
+    },
+    "CodeSykdomsstatus": {
+      "allOf": [
+        {"$ref": "#/$defs/Code"},
+        {
+          "type": "object",
+          "properties": {
+            "dn": {"enum": ["Ikke aktuell", "Ingen tegn til sykdom", "Regresjon", "Stabil sykdom", "Progresjon", "Lokalt residiv", "Lokoregionalt residiv", "Biokjemisk residiv", null]}
+          }
+        }
+      ]
+    },
+    "CodeDatagrunnlagSykdomsstatus": {
+      "allOf": [
+        {"$ref": "#/$defs/Code"},
+        {
+          "type": "object",
+          "properties": {
+            "dn": {"enum": ["Klinisk undersøkelse", "Bildediagnostikk", "Patologi / Histologi", "Patologi/Histologi", "Biokjemi", "Annet", null]}
+          }
+        }
+      ]
+    },
+    "CodeCTCAEGrad": {
+      "allOf": [
+        {"$ref": "#/$defs/Code"},
+        {
+          "type": "object",
+          "properties": {
+            "dn": {"enum": ["0", "1", "2", "3", "4", "5", null]}
+          }
+        }
+      ]
+    },
+    "CodeValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "magnitude": {
+          "type": ["number", "null"],
+          "description": "Målt verdi"
+        },
+        "unit": {
+          "type": ["string", "null"],
+          "description": "Enhet"
+        }
+      }
+    },
+    "CodeValueBoth": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "type": ["string", "null"],
+          "description": "Kode"
+        },
+        "dn": {
+          "type": ["string", "null"],
+          "description": "Vist verdi / tekst"
+        },
+        "term": {
+          "type": ["string", "null"],
+          "description": "Terminologi / kodeverk"
+        },
+        "magnitude": {
+          "type": ["number", "null"],
+          "description": "Målt verdi"
+        },
+        "unit": {
+          "type": ["string", "null"],
+          "description": "Enhet"
+        }
+      }
+    },
+    "AnatomiskLokalisering": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lokalisering": {
+          "$ref": "#/$defs/Code"
+        },
+        "kroppsside": {
+          "$ref": "#/$defs/CodeKroppsside"
+        }
+      }
+    },
+    "MetsObjekt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "funn": {
+          "$ref": "#/$defs/CodeJaNei"
+        },
+        "utredningsmetoder": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CodeUtredningsmetodeMetastase"
+          }
+        },
+        "anatomiske_lokaliseringer": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AnatomiskLokalisering"
+          }
+        }
+      }
+    },
+    "Komorbiditet": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "grov_tilstand": {
+          "$ref": "#/$defs/Code"
+        },
+        "tilstand": {
+          "$ref": "#/$defs/Code"
+        }
+      }
+    },
+    "TidligereKreftdiagnose": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "diagnose": {
+          "$ref": "#/$defs/Code"
+        },
+        "dato_bekreftet": {
+          "type": ["string", "null"],
+          "format": "date"
+        }
+      }
+    },
+    "TidligereKreftbehandling": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "prosedyre": {
+          "$ref": "#/$defs/Code"
+        },
+        "behandlingsstart": {
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "behandlingsslutt": {
+          "type": ["string", "null"],
+          "format": "date"
+        }
+      }
+    },
+    "Biomarkor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rekvisisjonsnummer": {
+          "type": ["string", "null"]
+        },
+        "prøvedato": {
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "prøvemateriale_navn_id": {
+          "type": ["string", "null"]
+        },
+        "prøvetakingsmetode": {
+          "$ref": "#/$defs/Code"
+        },
+        "type_prøvemateriale": {
+          "$ref": "#/$defs/Code"
+        },
+        "analysenavn": {
+          "$ref": "#/$defs/Code"
+        },
+        "analyseverdi": {
+          "$ref": "#/$defs/CodeValueBoth"
+        }
+      }
+    },
+    "CTCAEScoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ctcae_v5_term": {
+          "$ref": "#/$defs/Code"
+        },
+        "ctcae_v5_grad": {
+          "$ref": "#/$defs/CodeCTCAEGrad"
+        }
+      }
+    },
+    "Radiologi": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "modalitet": {
+          "$ref": "#/$defs/CodeModalitet"
+        },
+        "protokoll_undersøkelsesnavn": {
+          "type": ["string", "null"]
+        },
+        "undersøkelsesdato": {
+          "type": ["string", "null"],
+          "format": "date"
+        }
+      }
+    },
+    "KliniskStudie": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "navn": {
+          "type": ["string", "null"]
+        },
+        "status": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "TreatmentRT": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "txrt_type": {
+          "$ref": "#/$defs/CodeStraleterapiType"
+        },
+        "txrt_first_fx_dt": {
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "txrt_last_fx_dt": {
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "txrt_summary_txt": {
+          "type": ["string", "null"]
+        },
+        "txrt_reirr": {
+          "$ref": "#/$defs/CodeRebestraling"
+        },
+        "txrt_comp": {
+          "$ref": "#/$defs/CodeJaNei"
+        }
+      }
+    },
+    "TreatmentSurgery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "txsurg_code": {
+          "$ref": "#/$defs/Code"
+        },
+        "txsurg_target": {
+          "$ref": "#/$defs/CodeOperasjonUtførtFor"
+        },
+        "txsurg_performed_dt": {
+          "type": ["string", "null"],
+          "format": "date"
+        }
+      }
+    },
+    "TreatmentMedicine": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "txmed_rx_name": {
+          "type": ["string", "null"]
+        },
+        "txmed_category": {
+          "$ref": "#/$defs/CodeMKBType"
+        },
+        "txmed_dose": {
+          "$ref": "#/$defs/CodeValue"
+        },
+        "txmed_start_dt": {
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "txmed_stop_dt": {
+          "type": ["string", "null"],
+          "format": "date"
+        }
+      }
+    },
+    "TreatmentSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "txsum_intention": {
+          "$ref": "#/$defs/CodeBehandlingsintensjon"
+        },
+        "txsum_category": {
+          "$ref": "#/$defs/CodeBehandlingskategoriKirurgi"
+        },
+        "txsum_description_txt": {
+          "type": ["string", "null"]
+        },
+        "surgeries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TreatmentSurgery"
+          }
+        },
+        "medicines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TreatmentMedicine"
+          }
+        },
+        "radiotherapy": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TreatmentRT"
+          }
+        }
+      }
+    },
+    "Oppfolgingsmelding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "registreringsdato_melding_sent": {
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "vitale_tegn": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vekt_kg": {
+              "$ref": "#/$defs/CodeValue"
+            },
+            "høyde_cm": {
+              "$ref": "#/$defs/CodeValue"
+            },
+            "dato_for_vekt_høyde": {
+              "type": ["string", "null"],
+              "format": "date"
+            }
+          }
+        },
+        "sykdomsstatus": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "$ref": "#/$defs/CodeSykdomsstatus"
+            },
+            "fjernmetastase": {
+              "$ref": "#/$defs/CodeJaNei"
+            },
+            "annet": {
+              "$ref": "#/$defs/CodeJaNei"
+            },
+            "annet_fritekst": {
+              "type": ["string", "null"]
+            },
+            "datagrunnlag": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CodeDatagrunnlagSykdomsstatus"
+              }
+            },
+            "metode_for_identifikasjon_fritekst": {
+              "type": ["string", "null"]
+            },
+            "dato_for_påvisning": {
+              "type": ["string", "null"],
+              "format": "date"
+            }
+          }
+        },
+        "ctcae_scoringer": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CTCAEScoring"
+          }
+        },
+        "biomarkører": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Biomarkor"
+          }
+        },
+        "bildediagnostiske_undersøkelser": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Radiologi"
+          }
+        },
+        "kliniske_studier": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/KliniskStudie"
+          }
+        }
+      }
+    },
+    "InnkomstOgUtredning": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "vitale_tegn": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vekt_kg": {
+              "$ref": "#/$defs/CodeValue"
+            },
+            "høyde_cm": {
+              "$ref": "#/$defs/CodeValue"
+            }
+          }
+        },
+        "sosialt": {
+          "type": "object"
+        },
+        "stimulantia": {
+          "type": "object"
+        },
+        "primærdiagnose": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "forløpstype": {
+              "$ref": "#/$defs/CodeForlopstype"
+            },
+            "problem_diagnosenavn": {
+              "$ref": "#/$defs/Code"
+            },
+            "anatomiske_lokaliseringer": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/AnatomiskLokalisering"
+              }
+            },
+            "metode_for_primærdiagnose": {
+              "$ref": "#/$defs/Code"
+            },
+            "morfologisk_diagnose": {
+              "type": ["string", "null"]
+            }
+          }
+        },
+        "staging": {
+          "type": "object"
+        },
+        "metastaser": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "regionale_lymfeknutemetastaser": {
+              "$ref": "#/$defs/MetsObjekt"
+            },
+            "fjernmetastaser": {
+              "$ref": "#/$defs/MetsObjekt"
+            }
+          }
+        },
+        "bildediagnostiske_undersøkelser": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Radiologi"
+          }
+        },
+        "aktuell_komorbiditet_av_betydning": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Komorbiditet"
+          }
+        },
+        "tidligere_kreft_og_kreftbehandling": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "har_hatt_kreft_tidligere": {
+              "$ref": "#/$defs/CodeJaNeiUsikker"
+            },
+            "tidligere_kreftdiagnoser": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TidligereKreftdiagnose"
+              }
+            },
+            "har_hatt_tidligere_kreftbehandling": {
+              "$ref": "#/$defs/CodeJaNeiUsikker"
+            },
+            "tidligere_kreftbehandlinger": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TidligereKreftbehandling"
+              }
+            }
+          }
+        },
+        "biomarkører": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Biomarkor"
+          }
+        },
+        "baseline_ctcae_scoringer": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CTCAEScoring"
+          }
+        },
+        "kliniske_studier": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/KliniskStudie"
+          }
+        }
+      }
+    },
+    "Pasientforlop": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "administrativt": {
+          "type": "object"
+        },
+        "innkomst_og_utredning": {
+          "$ref": "#/$defs/InnkomstOgUtredning"
+        },
+        "behandlingsoppsummering": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "behandlingsepisoder": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TreatmentSummary"
+              }
+            }
+          }
+        },
+        "oppfølgning": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "meldinger": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Oppfolgingsmelding"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

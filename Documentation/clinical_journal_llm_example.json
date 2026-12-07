@@ -1,0 +1,619 @@
+{
+  "filtype": "schema",
+  "format": "NORPREG LLM klinisk ekstraksjon",
+  "versjon": "2026-12-07",
+  "språk": "nb-NO",
+  "kilder_i_repo": [
+    "clinical_datamodel.md",
+    "Data/REDCap RT data dictionary.csv",
+    "Data/Terminologies/ICD10.csv",
+    "Data/Terminologies/meddra_v5.csv",
+    "Data/Terminologies/ncsp_2025.csv",
+    "Data/Terminologies/regionskoder_2025.csv"
+  ],
+  "kodeverdier_rammeverk": "InnrapporteringDataclass",
+  "pasientforløp": {
+    "administrativt": {
+      "fødselsnummer": "12078912345",
+      "kommunenummer": "1201",
+      "fødselsdato": "1989-07-12",
+      "registreringsdato": "2026-11-18",
+      "stråleterapisenter": "Haukeland universitetssykehus",
+      "kilde_for_melding": "Haukeland universitetssykehus",
+      "unik_skjema_identifikator": "NORPREG-2026-000123",
+      "innsender_brukeridentifikator": "HUS-ONKO-001"
+    },
+    "innkomst_og_utredning": {
+      "vitale_tegn": {
+        "vekt_kg": {
+          "magnitude": 78.0,
+          "unit": "kg"
+        },
+        "høyde_cm": {
+          "magnitude": 180.0,
+          "unit": "cm"
+        }
+      },
+      "sosialt": {
+        "høyeste_fullførte_utdanningsnivå": "Universitet / høyskole >= 4 år",
+        "arbeidsstatus": "I arbeid",
+        "samlivsstatus": "Gift / Registrert partner",
+        "samlivsform": "Samboer/lever i parforhold",
+        "ansvar_for_barn_under_18_år": "Ja",
+        "ansvar_for_egne_barn_eller_andre_over_18_år": "Nei"
+      },
+      "stimulantia": {
+        "røykestatus": "Tidligere bruker",
+        "røyk_samlet_pakkeår": 12.5,
+        "røykfri_tobakkstatus": "Aldri brukt",
+        "alkoholstatus": "Nåværende bruker",
+        "alkohol_typisk_bruk_enheter_per_uke": 4
+      },
+      "primærdiagnose": {
+        "forløpstype": {
+          "v": null,
+          "dn": "Brystkreft",
+          "term": null
+        },
+        "problem_diagnosenavn": {
+          "v": "C50.9",
+          "dn": "Ondartet svulst i bryst",
+          "term": "ICD10"
+        },
+        "anatomiske_lokaliseringer": [
+          {
+            "lokalisering": {
+              "v": null,
+              "dn": "Høyre mamma",
+              "term": null
+            },
+            "kroppsside": {
+              "v": null,
+              "dn": "Høyre",
+              "term": null
+            }
+          },
+          {
+            "lokalisering": {
+              "v": null,
+              "dn": "Aksille",
+              "term": null
+            },
+            "kroppsside": {
+              "v": null,
+              "dn": "Høyre",
+              "term": null
+            }
+          }
+        ],
+        "metode_for_primærdiagnose": {
+          "v": null,
+          "dn": "Histologisk",
+          "term": null
+        },
+        "morfologisk_diagnose": "Invasivt duktalt karsinom"
+      },
+      "staging": {
+        "tnm_versjon": "AJCC v8",
+        "klinisk_tnm": {
+          "T": "cT2",
+          "N": "cN1",
+          "M": "cM0",
+          "residiv_r": "Nei"
+        },
+        "patologisk_tnm": {
+          "T": "pT2",
+          "N": "pN1",
+          "M": "pM0",
+          "residiv_r": "Nei"
+        },
+        "annen_klassifisering": [
+          {
+            "type": "FIGO stadium",
+            "grad": "Ikke relevant"
+          }
+        ]
+      },
+      "metastaser": {
+        "regionale_lymfeknutemetastaser": {
+          "funn": {
+            "v": null,
+            "dn": "Ja",
+            "term": null
+          },
+          "utredningsmetoder": [
+            {
+              "v": null,
+              "dn": "Bildediagnostikk",
+              "term": null
+            },
+            {
+              "v": null,
+              "dn": "Biopsi",
+              "term": null
+            }
+          ],
+          "anatomiske_lokaliseringer": [
+            {
+              "lokalisering": {
+                "v": null,
+                "dn": "Aksillære lymfeknuter nivå I",
+                "term": null
+              },
+              "kroppsside": {
+                "v": null,
+                "dn": "Høyre",
+                "term": null
+              }
+            }
+          ]
+        },
+        "fjernmetastaser": {
+          "funn": {
+            "v": null,
+            "dn": "Ja",
+            "term": null
+          },
+          "utredningsmetoder": [
+            {
+              "v": null,
+              "dn": "PET",
+              "term": null
+            },
+            {
+              "v": null,
+              "dn": "Biopsi",
+              "term": null
+            }
+          ],
+          "anatomiske_lokaliseringer": [
+            {
+              "lokalisering": {
+                "v": null,
+                "dn": "Lever segment VI",
+                "term": null
+              },
+              "kroppsside": {
+                "v": null,
+                "dn": "Høyre",
+                "term": null
+              }
+            },
+            {
+              "lokalisering": {
+                "v": null,
+                "dn": "Th8 corpus",
+                "term": null
+              },
+              "kroppsside": {
+                "v": null,
+                "dn": "Midtlinje",
+                "term": null
+              }
+            }
+          ]
+        }
+      },
+      "bildediagnostiske_undersøkelser": [
+        {
+          "modalitet": {
+            "v": null,
+            "dn": "MR",
+            "term": null
+          },
+          "protokoll_undersøkelsesnavn": "MR mamma",
+          "undersøkelsesdato": "2026-09-25"
+        },
+        {
+          "modalitet": {
+            "v": null,
+            "dn": "PET",
+            "term": null
+          },
+          "protokoll_undersøkelsesnavn": "FDG PET/CT helkropp",
+          "undersøkelsesdato": "2026-10-01"
+        },
+        {
+          "modalitet": {
+            "v": null,
+            "dn": "CT",
+            "term": null
+          },
+          "protokoll_undersøkelsesnavn": "CT thorax/abdomen/bekken",
+          "undersøkelsesdato": "2026-10-03"
+        }
+      ],
+      "aktuell_komorbiditet_av_betydning": [
+        {
+          "grov_tilstand": {
+            "v": null,
+            "dn": "Hjerte- og karsykdom",
+            "term": null
+          },
+          "tilstand": {
+            "v": "I25.3",
+            "dn": "Hjerteaneurisme",
+            "term": "ICD10"
+          }
+        },
+        {
+          "grov_tilstand": {
+            "v": null,
+            "dn": "Endokrin sykdom",
+            "term": null
+          },
+          "tilstand": {
+            "v": "E11.9",
+            "dn": "Diabetes mellitus type 2 uten komplikasjoner",
+            "term": "ICD10"
+          }
+        }
+      ],
+      "tidligere_kreft_og_kreftbehandling": {
+        "har_hatt_kreft_tidligere": {
+          "v": null,
+          "dn": "Ja",
+          "term": null
+        },
+        "tidligere_kreftdiagnoser": [
+          {
+            "diagnose": {
+              "v": "C76.3",
+              "dn": "Ondartet svulst i bekken",
+              "term": "ICD10"
+            },
+            "dato_bekreftet": "2018-05-10"
+          }
+        ],
+        "har_hatt_tidligere_kreftbehandling": {
+          "v": null,
+          "dn": "Ja",
+          "term": null
+        },
+        "tidligere_kreftbehandlinger": [
+          {
+            "prosedyre": {
+              "v": null,
+              "dn": "WEOA00 Ekstern stråleterapi, høyenergetisk (MV)",
+              "term": "NKPK"
+            },
+            "behandlingsstart": "2018-06-01",
+            "behandlingsslutt": "2018-07-20"
+          },
+          {
+            "prosedyre": {
+              "v": null,
+              "dn": "JAB10 Segmentektomi",
+              "term": "NCSP"
+            },
+            "behandlingsstart": "2018-08-03",
+            "behandlingsslutt": "2018-08-03"
+          }
+        ]
+      },
+      "biomarkører": [
+        {
+          "rekvisisjonsnummer": "REQ-2026-7712",
+          "prøvedato": "2026-10-02",
+          "prøvemateriale_navn_id": "1-HØ",
+          "prøvetakingsmetode": {
+            "v": null,
+            "dn": "Kirurgisk biopsi av mamma",
+            "term": null
+          },
+          "type_prøvemateriale": {
+            "v": null,
+            "dn": "Vev",
+            "term": null
+          },
+          "analysenavn": {
+            "v": null,
+            "dn": "ER",
+            "term": null
+          },
+          "analyseverdi": {
+            "v": null,
+            "dn": "Positiv",
+            "term": null,
+            "magnitude": null,
+            "unit": null
+          }
+        },
+        {
+          "rekvisisjonsnummer": "REQ-2026-7712",
+          "prøvedato": "2026-10-02",
+          "prøvemateriale_navn_id": "2-HØ",
+          "prøvetakingsmetode": {
+            "v": null,
+            "dn": "Kirurgisk biopsi av mamma",
+            "term": null
+          },
+          "type_prøvemateriale": {
+            "v": null,
+            "dn": "Vev",
+            "term": null
+          },
+          "analysenavn": {
+            "v": null,
+            "dn": "HER2",
+            "term": null
+          },
+          "analyseverdi": {
+            "v": null,
+            "dn": "Negativ",
+            "term": null,
+            "magnitude": null,
+            "unit": null
+          }
+        }
+      ],
+      "baseline_ctcae_scoringer": [
+        {
+          "ctcae_v5_term": {
+            "v": null,
+            "dn": "Xerostomia",
+            "term": "MedDRA"
+          },
+          "ctcae_v5_grad": {
+            "v": null,
+            "dn": "1",
+            "term": null
+          }
+        },
+        {
+          "ctcae_v5_term": {
+            "v": null,
+            "dn": "Fatigue",
+            "term": "MedDRA"
+          },
+          "ctcae_v5_grad": {
+            "v": null,
+            "dn": "2",
+            "term": null
+          }
+        }
+      ],
+      "kliniske_studier": [
+        {
+          "navn": "PROGLIO",
+          "status": "Vurdert for inklusjon"
+        },
+        {
+          "navn": "NOR-BREAST-RT",
+          "status": "Inkludert"
+        }
+      ]
+    },
+    "behandlingsoppsummering": {
+      "behandlingsepisoder": [
+        {
+          "txsum_intention": {
+            "v": null,
+            "dn": "Kurativt",
+            "term": null
+          },
+          "txsum_category": {
+            "v": null,
+            "dn": "Neoadjuvant, Konkomitant",
+            "term": null
+          },
+          "txsum_description_txt": "BEH-001",
+          "surgeries": [
+            {
+              "txsurg_code": {
+                "v": "ABC12",
+                "dn": "Eksempelprosedyre",
+                "term": "NCSP"
+              },
+              "txsurg_target": {
+                "v": null,
+                "dn": "Primærtumor",
+                "term": null
+              },
+              "txsurg_performed_dt": "2026-10-20"
+            }
+          ],
+          "medicines": [
+            {
+              "txmed_rx_name": "Capromab pendetid",
+              "txmed_category": {
+                "v": null,
+                "dn": "Målrettet terapi (small molecules)",
+                "term": null
+              },
+              "txmed_dose": {
+                "magnitude": null,
+                "unit": "µl"
+              },
+              "txmed_start_dt": "2026-10-01",
+              "txmed_stop_dt": "2026-12-01"
+            },
+            {
+              "txmed_rx_name": "Paclitaxel",
+              "txmed_category": {
+                "v": null,
+                "dn": "Kjemoterapi",
+                "term": null
+              },
+              "txmed_dose": {
+                "magnitude": null,
+                "unit": "mg"
+              },
+              "txmed_start_dt": "2026-08-15",
+              "txmed_stop_dt": "2026-10-01"
+            }
+          ],
+          "radiotherapy": [
+            {
+              "txrt_type": {
+                "v": null,
+                "dn": "Foton",
+                "term": null
+              },
+              "txrt_first_fx_dt": "2026-11-01",
+              "txrt_last_fx_dt": "2026-12-15",
+              "txrt_summary_txt": "VMAT/SIB 32 fr, 6 fr/u, 68/60/50 Gy",
+              "txrt_reirr": {
+                "v": null,
+                "dn": "Nei",
+                "term": null
+              },
+              "txrt_comp": {
+                "v": null,
+                "dn": "Ja",
+                "term": null
+              }
+            },
+            {
+              "txrt_type": {
+                "v": null,
+                "dn": "Proton",
+                "term": null
+              },
+              "txrt_first_fx_dt": "2027-01-10",
+              "txrt_last_fx_dt": "2027-02-20",
+              "txrt_summary_txt": "PBS 25 fr, 2 Gy/fr",
+              "txrt_reirr": {
+                "v": null,
+                "dn": "Rebestråling i overlappende volum (type I)",
+                "term": null
+              },
+              "txrt_comp": {
+                "v": null,
+                "dn": "Ja",
+                "term": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "oppfølgning": {
+      "meldinger": [
+        {
+          "registreringsdato_melding_sent": "2027-03-15",
+          "vitale_tegn": {
+            "vekt_kg": {
+              "magnitude": 74.2,
+              "unit": "kg"
+            },
+            "høyde_cm": {
+              "magnitude": 180.0,
+              "unit": "cm"
+            },
+            "dato_for_vekt_høyde": "2027-03-14"
+          },
+          "sykdomsstatus": {
+            "status": {
+              "v": null,
+              "dn": "Stabil sykdom",
+              "term": null
+            },
+            "fjernmetastase": {
+              "v": null,
+              "dn": "Ja",
+              "term": null
+            },
+            "annet": {
+              "v": null,
+              "dn": "Nei",
+              "term": null
+            },
+            "annet_fritekst": null,
+            "datagrunnlag": [
+              {
+                "v": null,
+                "dn": "Klinisk undersøkelse",
+                "term": null
+              },
+              {
+                "v": null,
+                "dn": "Bildediagnostikk",
+                "term": null
+              },
+              {
+                "v": null,
+                "dn": "Biokjemi",
+                "term": null
+              }
+            ],
+            "metode_for_identifikasjon_fritekst": "PET/CT med sammenligning mot baseline",
+            "dato_for_påvisning": "2027-03-10"
+          },
+          "ctcae_scoringer": [
+            {
+              "ctcae_v5_term": {
+                "v": null,
+                "dn": "Nausea",
+                "term": "MedDRA"
+              },
+              "ctcae_v5_grad": {
+                "v": null,
+                "dn": "1",
+                "term": null
+              }
+            },
+            {
+              "ctcae_v5_term": {
+                "v": null,
+                "dn": "Peripheral sensory neuropathy",
+                "term": "MedDRA"
+              },
+              "ctcae_v5_grad": {
+                "v": null,
+                "dn": "2",
+                "term": null
+              }
+            }
+          ],
+          "biomarkører": [
+            {
+              "rekvisisjonsnummer": null,
+              "prøvedato": "2027-03-09",
+              "prøvemateriale_navn_id": null,
+              "prøvetakingsmetode": {
+                "v": null,
+                "dn": null,
+                "term": null
+              },
+              "type_prøvemateriale": {
+                "v": null,
+                "dn": null,
+                "term": null
+              },
+              "analysenavn": {
+                "v": null,
+                "dn": "CA 15-3",
+                "term": null
+              },
+              "analyseverdi": {
+                "v": null,
+                "dn": "28",
+                "term": null,
+                "magnitude": null,
+                "unit": null
+              }
+            }
+          ],
+          "bildediagnostiske_undersøkelser": [
+            {
+              "modalitet": {
+                "v": null,
+                "dn": "CT",
+                "term": null
+              },
+              "protokoll_undersøkelsesnavn": "CT thorax/abdomen",
+              "undersøkelsesdato": "2027-03-08"
+            }
+          ],
+          "kliniske_studier": [
+            {
+              "navn": "NOR-BREAST-RT",
+              "status": "Aktiv oppfølging"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
