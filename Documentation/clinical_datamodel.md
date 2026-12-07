@@ -9,7 +9,7 @@ Output i repo:
 
 Kilder i repo:
 - [clinical_datamodel.md](clinical_datamodel.md)
-- [REDCap RT data dictionary.csv](REDCap%20RT%20data%20dictionary.csv)
+- [Terminologies/REDCap RT data dictionary.csv](Terminologies/REDCap%20RT%20data%20dictionary.csv)
 - [Terminologies/ICD10.csv](Terminologies/ICD10.csv)
 - [Terminologies/meddra_v5.csv](Terminologies/meddra_v5.csv)
 - [Terminologies/ncsp_2025.csv](Terminologies/ncsp_2025.csv)
