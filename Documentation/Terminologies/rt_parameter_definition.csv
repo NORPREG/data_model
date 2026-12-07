@@ -1,0 +1,83 @@
+﻿parameter_name;unit;value_kind;allowed_context;description;dicom_tag;terminology;allowed
+plan_name;;text;rtplan;Plannavn (label) som angitt hos OIS;(300A,0002);;
+plan_number_parsed;;text;rtplan;Plannummer, NN eller NN.M, som tolket fra OIS. Angir behandlingsserie.replan;(300A,0002);;
+plan_name_parsed;;text;rtplan;Plannavn uten plannummer;(300A,0002);;
+total_dose_planned;Gy;scalar;rtplan;Planlagt dose i denne behandlingsplanen. Hentet fra RT Plan;(300A,0026);;
+fxs_planned_count;;scalar;rtplan;Planlagt antall fraksjoner;(300A,0078);;
+tps_manufacturer;;text;rtplan;Leverandør av programvare for behandlingsplan (TPS, Treatment Planning System);(0008,0070);;
+tps_software_name;;text;rtplan;Navn på programvare for behandlingsplan (TPS, Treatment Planning System);(0008,1090);;
+tps_software_version;;text;rtplan;Versjon av programvare for behandlingsplan (TPS, Treatment Planning System). Kommaseparert liste dersom det finnes flere;(0018,1020);;
+plan_complexity;;scalar;rtplan;Young’s plankompleksitet, beregnet ved jevn vekting i X- og Y- planet (c1=c2=1). MU-vektet sum av hver beams kompleksitet, som igjen er en MU-vektet sum av kontrollpunktenes kompleksitet;;;
+series_description;;text;plan_ct;Seriebeskrivelsen til plan CT settet;(0008,103E);;
+study_description;;text;plan_ct;Studiebeskrivelsen til plan CT settet;(0008,1030);;
+number_of_images;;scalar;plan_ct;Antall bilder i plan CT settet;;;
+slice_thickness;mm;scalar;plan_ct;Snittykkelse i plan CT settet;(0018,0050);;
+image_position_patient;mm;vector3;plan_ct;(x,y,z) posisjonen til øverste venstre hjørnet i bildeserien;(0020,0032);;
+manufacturer;;text;plan_ct;Leverandør av CT;(0008,0070);;
+model_name;;text;plan_ct;Modellnavn på CT;(0008,1090);;
+station_name;;text;plan_ct;Stasjonsnavn / lokalt navn på CT;(0008,1010);;
+patient_orientation;;code;plan_ct;Pasientens leie;(0018,5100);;HFP,HFS,HFDR,HFDL,FFDR,FFDL,FFP,FFS,LFP,LFS,RFP,RFS,AFDR,AFDL,PFDR,PFDL
+dose_summation_type;;code;rtdose;Hvordan dosen er summert;(3004,000A);;PLAN,MULTI_PLAN,PLAN_OVERVIEW,FRACTION,BEAM,BRACHY,FRACTION_SESSION,BEAM_SESSION,BRACHY_SESSION,CONTROL_POINT,RECORD
+normalization_point;;vector3;rtdose;Normaliseringspunktet for dosen;(3004,0008);;
+spatial_transform;;code;rtdose;Bruk av romlig transformasjon (se RTDose.reg_id);(3004,0005);;NONE,RIGID,NON_RIGID
+dose_type;;code;rtdose;Dosetype (f.eks. biologisk effekt);(3004,0004);;PHYSICAL,EFFECTIVE,ERROR
+dose_grid_resolution;mm;vector3;rtdose;Doseoppløsning (*PixelSpacing, SliceThickness);(0018,0050), (0028,0030);;
+heterogeneity_correction;;text;rtdose;Heterogeneitetskorreksjon for vev for doseberegning. Kommaseparert liste over ulike valg som er gjort;(3004,0014);;
+fx_group_number;;scalar;beam;Gruppenummeret til fraksjonen;(300A,0071);;
+fx_group_beam_count;;scalar;beam;Antall felt i denne fraksjonsgruppen;(300A,0080);;
+fx_count;;scalar;beam;Totalt antall fraksjoner i fraksjonsgruppen;(300A,0078);;
+energy;MV;stats;beam;Minste / største energi for strålefeltet. Enheten avhenger av strålingstypen;(300A,0114);;
+field_area;cm^2;stats;beam;Statistikk for feltareal;;;
+field_perimeter;cm;stats;beam;Statistikk for feltomkrets;;;
+cp_complexity;;stats;beam;Statistikk for Young’s feltkompleksitet, beregnet ved jevn vekting i X- og Y- planet (c1=c2=1) over alle kontrollpunktene;;;
+cp_mu;MU;stats;beam;Statistikk for MU over alle kontrollpunktene;;;
+cp_count;;scalar;beam;Antall kontrollpunkter for dette feltet;(300A,0111);;
+isocenter;cm;vector3;beam;Isosenterposisjon i x,y,z;(300A,012C);;
+tx_modality;;code;beam;Behandlingsmodalitet tolket fra radiation_type: Får 3D / arc modifikator dersom det er benyttet.;(300A,00C6);;PHOTON 3D,PHOTON Arc,ELECTRON 3D,ELECTRON Arc,NEUTRON 3D,NEUTRON Arc,PROTON 3D,PROTON Arc,ION 3D,ION Arc
+tx_machine;;text;beam;(Lokalt) navn på behandlingsapparat;(300A,00B2);;
+scan_mode;;code;beam;Hvordan strålen scannes under behandling.;(300A,0308);;NONE,UNIFORM,MODULATED,MODULATED_SPEC
+modulated_scan_mode_type;;code;beam;Definerer spesialisering av en modulert scan_mode;(300A,0309);;STATIONARY,LEAPING,LINEAR
+scan_spot_count;;scalar;beam;Hvor mange punkter som benyttes under spot scanning;(300A,0392);;
+beam_dose;Gy;scalar;beam;Planlagt dose for dette feltet;(300A,0088);;
+beam_dose_pt;Gy;scalar;beam;Dose til primært normeringsvolum for dette feltet;(300A,0082);;
+beam_mu;MU;scalar;beam;Antall Monitor Units (MUs) for dette feltet;(300A,0086);;
+beam_type;;code;beam;Bevegelsesmønster til feltet;(300A,00C4);;STATIC,DYNAMIC
+beam_complexity;;scalar;beam;Young's feltkompleksitet, beregnet ved jevn vekting i X- og Y- planet (c1=c2=1). MU-vektet sum av kontrollpunktenes kompleksitet;;;
+radiation_type;;code;beam;Strålingstype for dette feltet (uten 3D modifikator);(300A,00C6);;PHOTON,ELECTRON,NEUTRON,PROTON,ION
+collimator_rotation;deg;stats;beam;Statistikk for kollimatorrotasjon;(300A,0120);;
+couch_rotation;deg;stats;beam;Statistikk for bordrotasjon;(300A,0122);;
+gantry_rotation;deg;stats;beam;Statistikk for gantryrotasjon;(300A,011E);;
+ssd;mm;scalar;beam;Avstand mellom kilde og overflate. Dersom behandlingsmodalitetet er ARC, beregnes gjennomsnittet.;(300A,0130);;
+name;;text;dose_reference;Navn på normeringsvolum, fra Description taggen;(300A,0016);;
+volume_type;;code;dose_reference;Type av normeringsvolum (punkt, volum, koordinater, eller anatomisk sted);(300A,0014);;POINT,VOLUME,COORDINATES,SITE
+reference_type;;code;dose_reference;Kategori av normeringsvolum;(300A,0020);;TARGET,ORGAN_AT_RISK
+planned_dose;Gy;scalar;dose_reference;Planlagt dose til normeringsvolum;(300A,0026);;
+is_primary;;code;dose_reference;Er det primært normeringsvolum? Brukes til beregning av leverte doser;(300A,061B);;
+max_dose;Gy;scalar;dose_reference;Største tillatt dose til normeringsvolum;(300A,0023);;
+machine_name;;text;rtrecord;Lokalt definert navn på behandlingsapparat;(300A,00B2);;
+machine_model;;text;rtrecord;Modellnavn på behandlingsapparat;(0008,1090);;
+machine_manufacturer;;text;rtrecord;Leverandør av behandlingsapparat;(0008,0070);;
+dose_delivered;Gy;scalar;rtrecord;Levert dose for denne behandlingsfraksjonen. Summert BeamDose til primært normeringsvolum;(300A,0084);;
+number;;scalar;rtrecord;Fraksjonsnummer (økende per fraksjon);(300A,0022);;
+mu_delivered;MU;scalar;rtrecord;Antall Monitor Units (MU) levert for denne behandlingsfraksjonen. Summert for hvert kontrollpunt;(3008,0044);;
+mu_planned;MU;scalar;rtrecord;Antall Monitor Units (MU) planlagt for denne behandlingsfraksjonen. Summert for hvert kontrollpunt;(3008,0038);;
+time_delivered;s;scalar;rtrecord;Lengde i tid i sekunder for denne behandlingsfraksjonen. Summert fra tiden for hvert leverte felt;(3008,003B);;
+cumulative_dose_delivered;Gy;scalar;rtrecord;Kumulativ dose så langt for denne behandlingsplanen. Summert BeamDose til primært normeringsvolum i hver RT Record;;;
+termination_status;;code;rtrecord;Termineringsstatus for denne behandlingsfraksjonen;(3008,002A);;NORMAL,OPERATOR,MACHINE,UNKNOWN
+verification_status;;code;rtrecord;Verifikasjonsstatus for denne behandlingsfraksjonen;(3008,002C);;VERIFIED,VERIFIED_OVR,NON_VERIFIED
+volume;cc;scalar;structure;Strukturvolum som beregnet fra struktursettet;;;
+name_mapped;;text;structure;Standardisert / mappet navn på struktur. Her kommer nok litt endringer, f.eks. egne variabler for union, doseregioner, høyre/venstre etc. Behov for egen parsing per institusjon, men håper vi kan ligge tett opp mot KREMT-standarden;;;
+type;;code;structure;Strukturtype. Kun et fåtall av disse typene lagres, da kontrollstrukturer o.l. er uinteressant for registeret;(3006,00A4);;EXTERNAL,PTV,CTV,GTV,TREATED_VOLUME,IRRAD_VOLUME,OAR,BOLUS,AVOIDANCE,ORGAN,MARKER,REGISTRATION,ISOCENTER,CONTRAST_AGENT,CAVITY,BRACHY_CHANNEL,BRACHY_ACCESSORY,BRACHY_SRC_APP,BRACHY_CHNL_SHLD,SUPPORT,FIXATION,DOSE_REGION,CONTROL,DOSE_MEASUREMENT,uncategorized
+geom_calc_time;s;scalar;structure;Tid brukt på å beregne de ulike geometriske parameterne;;;
+delin_software;;text;structure;Programvare benyttet for automatisk inntegning. Kan hentes fra RT Struct tag, men må samle inn litt data før vi kan konkludere hva som kan brukes.;;;
+ptv_distance;cm;stats;structure;Statistikk for avstand mellom konturene for aktuell struktur og (union) PTV;;;
+surface_area;cm^2;scalar;structure;Overflatearealet til strukturen;;;
+cross_section;cm;stats;structure;Statistikk for tverrsnitt for aktuell struktur over alle snitt;;;
+centroid_isocenter_dist;cm;stats;structure;Statistikk for avstand mellom sentroide for aktuell struktur og isosenter (over alle felt);;;
+centroid;cm;vector3;structure;Sentroiden til aktuell struktur (x,y,z);;;
+spread_size;cm;vector3;structure;Størrelse på rektangulær prisme som dekker aktuell struktur (x,y,z);;;
+ptv_centroid_dist;cm;scalar;structure;Avstand mellom sentroider for aktuell struktur og (union) PTV;;;
+ptv_overlap;cc;scalar;structure;Volum for overlapp mellom aktuell struktur og (union) PTV;;;
+dose_stats;;stats;structure_dose;Dosestatistikk for aktuell struktur (hele DVH i Parquet-arkiv);;;
+dose_calc_time;s;scalar;structure_dose;Tid brukt på å beregne DVH;;;
+scaling_factor;;scalar;structure_dose;Skaleringsfaktor for levert DVH-dose. Alle DVH-er og doseverdier tilknyttet denne behandlingsplanen er skalert med denne faktoren.Så dersom planlagt dose er 10 Gy, men bare 5 Gy er levert, vil denne faktoren være 0.5 og dose/volum-verdiene vil reflektere dette.Den er beregnet som levert dose til primært normeringsvolum / planlagt dose til primært normeringsvolum;;;
