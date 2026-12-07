@@ -9,11 +9,11 @@ Output i repo:
 
 Kilder i repo:
 - [clinical_datamodel.md](clinical_datamodel.md)
-- [Data/REDCap RT data dictionary.csv](Data/REDCap%20RT%20data%20dictionary.csv)
-- [Data/Terminologies/ICD10.csv](Data/Terminologies/ICD10.csv)
-- [Data/Terminologies/meddra_v5.csv](Data/Terminologies/meddra_v5.csv)
-- [Data/Terminologies/ncsp_2025.csv](Data/Terminologies/ncsp_2025.csv)
-- [Data/Terminologies/regionskoder_2025.csv](Data/Terminologies/regionskoder_2025.csv)
+- [REDCap RT data dictionary.csv](REDCap%20RT%20data%20dictionary.csv)
+- [Terminologies/ICD10.csv](Terminologies/ICD10.csv)
+- [Terminologies/meddra_v5.csv](Terminologies/meddra_v5.csv)
+- [Terminologies/ncsp_2025.csv](Terminologies/ncsp_2025.csv)
+- [Terminologies/regionskoder_2025.csv](Terminologies/regionskoder_2025.csv)
 
 ## Innkomst og utredning
 | Kategori | Parameternavn | Eksempel | Verdisett | Type |
