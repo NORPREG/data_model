@@ -1,0 +1,10 @@
+﻿PHOTON 3D;Intensity-modulated Radiation Therapy (IMRT) med fotoner
+PHOTON Arc;Volumetric Modulated Arc Therapy (VMAT) med fotoner
+ELECTRON 3D;Intensity-modulated Radiation Therapy (IMRT) med elektroner
+ELECTRON Arc;Volumetric Modulated Arc Therapy (VMAT) med elektroner
+NEUTRON 3D;Intensity-modulated Radiation Therapy (IMRT) med nøytroner
+NEUTRON Arc;Volumetric Modulated Arc Therapy (VMAT) med nøytroner
+PROTON 3D;Intensity-modulated Proton Therapy (IMPT)
+PROTON Arc;Spot-scanning proton arc therapy (SPArc)
+ION 3D;Intensity-modulated Ion Therapy
+ION Arc;Spot-scanning ion arc therapy

@@ -1,0 +1,3 @@
+﻿IMAGE;image data
+ROI_OVERRIDE;one or more ROI densities override image or water values where they exist
+WATER;entire volume treated as water equivalent

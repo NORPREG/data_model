@@ -1,0 +1,4 @@
+﻿POINT;dose reference point specified as ROI
+VOLUME;dose reference volume specified as ROI
+COORDINATES;point specified by Dose Reference Point Coordinates (300A,0018)
+SITE;dose reference clinical site

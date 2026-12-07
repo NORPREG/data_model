@@ -1,0 +1,3 @@
+﻿STATIONARY;The Meterset is delivered while the beam spot is at the specified position. The beam is always turned off when the position changes.
+LEAPING;The Meterset is mainly delivered at the specified spot position, while some of the Meterset is delivered while the spot is moved from the prior spot position. This mode also supports turning off the beam between spot positions.
+LINEAR;The Meterset is delivered uniformly while the beam spot position changes. This mode also supports turning off the beam between line segments.

@@ -1,0 +1,3 @@
+﻿PHYSICAL;physical dose
+EFFECTIVE;physical dose after correction for biological effect using user-defined modeling technique
+ERROR;difference between desired and planned dose

@@ -1,0 +1,3 @@
+﻿VERIFIED;treatment verified
+VERIFIED_OVR;treatment verified with at least one out-of-range value overridden
+NOT_VERIFIED;treatment verified manually

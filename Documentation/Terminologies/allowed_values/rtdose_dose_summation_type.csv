@@ -1,0 +1,11 @@
+﻿PLAN;dose calculated for entire delivery of all fraction groups of RT Plan
+MULTI_PLAN;dose calculated for entire delivery of 2 or more RT Plans
+PLAN_OVERVIEW;dose calculated with respect to plan overview parameters
+FRACTION;dose calculated for entire delivery of a single Fraction Group within RT Plan
+BEAM;dose calculated for entire delivery of one or more Beams within RT Plan
+BRACHY;dose calculated for entire delivery of one or more Brachy Application Setups within RT Plan
+FRACTION_SESSION;dose calculated for a single session ("fraction") of a single Fraction Group within RT Plan
+BEAM_SESSION;dose calculated for a single session ("fraction") of one or more Beams within RT Plan
+BRACHY_SESSION;dose calculated for a single session ("fraction") of one or more Brachy Application Setups within RT Plan
+CONTROL_POINT;dose calculated for one or more Control Points within a Beam for a single fraction
+RECORD;dose calculated for RT Beams Treatment Record

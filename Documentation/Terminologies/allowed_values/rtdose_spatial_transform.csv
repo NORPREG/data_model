@@ -1,0 +1,3 @@
+﻿NONE;No transformation. Calculated on the original image set
+RIGID;Only Rigid transform used (see definition in Section C.20.2.1.2)
+NON_RIGID;Any other transform used

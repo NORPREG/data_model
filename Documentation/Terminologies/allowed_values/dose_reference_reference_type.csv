@@ -1,0 +1,2 @@
+﻿TARGET;treatment target (corresponding to GTV, PTV, or CTV in [ICRU Report 50])
+ORGAN_AT_RISK;Organ at Risk (as defined in [ICRU Report 50])

@@ -1,0 +1,4 @@
+﻿NORMAL;treatment terminated normally
+OPERATOR;operator terminated treatment
+MACHINE;machine terminated treatment for other than NORMAL condition
+UNKNOWN;status at termination unknown
