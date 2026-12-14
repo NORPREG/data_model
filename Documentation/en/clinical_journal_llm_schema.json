@@ -1,0 +1,931 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NORPREG LLM clinical extraction - schema (English descriptions)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "filtype": {
+      "const": "schema"
+    },
+    "format": {
+      "type": "string",
+      "const": "NORPREG LLM klinisk ekstraksjon"
+    },
+    "versjon": {
+      "type": "string"
+    },
+    "språk": {
+      "type": "string",
+      "const": "nb-NO",
+      "description": "Language of the stored values. Always nb-NO: value sets are Norwegian registry terms, even when the notes are in English."
+    },
+    "kilder_i_repo": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "kodeverdier_rammeverk": {
+      "type": "string",
+      "description": "Naming follows norpreg/Dataclasses/EPJ/DIPS/InnrapporteringDataclass.py: Code(v,dn,term), CodeValue(magnitude,unit), CodeValueBoth(v,dn,term,magnitude,unit)",
+      "const": "InnrapporteringDataclass"
+    },
+    "pasientforløp": {
+      "$ref": "#/$defs/Pasientforlop"
+    }
+  },
+  "required": ["filtype", "format", "versjon", "språk", "pasientforløp"],
+  "$defs": {
+    "Code": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "type": ["string", "null"],
+          "description": "Code"
+        },
+        "dn": {
+          "type": ["string", "null"],
+          "description": "Display name / text. For enumerated value sets use the Norwegian term exactly as listed."
+        },
+        "term": {
+          "type": ["string", "null"],
+          "description": "Terminology / code system"
+        }
+      }
+    },
+    "CodeJaNei": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Code"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "dn": {
+              "enum": ["Ja", "Nei", null],
+              "description": "Norwegian registry value (return exactly as listed) = English meaning: «Ja» = Yes; «Nei» = No"
+            }
+          }
+        }
+      ]
+    },
+    "CodeJaNeiUsikker": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Code"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "dn": {
+              "enum": ["Ja", "Nei", "Usikker", null],
+              "description": "Norwegian registry value (return exactly as listed) = English meaning: «Ja» = Yes; «Nei» = No; «Usikker» = Uncertain"
+            }
+          }
+        }
+      ]
+    },
+    "CodeForlopstype": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Code"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "dn": {
+              "enum": [
+                "Barnekreft",
+                "Benmargs- og blodkreft",
+                "Brystkreft",
+                "Gynekologisk kreft",
+                "Hjernesvulst",
+                "Hode- og halskreft",
+                "Hudkreft",
+                "Kreft i endokrine kjertler",
+                "Kreft i fordøyelsessystemet",
+                "Kreft i mannlige kjønnsorganer",
+                "Kreft i nyre og urinveier",
+                "Lungekreft",
+                "Lymfom",
+                "Nevroendokrin kreft",
+                "Sarkom",
+                "Svulst av ukjent opprinnelse / Annen kreft",
+                "Øyekreft",
+                null
+              ],
+              "description": "Norwegian registry value (return exactly as listed) = English meaning: «Barnekreft» = Childhood cancer; «Benmargs- og blodkreft» = Bone marrow and blood cancer; «Brystkreft» = Breast cancer; «Gynekologisk kreft» = Gynaecological cancer; «Hjernesvulst» = Brain tumour; «Hode- og halskreft» = Head and neck cancer; «Hudkreft» = Skin cancer; «Kreft i endokrine kjertler» = Cancer of the endocrine glands; «Kreft i fordøyelsessystemet» = Cancer of the digestive system; «Kreft i mannlige kjønnsorganer» = Cancer of the male genital organs; «Kreft i nyre og urinveier» = Cancer of the kidney and urinary tract; «Lungekreft» = Lung cancer; «Lymfom» = Lymphoma; «Nevroendokrin kreft» = Neuroendocrine cancer; «Sarkom» = Sarcoma; «Svulst av ukjent opprinnelse / Annen kreft» = Tumour of unknown origin / Other cancer; «Øyekreft» = Eye cancer"
+            }
+          }
+        }
+      ]
+    },
+    "CodeKroppsside": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Code"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "dn": {
+              "enum": ["Høyre", "Venstre", "Høyre og venstre", "Midtlinje", "Ukjent", null],
+              "description": "Norwegian registry value (return exactly as listed) = English meaning: «Høyre» = Right; «Venstre» = Left; «Høyre og venstre» = Right and left (bilateral); «Midtlinje» = Midline; «Ukjent» = Unknown"
+            }
+          }
+        }
+      ]
+    },
+    "CodeUtredningsmetodeMetastase": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Code"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "dn": {
+              "enum": ["Biopsi", "Annet", "Bildediagnostikk", "Cytologi", "Fjerning av SN", "Reseksjon", "Ukjent", "PET", null],
+              "description": "Norwegian registry value (return exactly as listed) = English meaning: «Biopsi» = Biopsy; «Annet» = Other; «Bildediagnostikk» = Imaging; «Cytologi» = Cytology; «Fjerning av SN» = Sentinel node removal; «Reseksjon» = Resection; «Ukjent» = Unknown; «PET»"
+            }
+          }
+        }
+      ]
+    },
+    "CodeModalitet": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Code"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "dn": {
+              "enum": ["Røntgen", "MR", "CT", "PET", "Ultralyd", "Skjelettscintigrafi", null],
+              "description": "Norwegian registry value (return exactly as listed) = English meaning: «Røntgen» = X-ray; «MR» = MRI; «CT»; «PET»; «Ultralyd» = Ultrasound; «Skjelettscintigrafi» = Bone scintigraphy"
+            }
+          }
+        }
+      ]
+    },
+    "CodeBehandlingsintensjon": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Code"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "dn": {
+              "enum": ["Kurativt", "Ikke kurativt (livsforlengende)", "Ikke kurativt (symptomlindrende)", "Ikke kurativt (lokalkontroll)", null],
+              "description": "Norwegian registry value (return exactly as listed) = English meaning: «Kurativt» = Curative; «Ikke kurativt (livsforlengende)» = Non-curative (life-prolonging); «Ikke kurativt (symptomlindrende)» = Non-curative (symptom relief); «Ikke kurativt (lokalkontroll)» = Non-curative (local control)"
+            }
+          }
+        }
+      ]
+    },
+    "CodeBehandlingskategoriKirurgi": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Code"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "dn": {
+              "type": ["string", "null"],
+              "description": "One or more of: Neoadjuvant, Konkomitant (concomitant), Adjuvant"
+            }
+          }
+        }
+      ]
+    },
+    "CodeStraleterapiType": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Code"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "dn": {
+              "enum": ["Foton", "Elektron", "Proton", "Karbon", "Brachyterapi", "Radioisotop", null],
+              "description": "Norwegian registry value (return exactly as listed) = English meaning: «Foton» = Photon; «Elektron» = Electron; «Proton»; «Karbon» = Carbon ion; «Brachyterapi» = Brachytherapy; «Radioisotop» = Radioisotope"
+            }
+          }
+        }
+      ]
+    },
+    "CodeRebestraling": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Code"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "dn": {
+              "enum": [
+                "Rebestråling i overlappende volum (type I)",
+                "Rebestråling i samme organ med fare for økt toksisitet fra kumulative doser (type II)",
+                "Rebestråling i samme organ uten fare for økt toksisitet fra kumulative doser (rebestråling samme organ)",
+                "Rebestråling i ulikt organ (rebestråling)",
+                "Nei",
+                null
+              ],
+              "description": "Norwegian registry value (return exactly as listed) = English meaning: «Rebestråling i overlappende volum (type I)» = Re-irradiation of overlapping volume (type I); «Rebestråling i samme organ med fare for økt toksisitet fra kumulative doser (type II)» = Re-irradiation of the same organ with risk of increased toxicity from cumulative doses (type II); «Rebestråling i samme organ uten fare for økt toksisitet fra kumulative doser (rebestråling samme organ)» = Re-irradiation of the same organ without risk of increased toxicity from cumulative doses (repeat organ irradiation); «Rebestråling i ulikt organ (rebestråling)» = Irradiation of a different organ (repeat irradiation); «Nei» = No"
+            }
+          }
+        }
+      ]
+    },
+    "CodeOperasjonUtførtFor": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Code"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "dn": {
+              "enum": ["Primærtumor", "Lokalt residiv av primærtumor", "Metastase", "Komplikasjoner", "Annet", null],
+              "description": "Norwegian registry value (return exactly as listed) = English meaning: «Primærtumor» = Primary tumour; «Lokalt residiv av primærtumor» = Local recurrence of primary tumour; «Metastase» = Metastasis; «Komplikasjoner» = Complications; «Annet» = Other"
+            }
+          }
+        }
+      ]
+    },
+    "CodeMKBType": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Code"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "dn": {
+              "enum": ["Kjemoterapi", "Immunterapi", "Hormonell behandling", "Målrettet terapi (small molecules)", null],
+              "description": "Norwegian registry value (return exactly as listed) = English meaning: «Kjemoterapi» = Chemotherapy; «Immunterapi» = Immunotherapy; «Hormonell behandling» = Hormone therapy; «Målrettet terapi (small molecules)» = Targeted therapy (small molecules)"
+            }
+          }
+        }
+      ]
+    },
+    "CodeSykdomsstatus": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Code"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "dn": {
+              "enum": ["Ikke aktuell", "Ingen tegn til sykdom", "Regresjon", "Stabil sykdom", "Progresjon", "Lokalt residiv", "Lokoregionalt residiv", "Biokjemisk residiv", null],
+              "description": "Norwegian registry value (return exactly as listed) = English meaning: «Ikke aktuell» = Not applicable; «Ingen tegn til sykdom» = No evidence of disease; «Regresjon» = Regression; «Stabil sykdom» = Stable disease; «Progresjon» = Progression; «Lokalt residiv» = Local recurrence; «Lokoregionalt residiv» = Locoregional recurrence; «Biokjemisk residiv» = Biochemical recurrence"
+            }
+          }
+        }
+      ]
+    },
+    "CodeDatagrunnlagSykdomsstatus": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Code"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "dn": {
+              "enum": ["Klinisk undersøkelse", "Bildediagnostikk", "Patologi / Histologi", "Patologi/Histologi", "Biokjemi", "Annet", null],
+              "description": "Norwegian registry value (return exactly as listed) = English meaning: «Klinisk undersøkelse» = Clinical examination; «Bildediagnostikk» = Imaging; «Patologi / Histologi» = Pathology / Histology; «Patologi/Histologi» = Pathology/Histology; «Biokjemi» = Biochemistry; «Annet» = Other"
+            }
+          }
+        }
+      ]
+    },
+    "CodeCTCAEGrad": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Code"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "dn": {
+              "enum": ["0", "1", "2", "3", "4", "5", null]
+            }
+          }
+        }
+      ]
+    },
+    "CodeValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "magnitude": {
+          "type": ["number", "null"],
+          "description": "Measured value"
+        },
+        "unit": {
+          "type": ["string", "null"],
+          "description": "Unit"
+        }
+      }
+    },
+    "CodeValueBoth": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "type": ["string", "null"],
+          "description": "Code"
+        },
+        "dn": {
+          "type": ["string", "null"],
+          "description": "Display name / text. For enumerated value sets use the Norwegian term exactly as listed."
+        },
+        "term": {
+          "type": ["string", "null"],
+          "description": "Terminology / code system"
+        },
+        "magnitude": {
+          "type": ["number", "null"],
+          "description": "Measured value"
+        },
+        "unit": {
+          "type": ["string", "null"],
+          "description": "Unit"
+        }
+      }
+    },
+    "AnatomiskLokalisering": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lokalisering": {
+          "$ref": "#/$defs/Code",
+          "description": "Organ/body site."
+        },
+        "kroppsside": {
+          "$ref": "#/$defs/CodeKroppsside",
+          "description": "Laterality for paired organs or lateralised findings."
+        }
+      }
+    },
+    "MetsObjekt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "funn": {
+          "$ref": "#/$defs/CodeJaNei",
+          "description": "Whether metastases are found. «No sign of metastases» gives Nei (No), not an empty field."
+        },
+        "utredningsmetoder": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CodeUtredningsmetodeMetastase"
+          },
+          "description": "How the metastases were detected (may be several). SN = sentinel node."
+        },
+        "anatomiske_lokaliseringer": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AnatomiskLokalisering"
+          },
+          "description": "Location and laterality of each metastasis."
+        }
+      }
+    },
+    "Komorbiditet": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "grov_tilstand": {
+          "$ref": "#/$defs/Code",
+          "description": "Disease group (ICD-10 chapter), e.g. cardiovascular disease."
+        },
+        "tilstand": {
+          "$ref": "#/$defs/Code",
+          "description": "Specific diagnosis as ICD-10 code and text."
+        }
+      }
+    },
+    "TidligereKreftdiagnose": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "diagnose": {
+          "$ref": "#/$defs/Code",
+          "description": "Previous cancer diagnosis as ICD-10 code and text."
+        },
+        "dato_bekreftet": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "Approximate date of the previous diagnosis; the year is sufficient."
+        }
+      }
+    },
+    "TidligereKreftbehandling": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "prosedyre": {
+          "$ref": "#/$defs/Code",
+          "description": "Previous treatment as NCSP code and text (radiotherapy, surgery, systemic)."
+        },
+        "behandlingsstart": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "Start date of the previous treatment."
+        },
+        "behandlingsslutt": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "End date of the previous treatment."
+        }
+      }
+    },
+    "Biomarkor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rekvisisjonsnummer": {
+          "type": ["string", "null"],
+          "description": "Requisition/sample number from the laboratory."
+        },
+        "prøvedato": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "Date the sample was taken."
+        },
+        "prøvemateriale_navn_id": {
+          "type": ["string", "null"],
+          "description": "The laboratory's labelling of the sample tube/block, e.g. «1-HØ»."
+        },
+        "prøvetakingsmetode": {
+          "$ref": "#/$defs/Code",
+          "description": "How the sample was taken, e.g. «core needle biopsy», «resection»."
+        },
+        "type_prøvemateriale": {
+          "$ref": "#/$defs/Code",
+          "description": "Cells, tissue or cerebrospinal fluid."
+        },
+        "analysenavn": {
+          "$ref": "#/$defs/Code",
+          "description": "Name of the test/marker."
+        },
+        "analyseverdi": {
+          "$ref": "#/$defs/CodeValueBoth",
+          "description": "Result as stated, e.g. «positive», «90%». For measurements (e.g. depth, size, margin) use magnitude and unit: Measured value with unit."
+        }
+      }
+    },
+    "CTCAEScoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ctcae_v5_term": {
+          "$ref": "#/$defs/Code",
+          "description": "CTCAE v5 term (MedDRA), e.g. «Dry mouth»."
+        },
+        "ctcae_v5_grad": {
+          "$ref": "#/$defs/CodeCTCAEGrad",
+          "description": "Grade 0–5. Give a grade only if explicitly stated or clearly described."
+        }
+      }
+    },
+    "Radiologi": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "modalitet": {
+          "$ref": "#/$defs/CodeModalitet",
+          "description": "Type of imaging examination. PET-CT is recorded as PET."
+        },
+        "protokoll_undersøkelsesnavn": {
+          "type": ["string", "null"],
+          "description": "Name of the examination, e.g. «MRI whole spine». (Note: «protocol» here is not a clinical trial.)"
+        },
+        "undersøkelsesdato": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "Date of the examination."
+        }
+      }
+    },
+    "KliniskStudie": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "navn": {
+          "type": ["string", "null"],
+          "description": "The trial name/acronym as written in the text."
+        },
+        "status": {
+          "type": ["string", "null"],
+          "description": "Participation status derived from the verb in the text: assessed/screened, included, declined/not eligible or completed."
+        }
+      }
+    },
+    "TreatmentRT": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "txrt_type": {
+          "$ref": "#/$defs/CodeStraleterapiType",
+          "description": "Radiation type/treatment form."
+        },
+        "txrt_first_fx_dt": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "Date of the first delivered fraction."
+        },
+        "txrt_last_fx_dt": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "Date of the last delivered fraction."
+        },
+        "txrt_summary_txt": {
+          "type": ["string", "null"],
+          "description": "Short free text on technique, dose and fractionation, as written in the text."
+        },
+        "txrt_reirr": {
+          "$ref": "#/$defs/CodeRebestraling",
+          "description": "Whether the treatment overlaps a previously irradiated area, and if so which type of re-irradiation."
+        },
+        "txrt_comp": {
+          "$ref": "#/$defs/CodeJaNei",
+          "description": "Whether a comparative proton plan has been made (e.g. to assess proton therapy)."
+        }
+      }
+    },
+    "TreatmentSurgery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "txsurg_code": {
+          "$ref": "#/$defs/Code",
+          "description": "The procedure as NCSP code and text."
+        },
+        "txsurg_target": {
+          "$ref": "#/$defs/CodeOperasjonUtførtFor",
+          "description": "What the procedure was aimed at."
+        },
+        "txsurg_performed_dt": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "Date of surgery."
+        }
+      }
+    },
+    "TreatmentMedicine": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "txmed_rx_name": {
+          "type": ["string", "null"],
+          "description": "Active substance, product name or regimen name."
+        },
+        "txmed_category": {
+          "$ref": "#/$defs/CodeMKBType",
+          "description": "Type of systemic treatment."
+        },
+        "txmed_dose": {
+          "$ref": "#/$defs/CodeValue",
+          "description": "Total amount given with unit, if stated."
+        },
+        "txmed_start_dt": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "Date of the first dose."
+        },
+        "txmed_stop_dt": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "Date of the last dose."
+        }
+      }
+    },
+    "TreatmentSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "txsum_intention": {
+          "$ref": "#/$defs/CodeBehandlingsintensjon",
+          "description": "The aim of the treatment as decided at the MDT. «Radical» = curative."
+        },
+        "txsum_category": {
+          "$ref": "#/$defs/CodeBehandlingskategoriKirurgi",
+          "description": "When non-surgical treatment is given relative to surgery."
+        },
+        "txsum_description_txt": {
+          "type": ["string", "null"],
+          "description": "Short free-text summary of the treatment episode."
+        },
+        "surgeries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TreatmentSurgery"
+          },
+          "description": "Context: Surgical procedures for the cancer in the current pathway.\nSynonyms: operated, surgery, operation, op., resection, -ectomy (e.g. prostatectomy, mastectomy), lobectomy, excision, dissection, lymph node dissection, lymphadenectomy, laparoscopic, robot-assisted, R0/R1/R2, NCSP procedure code.\nDo not confuse with: Diagnostic biopsies (recorded under biomarkers/diagnosis), insertion of fiducial markers or PEG/port."
+        },
+        "medicines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TreatmentMedicine"
+          },
+          "description": "Context: Systemic anticancer therapy (SACT) in the current pathway.\nSynonyms: chemotherapy, chemo, cytotoxics, SACT, course, regimen, cycle, immunotherapy, checkpoint inhibitor, PD-1, hormone therapy, endocrine therapy, antihormonal, ADT, androgen deprivation, castration therapy, targeted therapy, TKI, antibody, regimen names (FOLFOX, CAPOX, EC, TC, weekly cisplatin, temozolomide), active substance names.\nDo not confuse with: Supportive medication (antiemetics, steroids as premedication, analgesics)."
+        },
+        "radiotherapy": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TreatmentRT"
+          },
+          "description": "Context: Radiotherapy given in the current pathway.\nSynonyms: radiotherapy, radiation therapy, RT, XRT, EBRT, irradiation, fractions, fx, fr, Gy, dose, boost, SIB, VMAT, IMRT, SBRT, SABR, SRS, stereotactic, proton therapy, proton beam therapy, PBT, brachytherapy, HDR, PDR, radioiodine, RAI, Lutetium/Lu-177, re-irradiation, re-RT, previously irradiated area, comparative plan, proton plan, plan comparison.\nDo not confuse with: Previous radiotherapy (separate context). The planning CT is not the start of treatment.\nPatterns: «60 Gy/30 fx», «5 × 5 Gy», «68/60/50 Gy SIB», «2 Gy × 25»."
+        }
+      }
+    },
+    "Oppfolgingsmelding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "registreringsdato_melding_sent": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "Date the report was sent."
+        },
+        "vitale_tegn": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vekt_kg": {
+              "$ref": "#/$defs/CodeValue",
+              "description": "Body weight in kg closest to diagnosis/start of treatment."
+            },
+            "høyde_cm": {
+              "$ref": "#/$defs/CodeValue",
+              "description": "Body height in cm."
+            },
+            "dato_for_vekt_høyde": {
+              "type": ["string", "null"],
+              "format": "date",
+              "description": "Date weight/height was measured."
+            }
+          },
+          "description": "Context: Body weight and height measured at the follow-up visit.\nSynonyms: weight, body weight, wt, kg, height, ht, cm, BMI, «weighs», «is … cm tall», weight loss (gives weight indirectly).\nDo not confuse with: A change in weight («lost 5 kg») is not body weight. Record absolute values only.\nExamples: «Weight 78 kg, height 180 cm» → weight 78, height 180."
+        },
+        "sykdomsstatus": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "$ref": "#/$defs/CodeSykdomsstatus",
+              "description": "Disease status at the follow-up visit."
+            },
+            "fjernmetastase": {
+              "$ref": "#/$defs/CodeJaNei",
+              "description": "Whether new distant metastases have been detected."
+            },
+            "annet": {
+              "$ref": "#/$defs/CodeJaNei",
+              "description": "Whether there is other relevant disease development."
+            },
+            "annet_fritekst": {
+              "type": ["string", "null"],
+              "description": "Description of other disease development."
+            },
+            "datagrunnlag": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/CodeDatagrunnlagSykdomsstatus"
+              },
+              "description": "What the disease status is based on (may be several)."
+            },
+            "metode_for_identifikasjon_fritekst": {
+              "type": ["string", "null"],
+              "description": "Free text on how the status was determined."
+            },
+            "dato_for_påvisning": {
+              "type": ["string", "null"],
+              "format": "date",
+              "description": "Date of the examination that established the status."
+            }
+          },
+          "description": "Context: Disease status at follow-up after treatment.\nSynonyms: follow-up, review, surveillance, «no sign of recurrence», NED, no evidence of disease, tumour-free, complete response, CR, partial response, PR, stable disease, SD, progression, progressive disease, PD, recurrence, relapse, local recurrence, regional recurrence, biochemical recurrence, rising PSA, new metastases, RECIST, RANO.\nDo not confuse with: «PR» may mean partial response or progesterone receptor (biomarker). «Stable» about general condition is not stable disease."
+        },
+        "ctcae_scoringer": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CTCAEScoring"
+          },
+          "description": "Context: Adverse events/late effects after treatment, graded by CTCAE v5 (not baseline).\nSynonyms: late effects, late toxicity, late sequelae, «since last follow-up», «increasing», «worsening»; otherwise as under Baseline (CTCAE).\nBaseline synonyms: complaints, symptoms, side effects, toxicity, «CTCAE grade», «gr. 2»."
+        },
+        "biomarkører": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Biomarkor"
+          },
+          "description": "Context: Samples and analyses (pathology, molecular pathology, blood tests) relevant for diagnosis or choice of treatment.\nSynonyms: pathology, histopathology, biopsy, test result, lab result, requisition/accession number, immunohistochemistry, IHC, ER/PR, HER2, Ki-67, PD-L1, p16, HPV, EGFR, ALK, KRAS, BRAF, BRCA1/2, MSI/MMR, IDH, MGMT, 1p/19q, PSA, CEA, CA-125, NGS, mutation, «positive/negative».\nDo not confuse with: Routine blood tests (Hb, CRP, creatinine) unless used as a tumour marker.\nPatterns: Test name and result usually appear together: «p16 positive», «ER 90%», «PSA 12.3».\nAt follow-up: Free text on relevant biomarker results at the follow-up visit, e.g. «PSA 0.2»."
+        },
+        "bildediagnostiske_undersøkelser": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Radiologi"
+          },
+          "description": "Context: Radiological and nuclear medicine examinations used in work-up or follow-up.\nSynonyms: CT, MR, MRI, PET, PET-CT, PSMA-PET, FDG-PET, X-ray, radiograph, CXR, chest, US, ultrasound, bone scan, bone scintigraphy, «reported by radiologist», «radiology report».\nDo not confuse with: Radiotherapy planning CT (planning CT, simulation CT) is not diagnostic imaging."
+        },
+        "kliniske_studier": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/KliniskStudie"
+          },
+          "description": "Context: Participation in, or assessment for, a clinical trial/research protocol in connection with the pathway.\nSynonyms: study, trial, study patient, trial participant, clinical trial, research study, investigational, protocol, study protocol, enrolled in, included in, randomised to, randomisation, study arm, standard arm, control arm, experimental arm, screened, screening, informed consent, consented to participate, eligible, eligibility, inclusion criteria, exclusion criteria, research nurse, trial nurse, study coordinator, EudraCT, CTIS, NCT number, research ethics committee approval (REK in Norway). For Norwegian trials, use Terminologies/kliniske_kreftstudier.json as a cue – match on either `tittel` (title) or `stikktittel` (short title).\nDo not confuse with: Treatment protocol / guideline: «treated according to the NBCG protocol», «chemotherapy protocol», «standard protocol», «according to the national guidelines» are not trials unless inclusion, randomisation or consent is mentioned; MRI/CT protocol (imaging); Quality registries (NORPREG, Cancer Registry of Norway) are not clinical trials.\nPatterns: Trial names are often acronyms in capital letters, often with numbers, hyphens or a group prefix (e.g. «PROGLIO», «DBCG RT-NATURAL», «NORDIC-9», «KEYNOTE-xxx»). Record unknown names verbatim, even if they are not in any known list. Status is derived from the verb: «considered for»/«screened» → assessed; «included»/«randomised» → included; «declines»/«not eligible» → declined/not eligible.\nExamples: «The patient is included in the PROGLIO trial, randomised to the proton arm.» → name: PROGLIO, status: included; «Considered for the NORDIC-9 protocol.» → name: NORDIC-9, status: assessed; «Treated according to the current protocol for rectal cancer.» → no trial.\nSuggested additional fields: status (assessed/screened, included, declined/not eligible, completed); verbatim text excerpt as evidence."
+        }
+      }
+    },
+    "InnkomstOgUtredning": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "vitale_tegn": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vekt_kg": {
+              "$ref": "#/$defs/CodeValue",
+              "description": "Body weight in kg closest to diagnosis/start of treatment."
+            },
+            "høyde_cm": {
+              "$ref": "#/$defs/CodeValue",
+              "description": "Body height in cm."
+            }
+          },
+          "description": "Context: Body weight and height measured at diagnosis or at start of treatment.\nSynonyms: weight, body weight, wt, kg, height, ht, cm, BMI, «weighs», «is … cm tall», weight loss (gives weight indirectly).\nDo not confuse with: A change in weight («lost 5 kg») is not body weight. Record absolute values only.\nExamples: «Weight 78 kg, height 180 cm» → weight 78, height 180."
+        },
+        "sosialt": {
+          "type": "object",
+          "description": "Context: Social background: education, employment, relationships and caring responsibilities.\nSynonyms: social history, SH, «Social:» (common heading in notes), lives with, lives alone, married, partner, cohabiting, widow/widower, divorced, separated, living apart together, children, grandchildren, next of kin, NOK, carer, works as, occupation, employed, unemployed, on disability benefit, on sick leave, retired, pensioner, student, education, vocational training, college, university.\nDo not confuse with: Next of kin without caring responsibility. «Pensioner» may mean old-age pension or disability pension; choose retired only for old-age pension.\nExamples: «Married, lives with his wife. Two adult children. Works as a carpenter.» → Marital status: Married/registered partner; Living arrangement: Cohabiting/living with partner; Employment status: Employed.\nFields:\n- Highest completed level of education: Highest completed education. A trade/vocational certificate counts as upper secondary school.\n- Employment status: Current attachment to working life. On sick leave from a job counts as employed.\n- Marital status: Civil status (legal).\n- Living arrangement: Actual living situation/relationship, regardless of civil status.\n- Responsible for children under 18 years: Whether the patient has daily caring responsibility for children under 18.\n- Responsible for own children/others over 18 years: Whether the patient has caring responsibility for adults (e.g. ill spouse, adult child with disability)."
+        },
+        "stimulantia": {
+          "type": "object",
+          "description": "Context: Use of tobacco and alcohol, current and former.\nSynonyms: smoking, smoker, current smoker, ex-smoker, former smoker, never smoker, non-smoker, cigarettes, cig/day, pack-years, PY, snus, oral tobacco, e-cigarettes, vaping, tobacco, alcohol, EtOH, drinks, units/week, «moderate consumption», teetotal, abstinent, former heavy smoker, quit smoking, stopped smoking.\nDo not confuse with: Passive smoking. Snus/e-cigarettes belong to smokeless tobacco, not smoking status.\nPatterns: Pack-years can be calculated from «20 cig/day for 30 years» (= 30 pack-years); give a calculated value only if both numbers are in the text.\nFields:\n- Smoking status: Smoking of tobacco (cigarettes, cigars, pipe).\n- Smoking, total pack-years: Number of pack-years (packs of 20 per day × number of years).\n- Smokeless tobacco status: Snus, chewing tobacco, e-cigarettes etc.\n- Alcohol status: Use of alcohol.\n- Alcohol, typical consumption, units per week: Typical number of alcohol units per week."
+        },
+        "primærdiagnose": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "forløpstype": {
+              "$ref": "#/$defs/CodeForlopstype",
+              "description": "Overall tumour group/cancer patient pathway the course belongs to."
+            },
+            "problem_diagnosenavn": {
+              "$ref": "#/$defs/Code",
+              "description": "Confirmed primary cancer diagnosis as ICD-10 code and text. The original disease of this cancer pathway."
+            },
+            "anatomiske_lokaliseringer": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/AnatomiskLokalisering"
+              },
+              "description": "Organ/body site of the primary tumour. Side of the primary tumour in paired organs."
+            },
+            "metode_for_primærdiagnose": {
+              "$ref": "#/$defs/Code",
+              "description": "The most reliable basis for the diagnosis."
+            },
+            "morfologisk_diagnose": {
+              "type": ["string", "null"],
+              "description": "Histological type as described in the pathology report, e.g. «squamous cell carcinoma»."
+            }
+          },
+          "description": "Context: The cancer diagnosis that triggers the current treatment pathway, with location and basis of diagnosis. If a main diagnosis is given, it indicates the reason for the stay (e.g. a metastasis).\nSynonyms: diagnosis, Dx, presenting complaint, «referred with», ca., cancer, carcinoma, malignant, malignancy, tumour, neoplasm, mass, lesion, cT/pT, histology, biopsy result, pathology report, histopathology, cytology, ICD-10 codes (C00–D48), cancer patient pathway (national fast-track pathway, «pakkeforløp» in Norway), pathway type, MDT conclusion.\nDo not confuse with: Previous cancer diagnoses (see Previous cancer). Differential diagnoses and suspicion («suspected», «suspicious», «cannot be ruled out») are not a confirmed diagnosis.\nExamples: «Adenocarcinoma of the right upper lobe, verified by pathology 12.03.» → diagnosis C34.1, laterality Right, method Histological."
+        },
+        "staging": {
+          "type": "object",
+          "description": "Context: TNM classification (clinical and pathological) of the primary tumour, lymph nodes and distant metastases.\nSynonyms: TNM, stage, staging, cT, cN, cM, pT, pN, pM, ycT/ypT (after neoadjuvant treatment), rT (recurrence), «T2N1M0», UICC, AJCC.\nDo not confuse with: ypTNM after neoadjuvant treatment is not the primary pathological TNM; include it only if the schema has a field for it. Gleason, ISUP, grade and Ki-67 are not TNM.\nPatterns: Composite strings such as «cT3bN1M0» or «pT2 pN0 (0/12)» are split into T, N and M.\nFields:\n- Clinical TNM: Primary tumour (T): Clinical T category (from examination and imaging).\n- Clinical TNM: Regional lymph nodes (N): Clinical N category.\n- Clinical TNM: Distant metastasis (M): Clinical M category.\n- Clinical recurrence (r): Whether the classification applies to a recurrence (r prefix).\n- Pathological TNM: Primary tumour (T): Pathological T category from the surgical specimen.\n- Pathological TNM: Regional lymph nodes (N): Pathological N category.\n- Pathological TNM: Distant metastasis (M): Pathological M category.\n- Pathological recurrence (r): Whether the classification applies to a recurrence (r prefix).\n- TNM version: Edition of TNM/AJCC, e.g. «AJCC v8» or «UICC 8». If not stated, UICC is usually used.\n\nOther classification: Context: Staging or grading systems other than TNM.\nSynonyms: FIGO, FNCLCC, Ann Arbor, Lugano, ISS, Gleason, ISUP, WHO grade, grade 1–3, Binet, Rai.\nDo not confuse with: CTCAE grade (adverse events) and ECOG (performance status).\nFields:\n- Other tumour staging classification: type: Which classification system is used.\n- Other tumour staging classification: grade: The result in the chosen system, e.g. «IIB» or «3»."
+        },
+        "metastaser": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "regionale_lymfeknutemetastaser": {
+              "$ref": "#/$defs/MetsObjekt",
+              "description": "Whether metastases in regional lymph nodes have been detected.\nMethod of detection: How the lymph node metastases were detected. SN = sentinel node.\nLocation: Lymph node station/region, e.g. «pelvis», «neck level II»."
+            },
+            "fjernmetastaser": {
+              "$ref": "#/$defs/MetsObjekt",
+              "description": "Whether distant metastases have been detected.\nMethod of detection: How the distant metastases were detected.\nLocation: Organ of the distant metastasis, e.g. «liver», «skeleton»."
+            }
+          },
+          "description": "Context: Regional lymph node metastases and distant metastases at diagnosis, with location and method of detection. Must be seen together with TNM staging: with N/M > 0 and none of these fields described, still assume metastasis, but without the additional information given here.\nSynonyms: metastasis, metastases, met., mets, metastatic, spread, dissemination, lymph node metastasis, nodal metastasis, nodal disease, pathological lymph nodes, «enlarged lymph nodes», distant metastasis, distant spread, bone metastases, liver metastases, lung metastases, brain metastases, oligometastatic, SN, sentinel node, sentinel lymph node.\nDo not confuse with: Reactive/non-specific lymph nodes. «No sign of metastases» gives No, not an empty field."
+        },
+        "bildediagnostiske_undersøkelser": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Radiologi"
+          },
+          "description": "Context: Radiological and nuclear medicine examinations used in work-up or follow-up.\nSynonyms: CT, MR, MRI, PET, PET-CT, PSMA-PET, FDG-PET, X-ray, radiograph, CXR, chest, US, ultrasound, bone scan, bone scintigraphy, «reported by radiologist», «radiology report».\nDo not confuse with: Radiotherapy planning CT (planning CT, simulation CT) is not diagnostic imaging."
+        },
+        "aktuell_komorbiditet_av_betydning": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Komorbiditet"
+          },
+          "description": "Context: Diseases other than cancer that affect treatment or prognosis.\nSynonyms: past medical history, PMH, PMHx, «History:», known to have, comorbidity, comorbidities, «also has», hypertension, HTN, diabetes (T1DM/T2DM), COPD, heart failure, AF, atrial fibrillation, angina, myocardial infarction, MI, stroke, CVA, renal failure, CKD, dementia, autoimmune disease.\nDo not confuse with: Previous cancer (separate context). Regular medication without a stated diagnosis."
+        },
+        "tidligere_kreft_og_kreftbehandling": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "har_hatt_kreft_tidligere": {
+              "$ref": "#/$defs/CodeJaNeiUsikker",
+              "description": "Whether the patient has had another cancer diagnosis before the current pathway."
+            },
+            "tidligere_kreftdiagnoser": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TidligereKreftdiagnose"
+              }
+            },
+            "har_hatt_tidligere_kreftbehandling": {
+              "$ref": "#/$defs/CodeJaNeiUsikker",
+              "description": "Whether the patient has received cancer treatment before the current pathway."
+            },
+            "tidligere_kreftbehandlinger": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TidligereKreftbehandling"
+              }
+            }
+          },
+          "description": "Context: Cancer and cancer treatment the patient has had before the current pathway.\nSynonyms: previous cancer, history of cancer, prior malignancy, «operated for … in 2015», «received radiotherapy to …», previously irradiated, prior radiotherapy, prior chemotherapy, treatment completed, under follow-up, surveillance, cured of, in remission.\nDo not confuse with: Treatment in the current pathway. Recurrence of the same cancer belongs to primary diagnosis/staging (r) if that is what is being treated now."
+        },
+        "biomarkører": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Biomarkor"
+          },
+          "description": "Context: Samples and analyses (pathology, molecular pathology, blood tests) relevant for diagnosis or choice of treatment.\nSynonyms: pathology, histopathology, biopsy, test result, lab result, requisition/accession number, immunohistochemistry, IHC, ER/PR, HER2, Ki-67, PD-L1, p16, HPV, EGFR, ALK, KRAS, BRAF, BRCA1/2, MSI/MMR, IDH, MGMT, 1p/19q, PSA, CEA, CA-125, NGS, mutation, «positive/negative».\nDo not confuse with: Routine blood tests (Hb, CRP, creatinine) unless used as a tumour marker.\nPatterns: Test name and result usually appear together: «p16 positive», «ER 90%», «PSA 12.3»."
+        },
+        "baseline_ctcae_scoringer": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CTCAEScoring"
+          },
+          "description": "Context: Symptoms/complaints before start of treatment, graded by CTCAE v5. Used as reference for later adverse events.\nSynonyms: complaints, symptoms, side effects, toxicity, «CTCAE grade», «gr. 2».\nDo not confuse with: Adverse events after start of treatment (belong to follow-up). Cancer symptoms may still be recorded as baseline."
+        },
+        "kliniske_studier": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/KliniskStudie"
+          },
+          "description": "Context: Participation in, or assessment for, a clinical trial/research protocol in connection with the pathway.\nSynonyms: study, trial, study patient, trial participant, clinical trial, research study, investigational, protocol, study protocol, enrolled in, included in, randomised to, randomisation, study arm, standard arm, control arm, experimental arm, screened, screening, informed consent, consented to participate, eligible, eligibility, inclusion criteria, exclusion criteria, research nurse, trial nurse, study coordinator, EudraCT, CTIS, NCT number, research ethics committee approval (REK in Norway). For Norwegian trials, use Terminologies/kliniske_kreftstudier.json as a cue – match on either `tittel` (title) or `stikktittel` (short title).\nDo not confuse with: Treatment protocol / guideline: «treated according to the NBCG protocol», «chemotherapy protocol», «standard protocol», «according to the national guidelines» are not trials unless inclusion, randomisation or consent is mentioned; MRI/CT protocol (imaging); Quality registries (NORPREG, Cancer Registry of Norway) are not clinical trials.\nPatterns: Trial names are often acronyms in capital letters, often with numbers, hyphens or a group prefix (e.g. «PROGLIO», «DBCG RT-NATURAL», «NORDIC-9», «KEYNOTE-xxx»). Record unknown names verbatim, even if they are not in any known list. Status is derived from the verb: «considered for»/«screened» → assessed; «included»/«randomised» → included; «declines»/«not eligible» → declined/not eligible.\nExamples: «The patient is included in the PROGLIO trial, randomised to the proton arm.» → name: PROGLIO, status: included; «Considered for the NORDIC-9 protocol.» → name: NORDIC-9, status: assessed; «Treated according to the current protocol for rectal cancer.» → no trial.\nSuggested additional fields: status (assessed/screened, included, declined/not eligible, completed); verbatim text excerpt as evidence."
+        }
+      }
+    },
+    "Pasientforlop": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "administrativt": {
+          "type": "object",
+          "description": "Context: Administrative personal data on the patient and the treating radiotherapy centre. Taken primarily from structured sources (NPR/EHR), rarely from free text.\nSynonyms: national ID number, personal identity number (fødselsnummer/D-number in Norway), social security number, date of birth, DOB, born, address, place of residence, municipality/county of residence, health trust, hospital, department, ward, referred from, referring hospital.\nDo not confuse with: The referring hospital (may differ from the radiotherapy centre). Dates of diagnosis or referral (not the registration date).\nFields:\n- National identity number: 11-digit national identity number or D-number.\n- Municipality number (also in NPR): 4-digit municipality number (Statistics Norway) of the patient's municipality of residence.\n- Date of birth (also in NPR): The patient's date of birth.\n- Registration date (report date): The date the report/form was created, not the date of diagnosis or treatment.\n- Radiotherapy centre (health trust): The health trust delivering the radiotherapy."
+        },
+        "innkomst_og_utredning": {
+          "$ref": "#/$defs/InnkomstOgUtredning",
+          "description": "Information at admission and work-up, before start of treatment."
+        },
+        "behandlingsoppsummering": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "behandlingsepisoder": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/TreatmentSummary"
+              },
+              "description": "Context: Overall treatment plan as decided at the MDT meeting, and the sequence of treatment modalities.\nSynonyms: MDT, multidisciplinary team meeting, tumour board, MDT meeting, treatment plan, management plan, curative, curative intent, radical, palliative, life-prolonging, life-extending, symptom relief, symptom control, local control, neoadjuvant, preoperative, induction, concurrent, concomitant, chemoradiotherapy, CRT, adjuvant, postoperative.\nDo not confuse with: The intent of individual treatments may differ from the MDT intent; use the MDT conclusion."
+            }
+          },
+          "description": "Treatment given in the current pathway."
+        },
+        "oppfølgning": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "meldinger": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Oppfolgingsmelding"
+              },
+              "description": "One report per follow-up visit."
+            }
+          },
+          "description": "Follow-up after completed treatment."
+        }
+      }
+    }
+  },
+  "description": "Structured extraction from clinical notes to NORPREG (Norwegian Radiotherapy Registry).\nProperty names and value sets (enum values) are the Norwegian registry terms and must be returned unchanged; their English meaning is given in each description.\nGeneral rules:\n- Fill in only fields supported by the text; otherwise `null`. Do not guess.\n- Include verbatim text excerpts as evidence where the schema allows it.\n- Dates are normalised to ISO format (`YYYY-MM-DD`). Incomplete dates («spring 2019») are given as precisely as possible and flagged as uncertain.\n- Negations («no sign of», «non-smoker», «ruled out») must be interpreted, not ignored.\n- Clinical notes use many abbreviations; see synonyms per category."
+}
