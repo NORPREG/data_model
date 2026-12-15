@@ -19,7 +19,7 @@ Sources in the repository:
 Translation notes:
 - Value sets are translated for readability; the stored values in the registry are the Norwegian terms in [../clinical_datamodel.md](../clinical_datamodel.md). Codes (ICD-10, TNM, NCSP, MedDRA/CTCAE) are not translated.
 - ICD-10 and NCSP examples are given with English code texts.
-- In the *LLM description* column, synonyms, examples and patterns are given in English, as an aid for interpreting English-language clinical notes with this model. They are equivalents of the Norwegian lists, not literal translations; Norway-specific concepts are explained (e.g. the national cancer patient pathway, «pakkeforløp»). The value sets remain anchored in Norwegian national terminologies. Trial names and the trial list are not translated.
+- In the *Description* column, synonyms/related terms, examples and patterns are given in English, as an aid for interpreting English-language clinical notes with this model. They are equivalents of the Norwegian lists, not literal translations; Norway-specific concepts are explained (e.g. the national cancer patient pathway, «pakkeforløp»). The value sets remain anchored in Norwegian national terminologies. Trial names and the trial list are not translated.
 - See also [rt_datamodel.md](rt_datamodel.md) and [npr_datamodel.md](npr_datamodel.md).
 
 ## General rules for LLM extraction
