@@ -32,7 +32,7 @@ The *LLM description* column is the source of the `description` fields in [clini
 - Clinical notes use many abbreviations; see synonyms per category.
 
 ## Admission and work-up
-| Category | Parameter name | Example | Value set | Type | LLM description |
+| Category | Parameter name | Example | Value set | Type | Description |
 |---|---|---|---|---|---|
 | **Demographics** |  |  |  |  | **Context:** Administrative personal data on the patient and the treating radiotherapy centre. Taken primarily from structured sources (NPR/EHR), rarely from free text.<br>**Synonyms:** national ID number, personal identity number (fødselsnummer/D-number in Norway), social security number, date of birth, DOB, born, address, place of residence, municipality/county of residence, health trust, hospital, department, ward, referred from, referring hospital.<br>**Do not confuse with:** The referring hospital (may differ from the radiotherapy centre). Dates of diagnosis or referral (not the registration date). |
 | Demographics | National identity number |  | Norwegian national identity number / D-number | string | 11-digit national identity number or D-number. |
