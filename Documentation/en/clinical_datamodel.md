@@ -19,7 +19,7 @@ Sources in the repository:
 Translation notes:
 - Value sets are translated for readability; the stored values in the registry are the Norwegian terms in [../clinical_datamodel.md](../clinical_datamodel.md). Codes (ICD-10, TNM, NCSP, MedDRA/CTCAE) are not translated.
 - ICD-10 and NCSP examples are given with English code texts.
-- In the *LLM description* column, synonyms, examples and patterns are given in English, as an aid for interpreting English-language clinical notes with this model. They are equivalents of the Norwegian lists, not literal translations; Norway-specific concepts are explained (e.g. the national cancer patient pathway, «pakkeforløp»). The value sets remain anchored in Norwegian national terminologies. Trial names and the trial list are not translated.
+- In the *Description* column, synonyms/related terms, examples and patterns are given in English, as an aid for interpreting English-language clinical notes with this model. They are equivalents of the Norwegian lists, not literal translations; Norway-specific concepts are explained (e.g. the national cancer patient pathway, «pakkeforløp»). The value sets remain anchored in Norwegian national terminologies. Trial names and the trial list are not translated.
 - See also [rt_datamodel.md](rt_datamodel.md) and [npr_datamodel.md](npr_datamodel.md).
 
 ## General rules for LLM extraction
@@ -32,7 +32,7 @@ The *LLM description* column is the source of the `description` fields in [clini
 - Clinical notes use many abbreviations; see synonyms per category.
 
 ## Admission and work-up
-| Category | Parameter name | Example | Value set | Type | LLM description |
+| Category | Parameter name | Example | Value set | Type | Description |
 |---|---|---|---|---|---|
 | **Demographics** |  |  |  |  | **Context:** Administrative personal data on the patient and the treating radiotherapy centre. Taken primarily from structured sources (NPR/EHR), rarely from free text.<br>**Synonyms:** national ID number, personal identity number (fødselsnummer/D-number in Norway), social security number, date of birth, DOB, born, address, place of residence, municipality/county of residence, health trust, hospital, department, ward, referred from, referring hospital.<br>**Do not confuse with:** The referring hospital (may differ from the radiotherapy centre). Dates of diagnosis or referral (not the registration date). |
 | Demographics | National identity number |  | Norwegian national identity number / D-number | string | 11-digit national identity number or D-number. |
@@ -58,8 +58,7 @@ The *LLM description* column is the source of the `description` fields in [clini
 | Substance use | Alcohol, typical consumption, units per week |  | Numeric | number | Typical number of alcohol units per week. |
 | **Primary diagnosis** |  |  |  |  | **Context:** The cancer diagnosis that triggers the current treatment pathway, with location and basis of diagnosis. If a main diagnosis is given, it indicates the reason for the stay (e.g. a metastasis).<br>**Synonyms:** diagnosis, Dx, presenting complaint, «referred with», ca., cancer, carcinoma, malignant, malignancy, tumour, neoplasm, mass, lesion, cT/pT, histology, biopsy result, pathology report, histopathology, cytology, ICD-10 codes (C00–D48), cancer patient pathway (national fast-track pathway, «pakkeforløp» in Norway), pathway type, MDT conclusion.<br>**Do not confuse with:** Previous cancer diagnoses (see *Previous cancer*). Differential diagnoses and suspicion («suspected», «suspicious», «cannot be ruled out») are not a confirmed diagnosis.<br>**Examples:** «Adenocarcinoma of the right upper lobe, verified by pathology 12.03.» → diagnosis C34.1, laterality Right, method Histological. |
 | Primary diagnosis | Cancer patient pathway (tumour group) |  | Childhood cancer; Bone marrow and blood cancer; Breast cancer; Gynaecological cancer; Brain tumour; Head and neck cancer; Skin cancer; Cancer of the endocrine glands; Cancer of the digestive system; Cancer of the male genital organs; Cancer of the kidney and urinary tract; Lung cancer; Lymphoma; Neuroendocrine cancer; Sarcoma; Cancer of unknown primary/other cancer; Eye cancer | enum | Overall tumour group/cancer patient pathway the course belongs to. |
-| Primary diagnosis | Primary diagnosis |  | ICD-10 | coded_value | Confirmed primary cancer diagnosis as ICD-10 code and text. The original disease of this cancer pathway. |
-| Primary diagnosis | Main diagnosis |  | ICD-10 | coded_value | Confirmed main diagnosis as ICD-10 code and text. The reason for the stay, e.g. a metastasis resulting from the primary diagnosis. |
+| Primary diagnosis | Primary diagnosis |  | ICD-10 | coded_value | Confirmed primary cancer diagnosis as ICD-10 code and text. |
 | Primary diagnosis | Anatomical location | Shoulder | Free text | string | Organ/body site of the primary tumour. |
 | Primary diagnosis | Anatomical location, laterality | Right | Free text | string | Side of the primary tumour in paired organs. |
 | Primary diagnosis | Date/time of clinical confirmation |  | ISO date/time | datetime | Date the diagnosis was confirmed (typically the date of the pathology/biopsy report). |

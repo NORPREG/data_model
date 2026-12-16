@@ -26,7 +26,7 @@ Kolonnen *LLM-beskrivelse* er kilden til `description` i [clinical_journal_llm_s
 - Journalnotater bruker mange forkortelser; se synonymer per kategori.
 
 ## Innkomst og utredning
-| Kategori | Parameternavn | Eksempel | Verdisett | Type | LLM-beskrivelse |
+| Kategori | Parameternavn | Eksempel | Verdisett | Type | Beskrivelse |
 |---|---|---|---|---|---|
 | **Demografi** |  |  |  |  | **Kontekst:** Administrative persondata om pasienten og behandlende stråleterapisenter. Hentes primært fra strukturerte kilder (NPR/EPJ), sjelden fra fritekst.<br>**Synonymer:** fnr, fødselsnr., personnummer, D-nummer, f. (født), bosted, hjemkommune, HF, sykehus, avdeling, henvist fra.<br>**Ikke forveksle med:** Henvisende sykehus (kan være et annet enn stråleterapisenteret). Datoer for diagnose eller henvisning (ikke registreringsdato). |
 | Demografi | Fødselsnummer |  | Norsk fnr/D-nummer | string | 11-sifret fødselsnummer eller D-nummer. |
@@ -52,8 +52,7 @@ Kolonnen *LLM-beskrivelse* er kilden til `description` i [clinical_journal_llm_s
 | Stimulantia | Alkohol typisk bruk, enheter i uken |  | Numerisk | number | Typisk antall alkoholenheter per uke. |
 | **Primærdiagnose** |  |  |  |  | **Kontekst:** Kreftdiagnosen som utløser det aktuelle behandlingsforløpet, med lokalisasjon og diagnosegrunnlag. Dersom det er oppgitt en hoveddiagnose, peker denne på årsaken til oppholdet (f.eks. en metastase).<br>**Synonymer:** diagnose, Dx, aktuelt, «henvises med», ca., cancer, karsinom, malign, tumor, svulst, cT/pT, histologi, biopsisvar, PAD (patologisk-anatomisk diagnose), cytologi, ICD-10-koder (C00–D48), pakkeforløp, forløpstype, MDT-konklusjon.<br>**Ikke forveksle med:** Tidligere kreftdiagnoser (se *Tidligere kreft*). Differensialdiagnoser og mistanke («mistenkt», «suspekt», «kan ikke utelukkes») er ikke bekreftet diagnose.<br>**Eksempler:** «Adenokarsinom i høyre lungeoverlapp, PAD-verifisert 12.03.» → diagnose C34.1, kroppsside Høyre, metode Histologisk. |
 | Primærdiagnose | Forløpstype |  | Barnekreft; Benmargs- og blodkreft; Brystkreft; Gynekologisk kreft; Hjernesvulst; Hode- og halskreft; Hudkreft; Kreft i endokrine kjertler; Kreft i fordøyelsessystemet; Kreft i mannlige kjønnsorganer; Kreft i nyre og urinveier; Lungekreft; Lymfom; Nevroendokrin kreft; Sarkom; Svulst av ukjent opprinnelse/annen kreft; Øyekreft | enum | Overordnet kreftgruppe/pakkeforløp forløpet tilhører. |
-| Primærdiagnose | Primærdiagnose |  | ICD10 | coded_value | Bekreftet primær kreftdiagnose som ICD-10-kode og tekst. Den opprinnelige sykdommen for dette kreftforløpet. |
-| Primærdiagnose | Hoveddiagnose |  | ICD10 | coded_value | Bekreftet hoveddiagnosediagnose som ICD-10-kode og tekst. Årsaken til oppholdet, f.eks. en metastase som resultat av primærdiagosen. |
+| Primærdiagnose | Primærdiagnose |  | ICD10 | coded_value | Bekreftet primær kreftdiagnose som ICD-10-kode og tekst. |
 | Primærdiagnose | Anatomisk lokalisering | Skulder | Fritekst | string | Organ/kroppssted for primærtumor. |
 | Primærdiagnose | Anatomisk lokalisering kroppsside | Høyre | Fritekst | string | Side for primærtumor ved parede organer. |
 | Primærdiagnose | Dato/tid for klinisk bekreftelse |  | ISO-dato/tid | datetime | Dato diagnosen ble bekreftet (typisk dato for PAD/biopsisvar). |
