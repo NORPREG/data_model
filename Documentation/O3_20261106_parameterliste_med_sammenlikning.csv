@@ -1,0 +1,650 @@
+﻿Nøkkelelement;Prioritet;Attributt;Er Longitudinell?;Status NORPREG;Semikolon-separert verdisett (evt. terminologinavn)
+Patient;Required - For PHI Systems;Patient MRN;Nei;Ja;
+Patient;Required - For Non-PHI Systems;Anonymized Patient Identifier;Nei;Ja;
+Patient;Required - For Non PHI Systems;Patient IdentifierData Set;Nei;Ja;
+Patient;Required - For PHI Systems;Date of Birth;Nei;Ja;ISO 8601 formatted including time zone yyyy-MM-ddTHH:mm:ssZ
+Patient;Required;Year of Birth;Nei;Ja;
+Patient;Required-PHI;Date of Death;Nei;Planlagt;ISO 8601 formatted string including time zone yyyy-MM-ddTHH:mm:ssZ
+Patient;Required;Age At Date of Death;Nei;Planlagt;
+Patient;Highly Desirable;Cause of Death;Nei;Nei;ICD10 Codes
+Patient;Highly Desirable;Cause of Death Attributable to Treatment;Nei;Nei;"Unknown; Probably Related; Definitely Related"
+Patient;Required;Sex at Birth;Nei;Ja;"Male; Female; Undifferentiated; Not Disclosed"
+Patient;Highly Desirable;Patient Reported Race;Nei;SSB;"American Indian or Alaska Native; Asian; Black or African American; Native Hawaiian or Other Pacific Islander; White; Indeterminate; (+ Other)"
+Patient;Highly Desirable;Patient Reported Ethnicity;Nei;SSB;"Hispanic or Latino; Not Hispanic or Latino; Indeterminate; (+ Other)"
+Patient Information;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Patient Information;Required.;AgeAtRecord;Ja;;
+Patient Information;Required;Vital Status;Nei;Planlagt;"Alive; Dead"
+Patient Information;Highly Desirable;Gender Identity;Nei;Nei;"Transgender female; Transgender male; Non-binary; Male; Female; Other; Declines to disclose; Indeterminate"
+Patient Information;Highly Desirable;Has tobacco use history;Nei;Ja;Boolean
+Patient Information;Highly Desirable;History of Tobacco Use;Nei;Annet verdisett;"Never Smoker (Individuals who have never smoked a cigarette or who smoked fewer than 100 cigarettes in their entire lifetime); Former Smoker (Individual who have smoked at least 100 cigarettes in their lifetime, but say they currently do not smoke); Nonsmoker (Individuals who currently do not smoke cigarettes, including both former smokers and never smokers); Current Smoker (Individuals who have smoked 100 cigarettes in their lifetime and currently smoke cigarettes every day (daily) or some days (nondaily)).; Smoker, current status unknown; Unknown if ever smoked"
+Patient Information;Desirable;History of Smokeless Tobacco Use;Nei;Ja;
+Patient Information;Desirable;History of ECigarettes Use;Nei;Nei;"Never Used Electronic Cigarettes; Former User of Electronic Cigarettes; Not User of Electronic Cigarettes; Current Electronic Cigarettes User; Electronic Cigarettes, current status unknown; Unknown if ever user of Electronic Cigarettes"
+Patient Information;Desirable;Alchohol Drinks per Week;Nei;Ja;
+Patient Information;Highly Desirable;Height;Nei;Ja;
+Patient Information;Highly Desirable;Weight;Nei;Ja;
+Patient Information;Optional;Smoking Pack Years;Nei;Ja;
+Patient Information;Optional;Blood Pressure;Nei;Nei;
+Patient Information;Optional;Blood Pressure Position;Nei;Nei;"Lying; Sitting; Standing; Supine"
+Patient Information;Optional;Heart Rate;Nei;Nei;
+Patient Information;Optional;Temperature Body Site;Nei;Nei;"Oral; Axillary; Rectal; Ear; Forehead"
+Patient Information;Optional;Temperature in Celsius;Nei;Nei;
+Patient Information;Desirable;Has Been On Any Clinical Trial;Nei;Ja;
+Patient Information;Optional;On Clinical Trial Number;Nei;Annet verdisett;https://clinicaltrials.gov/  https://www.clinicaltrialsregister.eu/
+Patient Information;Required;Postal Code of Domicile;Nei;Ja;
+Patient Information;Desirable;Global Positioning System Code of Domicile;Nei;Utledes;
+Patient Information;Highly Desirable;Address of Domicile;Nei;Ja;
+Patient Information;Highly Desirable;Address of Primary Care Physician;Nei;Nei;
+Patient Information;Highly Desirable;Insurance;Nei;Nei;"Private Insurance Employment Based; Private Insurance Direct Purchase; Private Insurance TRICARE; Private Insurance Other; Public Health Insurance Medicaid; Public Health Insurance Medicare; Public Health Insurance VA care; Public Health Insurance Other; Uninsured"
+Patient Information;Highly Desirable;Disability;Nei;Nei;"Hearing difficulty; Vision difficulty; Cognitive difficulty; Ambulatory difficulty; Self-care difficulty; Independent living difficulty"
+Patient Information;Highly Desirable;Caregiver of disabled person status;Nei;Nei;"Hearing difficulty; Vision difficulty; Cognitive difficulty; Ambulatory difficulty; Self-care difficulty; Independent living difficulty"
+Patient Information;Highly Desirable;Education Level;Nei;Annet verdisett;"None; Elementary School; High School Or GED; College no degree; Associates degree vocational; Associates degree academic; Bachelor's degree; Master's degree; Professional degree; Doctorate degree"
+Patient Information;Highly Desirable;Primary Language Spoken at Home;Nei;Nei;"English; Spanish; Mandarin; Cantonese; Arabic; Hindi; French; Russian; Urdu; Portuguese; Bengali; Japanese; German; Korean; Sign Language; (+ Other)"
+Patient Information;Desirable;PHI Derived Measure Item;Nei;SSB;"Median Household Income from Postal Code; Median Home Value from Postal Code; Median Household Income from County; Median Home Value from County; (+ Other)"
+Patient Information;Desirable;PHI Derived Measure Item Value;Nei;Ikke relevant;
+Patient Information;Desirable;PHI Derived Measure Item Reference;Nei;Ikke relevant;
+Diagnosis and Staging;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Diagnosis and Staging;Required.;AgeAtRecord;Ja;;
+Diagnosis and Staging;Required;IsBaseline;Nei;Utledes;"Yes; No; Unknown; (+ Other)"
+Diagnosis and Staging;Required;Staging System;Nei;Utledes;"AJCC9; AJCC8; AJCC7"
+Diagnosis and Staging;Required;ICD Version;Nei;Utledes;"ICD9; ICD10"
+Diagnosis and Staging;Required;ICD Code;Nei;Utledes;ICD code list
+Diagnosis and Staging;Optional;ICD Code Qualifier;Nei;Utledes;ICD code list
+Diagnosis and Staging;Required;Histology;Nei;Nei;"Adenocarcinoma; Adenocarcinoma with neuroendocrine features; Ductal Carcinoma; Small Cell Carcinoma; Squamous cell carcinoma, conventional; Squamous Cell - Keratinizing; Squamous Cell - Nonkeratinizing; Squamous Cell - Nonkeratinizing with maturation (“partially keratinizing”); Acantholytic squamous cell carcinoma; Adenosquamous carcinoma; Basaloid squamous cell carcinoma; Papillary squamous cell carcinoma; Spindle cell carcinoma; Verrucous carcinoma; Lymphoepithelial carcinoma; Nonkeratinizing squamous cell carcinoma-Differentiated; Nonkeratinizing squamous cell carcinoma-Undifferentiated; Nasopharyngeal papillary adenocarcinoma; Cannot be assessed, specify; Salivary gland carcinoma, specify type; Neuroendocrine carcinoma, specify type; Acinar adenocarcinoma; Mucinous (colloid) acinar adenocarcinoma; Signet ring-like cell acinar adenocarcinoma; Sarcomatoid acinar adenocarcinoma; Prostatic intraepithelial neoplasia (high grade); Intraductal carcinoma; Ductal Adenocarcinoma; Papillary Ductal Adenocarcinoma; Solid Ductal Adenocarcinomas; Urothelial Carcinoma; Squamous cell carcinoma; Basal cell carcinoma; Adenocarcinoma with neuroendocrine differentiation; Well-differentiated neuroendocrine tumor; Small cell neuroendocrine carcinoma; Large cell neuroendocrine carcinoma; Other"
+Diagnosis and Staging;Desirable;Histology_ICDO_System;Nei;Nei;
+Diagnosis and Staging;Desirable;Histology_ICDO_Code;Nei;Nei;
+Diagnosis and Staging;Desirable;Histology_ICDO_Description;Nei;Nei;
+Diagnosis and Staging;Highly Desirable;Disease Primary Site;Nei;Ja;"HN-Oral cavity; HN-Oropharynx; HN-Nasopharynx; HN-Sinonasal; HN-Larynx; HN-Hypopharynx; HN-Cutaneous melanoma; HN-Cutaneous non-melanoma; HN-Salivary; HN-Unknown primary; HN-Other; (+ Other)"
+Diagnosis and Staging;Desirable;Disease SubSite;Nei;Usikker;ICD code list
+Diagnosis and Staging;Required;Staging-T Category;Nei;Ja;"Clinical; Pathologic; Radiographic"
+Diagnosis and Staging;Required;Staging-T;Nei;Ja;"T0; T1; T1a; T1b; T1c; T2; T2a; T2b; T2c; T3; T3a; T3b; T4; Tx (only if prostate has been removed); Information Not Available; (+Other)"
+Diagnosis and Staging;Required;Staging-Clinical N;Nei;Ja;"N0; N1; N2; N2a; N2b; N2c; N3; N3a; N3b; Nx; Information Not Available"
+Diagnosis and Staging;Required;Staging-Pathologic N;Nei;Ja;"N0; N1; N2; N2a; N2b; N2c; N3; N3a; N3b; Nx; Information Not Available"
+Diagnosis and Staging;Required;Staging-M;Nei;Ja;"M0; M1; M1a; M1b; M1c; Mx; Information Not Available"
+Diagnosis and Staging;Highly Desirable;Metastatic Spread;Nei;Annet verdisett;"Information Not Available; No evidence of metastasis; Local; Oligometastatic; Widespread"
+Diagnosis and Staging;Desirable;Oligometastatic Classification;Nei;Nei;"None; Synchronous Oligometastatic; Metachronous Oligometastatic; Metachronous Oligoprogression; Repeat Oligorecurrence; Repeat Oligoprogression; Repeat Oligopersistence; Induced Oligorecurrence; Induced Oligoprogression; Induced Oligopersistence"
+Diagnosis and Staging;Optional;Imaging for Biopsy;Nei;Usikker;"Ultrasound; Magnetic Resonance Imaging; Computed Tomography"
+Diagnosis and Staging;Desirable;Margin Status for Invasive Tumor;Nei;Usikker;"Negative; Positive"
+Diagnosis and Staging;Desireable;Number of Lymph Nodes Examined;Nei;Nei;
+Diagnosis and Staging;Desireable;Number of Lymph Nodes Positive;Nei;Nei;
+Diagnosis and Staging;Desireable;Had Pathology Extra Nodal Extension;Nei;Nei;
+Diagnosis and Staging;Optional;Prior Active Surveillance;Nei;Nei;
+Diagnosis and Staging;Optional;Disease Extent Assessment Method;Nei;Annet verdisett;"MRI; PSMA-PET; Fluciclovine - PET; Choline PET; CT Scan; DECIPHER Genomic score; Liquid Biopsy; Bone Scan; (+ Other)"
+Diagnosis and Staging;Optional;Family History of Cancer;Nei;Nei;
+Diagnosis and Staging;Optional;Genetic Susceptibility Markers;Nei;Nei;"BRCA 1; BRCA 2; HOXB13; ATM; Hereditary Breast and Ovarian Syndrome; (+Other)"
+Diagnosis and Staging;Desirable;Primary ICD Codes When Treating Secondary;Nei;Ja;Current ICD standard value set e.g. ICD10
+Diagnosis and Staging;Required;Had Therapeutic Surgical Resection;Nei;Ja;
+Diagnosis and Staging;Required;SurgicalMarginStatus;Nei;Nei;"Negative; Positive"
+Diagnosis and Staging Measurement;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Diagnosis and Staging Measurement;Required.;AgeAtRecord;Ja;;
+Diagnosis and Staging Measurement;Required;Key Element;Nei;Ikke relevant;DiagStaging
+Diagnosis and Staging Measurement;Required;Key Element GUID;Nei;Ikke relevant;
+Diagnosis and Staging Measurement;Required;String Code;Nei;Ikke relevant;Use metadata lookup table
+Diagnosis and Staging Measurement;Required;Numeric Code;Nei;Ikke relevant;Use metadata lookup table
+Diagnosis and Staging Measurement;Optional;Measurement Name;Nei;Nei;"Tumor Maximum Size; Tumor Volume; Extra Nodal Extension Distance; Distance To Closest Margin; Pathology Molecular Test"
+Diagnosis and Staging Measurement;Optional;Object Measured;Nei;Nei;
+Diagnosis and Staging Measurement;Optional;Measurement Method;Nei;Nei;
+Diagnosis and Staging Measurement;Optional;Value Type;Nei;Nei;
+Diagnosis and Staging Measurement;Optional;Value Units;Nei;Nei;
+Diagnosis and Staging Measurement;Optional;Value;Nei;Nei;
+Diagnosis and Staging - Head and Neck Components;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Diagnosis and Staging - Head and Neck Components;Required.;AgeAtRecord;Ja;;
+Diagnosis and Staging - Head and Neck Components;Desirable;Had Pathology Perineural Invasion;Nei;Nei;positive/negative/informative null
+Diagnosis and Staging - Head and Neck Components;Desirable;Had Pathology Bone or Cartilage Invasion;Nei;Nei;Baliga S, Abou-Foul AK, , Yom SS, Mehanna H et al.. Essential data variables for a minimum dataset for head and neck  cancer trials and clinical research: HNCIG consensus recommendations and database. Eur J Cancer. 2024  May,203:114038. doi: 10.1016/j.ejca.2024.114038.
+Diagnosis and Staging - Head and Neck Components;Optional;Imaging Used T Staging;Nei;Ja;"Magnetic Resonance Imaging; FDG-PET; Dotatate PET; Computed Tomography; (+Other)"
+Diagnosis and Staging - Head and Neck Components;Optional;Imaging Used for N Staging;Nei;Ja;"Magnetic Resonance Imaging; FDG-PET; Computed Tomography; (+Other)"
+Diagnosis and Staging - Head and Neck Components;Optional;Imaging Used for M Staging;Nei;Ja;"Magnetic Resonance Imaging; FDG-PET; Computed Tomography; Bone Scan; Imaging not used; (+Other)"
+Diagnosis and Staging - Head and Neck Components;Highly Desirable;p16 Status;Nei;Usikker;
+Diagnosis and Staging - Head and Neck Components;Highly Desirable;HPV status;Nei;Usikker;
+Diagnosis and Staging - Head and Neck Components;Highly Desirable;Method of detecting HPV status;Nei;Nei;
+Diagnosis and Staging - Head and Neck Components;Desirable;Location of biopsy at diagnosis;Nei;Nei;
+Diagnosis and Staging - Head and Neck Components;Desirable;Type of biopsy at diagnosis;Nei;Nei;"FNA lymph node; Core biopsy; Incisional biopsy; Excisional biopsy"
+Diagnosis and Staging - Head and Neck Component Measurements;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Diagnosis and Staging - Head and Neck Component Measurements;Required.;AgeAtRecord;Ja;;
+Diagnosis and Staging - Head and Neck Component Measurements;Required;Key Element;Nei;Ikke relevant;DiagStagingHN
+Diagnosis and Staging - Head and Neck Component Measurements;Required;Key Element GUID;Nei;Ikke relevant;
+Diagnosis and Staging - Head and Neck Component Measurements;Required;String Code;Nei;Ikke relevant;Use metadata lookup table
+Diagnosis and Staging - Head and Neck Component Measurements;Required;Numeric Code;Nei;Ikke relevant;Use metadata lookup table
+Diagnosis and Staging - Head and Neck Component Measurements;Optional;Measurement Name;Nei;Ikke relevant;"Greatest Diameter Of Nerve Involved; (+Other)"
+Diagnosis and Staging - Head and Neck Component Measurements;Optional;Object Measured;Nei;Ikke relevant;
+Diagnosis and Staging - Head and Neck Component Measurements;Optional;Measurement Method;Nei;Ikke relevant;
+Diagnosis and Staging - Head and Neck Component Measurements;Optional;Value Type;Nei;Ikke relevant;"Decimal; String; Boolean; DateTime; (+Other)"
+Diagnosis and Staging - Head and Neck Component Measurements;Optional;Value Units;Nei;Ikke relevant;
+Diagnosis and Staging - Head and Neck Component Measurements;Optional;Value;Nei;Ikke relevant;
+Diagnosis and Staging - Lung Components;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Diagnosis and Staging - Lung Components;Required.;AgeAtRecord;Ja;;
+Diagnosis and Staging - Lung Components;Desirable;Operability;Nei;Nei;"Inoperable; Operable; Medically infeasible"
+Diagnosis and Staging - Lung Components;Desirable;Primary Locations;Nei;Ja;"Left Upper; Lingula; Left Lower; Left Main Bronchus; Right Upper; Right Middle; Right Lower; Right Main Bronchus; Trachea; Right Chest Wall; Left Chest Wall; Mediastinum"
+Diagnosis and Staging - Lung Components;Desirable;Invasion Site;Nei;Nei;"None; Pericardium; Heart; Great Vessels; Visceral Pleura; Mainstem Bronchus; Atelectasis to the Hilum; Chest Wall; Mediastinum; Diaphragm; Recurrent Laryngeal Nerve; Carina; Trachea; Esophagus; Spine; Phrenic Nerve"
+Diagnosis and Staging - Lung Components;Desirable;Nodal Site;Nei;Nei;"Highest Mediastinal (R&L); Upper Paratracheal (R&L); Pre-vascular and Retrotracheal; Lower Paratracheal (incl. Azygos Nodes) (R&L); Subaortic (A-P Window); Para-aortic (ascending aorta or phrenic); Subcarinal; Paraesophageal (below carina); Pulmonary Ligament (R&L); Hilar (R&L); Interlobar (R&L); Lobar (R&L); Segmental (R&L); Subsegmental (R&L)"
+Diagnosis and Staging - Lung Components;Desirable;Nodal Sites Sample Method;Nei;Nei;"Pathology; Biopsy; Endobronchial Ultrasound (EBUS); Endo-esophageal Ultrasound (EUS); PET"
+Diagnosis and Staging - Lung Components;Desirable;Metastatic Site;Nei;Ja;"None; Pleural Effusion; Pericardial Effusion; Pericardial Nodules; Contralateral Lobe Nodule; Single Extrathoracic Metastasis; Multiple Extrathoracic Metastasis"
+Diagnosis and Staging - Lung Component Measurements;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Diagnosis and Staging - Lung Component Measurements;Required.;AgeAtRecord;Ja;;
+Diagnosis and Staging - Lung Component Measurements;Required;Key Element;Nei;Ikke relevant;DiagStagingLung
+Diagnosis and Staging - Lung Component Measurements;Required;Key Element GUID;Nei;Ikke relevant;
+Diagnosis and Staging - Lung Component Measurements;Required;String Code;Nei;Ikke relevant;Use metadata lookup table
+Diagnosis and Staging - Lung Component Measurements;Required;Numeric Code;Nei;Ikke relevant;Use metadata lookup table
+Diagnosis and Staging - Lung Component Measurements;Optional;Measurement Name;Nei;Ikke relevant;
+Diagnosis and Staging - Lung Component Measurements;Optional;Object Measured;Nei;Ikke relevant;
+Diagnosis and Staging - Lung Component Measurements;Optional;Measurement Method;Nei;Ikke relevant;
+Diagnosis and Staging - Lung Component Measurements;Optional;Value Type;Nei;Ikke relevant;"Decimal; String; Boolean; DateTime; (+Other)"
+Diagnosis and Staging - Lung Component Measurements;Optional;Value Units;Nei;Ikke relevant;
+Diagnosis and Staging - Lung Component Measurements;Optional;Value;Nei;Ikke relevant;
+Diagnosis and Staging - Breast Components;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Diagnosis and Staging - Breast Components;Required.;AgeAtRecord;Ja;;
+Diagnosis and Staging - Breast Components;Desirable;ER;Nei;Usikker;"Positive; Low Positive; Negative; Erratum: Breast Cancer-Major changes in the American Joint Committee on Cancer eighth edition cancer staging manual. CA Cancer J Clin. 2017 Jul 8;67(4):345. doi: 10.3322/caac.21401. Epub 2017 May 12. Erratum for: CA Cancer J Clin. 2017 Jul 8;67(4):290-303. doi: 10.3322/caac.21393. PMID: 28689371."
+Diagnosis and Staging - Breast Components;Desirable;PR;Nei;Usikker;"Positive; Low Positive; Negative"
+Diagnosis and Staging - Breast Components;Desirable;HER2;Nei;Usikker;
+Diagnosis and Staging - Breast Components;Desirable;Grade;Nei;Usikker;
+Diagnosis and Staging - Breast Components;Desirable;Oncotype DX 21-gene Recurrence Score (RS);Nei;Usikker;
+Diagnosis and Staging - Breast Component Measurements;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Diagnosis and Staging - Breast Component Measurements;Required.;AgeAtRecord;Ja;;
+Diagnosis and Staging - Breast Component Measurements;Required;Key Element;Nei;Ikke relevant;DiagStagingBreast
+Diagnosis and Staging - Breast Component Measurements;Required;Key Element GUID;Nei;Ikke relevant;
+Diagnosis and Staging - Breast Component Measurements;Required;String Code;Nei;Ikke relevant;Use metadata lookup table
+Diagnosis and Staging - Breast Component Measurements;Required;Numeric Code;Nei;Ikke relevant;Use metadata lookup table
+Diagnosis and Staging - Breast Component Measurements;Optional;Measurement Name;Nei;Ikke relevant;
+Diagnosis and Staging - Breast Component Measurements;Optional;Object Measured;Nei;Ikke relevant;
+Diagnosis and Staging - Breast Component Measurements;Optional;Measurement Method;Nei;Ikke relevant;
+Diagnosis and Staging - Breast Component Measurements;Optional;Value Type;Nei;Ikke relevant;"Decimal; String; Boolean; DateTime; (+Other)"
+Diagnosis and Staging - Breast Component Measurements;Optional;Value Units;Nei;Ikke relevant;
+Diagnosis and Staging - Breast Component Measurements;Optional;Value;Nei;Ikke relevant;
+Diagnosis and Staging - Prostate Components;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Diagnosis and Staging - Prostate Components;Required.;AgeAtRecord;Ja;;
+Diagnosis and Staging - Prostate Components;Required;Had Prostatectomy;Nei;Usikker;
+Diagnosis and Staging - Prostate Components;Required;ProstatectomyMarginStatus;Nei;Usikker;"Negative; Positive"
+Diagnosis and Staging - Prostate Components;Desirable;Initial Prostate Volume;Nei;Nei;
+Diagnosis and Staging - Prostate Components;Optional;Imaging Used T Staging;Nei;Ja;"Magnetic Resonance Imaging; PSMA-Positron emission tomography; Fluciclovine - Positron emission tomography; Choline Positron emission tomography; Computed Tomography; (+Other)"
+Diagnosis and Staging - Prostate Components;Optional;Imaging Used for N Staging;Nei;Ja;"Magnetic Resonance Imaging; PSMA-Positron emission tomography; Fluciclovine - Positron emission tomography; Choline Positron emission tomography; Computed Tomography; (+Other)"
+Diagnosis and Staging - Prostate Components;Optional;Imaging Used for M Staging;Nei;Ja;"Magnetic Resonance Imaging; PSMA - Positron emission tomography; Fluciclovine - Positron emission tomography; Choline Positron emission tomography; Computed Tomography; Bone Scan; Imaging not used; (+Other)"
+Diagnosis and Staging - Prostate Components;Highly Desirable;PSA Value;Nei;Usikker;
+Diagnosis and Staging - Prostate Components;Highly Desirable;Primary Gleason Score at Biopsy;Nei;Usikker;
+Diagnosis and Staging - Prostate Components;Highly Desirable;Secondary Gleason Score at Biopsy;Nei;Usikker;
+Diagnosis and Staging - Prostate Components;Desirable;Tertiary Gleason Score at Biopsy;Nei;Usikker;
+Diagnosis and Staging - Prostate Components;Desirable;Primary Gleason Score at Prostatectomy;Nei;Usikker;
+Diagnosis and Staging - Prostate Components;Desirable;Secondary Gleason Score at Prostatectomy;Nei;Usikker;
+Diagnosis and Staging - Prostate Components;Desirable;Tertiary Gleason Score at Prostatectomy;Nei;Usikker;
+Diagnosis and Staging - Prostate Components;Desirable;Number Of Cores;Nei;Usikker;
+Diagnosis and Staging - Prostate Components;Desirable;Number Of Gleason 8-10 Cores;Nei;Usikker;
+Diagnosis and Staging - Prostate Components;Desirable;Number Of PositiveCores;Nei;Usikker;
+Diagnosis and Staging - Prostate Component Measurements;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Diagnosis and Staging - Prostate Component Measurements;Required.;AgeAtRecord;Ja;;
+Diagnosis and Staging - Prostate Component Measurements;Required;Key Element;Nei;Ikke relevant;DiagStagingProst
+Diagnosis and Staging - Prostate Component Measurements;Required;Key Element GUID;Nei;Ikke relevant;
+Diagnosis and Staging - Prostate Component Measurements;Required;String Code;Nei;Ikke relevant;Use metadata lookup table
+Diagnosis and Staging - Prostate Component Measurements;Required;Numeric Code;Nei;Ikke relevant;Use metadata lookup table
+Diagnosis and Staging - Prostate Component Measurements;Optional;Measurement Name;Nei;Ikke relevant;
+Diagnosis and Staging - Prostate Component Measurements;Optional;Object Measured;Nei;Ikke relevant;
+Diagnosis and Staging - Prostate Component Measurements;Optional;Measurement Method;Nei;Ikke relevant;
+Diagnosis and Staging - Prostate Component Measurements;Optional;Value Type;Nei;Ikke relevant;"Decimal; String; Boolean; DateTime; (+Other)"
+Diagnosis and Staging - Prostate Component Measurements;Optional;Value Units;Nei;Ikke relevant;
+Diagnosis and Staging - Prostate Component Measurements;Optional;Value;Nei;Ikke relevant;
+Diagnosis and Staging -Treatment Overview;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Diagnosis and Staging -Treatment Overview;Required.;AgeAtRecord;Ja;;
+Diagnosis and Staging -Treatment Overview;Required;Radiation Therapy As Part of Treatment;Nei;Ja;"Yes; No; Indeterminate"
+Diagnosis and Staging -Treatment Overview;Highly Desirable;Days From Diagnosis and Staging to Radiation Therapy;Nei;Utledes;
+Diagnosis and Staging -Treatment Overview;Required;Systemic Therapy As Part of Treatment;Nei;Ja;"Yes; No; Indeterminate"
+Diagnosis and Staging -Treatment Overview;Highly Desirable;Days From Diagnosis and Staging to Systemic Therapy;Nei;Utledes;
+Diagnosis and Staging -Treatment Overview;Required;Surgical Procedure As Part of Treatment;Nei;Ja;"Yes; No; Indeterminate"
+Diagnosis and Staging -Treatment Overview;Highly Desirable;Days From Diagnosis and Staging to Surgical Procedure;Nei;Utledes;
+Patient Treatment Outcome;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Patient Treatment Outcome;Required.;AgeAtRecord;Ja;;
+Patient Treatment Outcome;Required;IsBaseline;Nei;Ja;"Yes; No; Unknown; (+ Other)"
+Patient Treatment Outcome;Required;Disease Status;Nei;Annet verdisett;"Under Treatment; No evidence of disease (NED); Stable Disease; Partial Response; Progressive Disease; Indeterminate (possible pseudo-progression); Complete Response; Biochemical Recurrence (serum); Biochemical (ctDNA) Recurrence; Primary Recurrence; Local Recurrence; Nodal Recurrence; Distant Recurrence; Second Primary Cancer; Metastatic; (+Other)"
+Patient Treatment Outcome;Highly Desirable;Evaluation Basis of Disease Status;Nei;Annet verdisett;"Physical exam; PSA; Plain film radiographs; Bone scan; Magnetic Resonance Imaging; Computed Tomography; Biochemical marker (PSA); PET-CT (PSMA); PET-CT (F-18 fluciclovine); PET-CT (C-11 choline); ctDNA; biopsy; (+Other)"
+Patient Treatment Outcome;Highly Desirable;Site of Recurrence;Nei;Nei;"Primary; Primary- None; Primary - Prostate; Primary - Seminal Vesicles; Nodal-None; Nodal-Pelvic; Nodal-Aortic; Nodal-Cervical; Nodal-Distant; Distant-None; Distant- CHAARTED-Low Volume; Distant-CHAARTED-High Volume; Metastatic-Bone; Metastatic-Viscera; Metastatic-Lung; Metastatic-Liver; Metastatic-Mediastinum"
+Patient Treatment Outcome;Desirable;Recurrence In Field vs Out of field;Nei;Nei;"Infield-PTV; Infield-Nodal; Infield-Central High Dose Failure; Infield-Peripheral High Dose Failure; Infield-Central Elective Dose Failure; Infield-Extraneous Dose Failure; Out of Field"
+Provider Reported Toxicity;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Provider Reported Toxicity;Required.;AgeAtRecord;Ja;;
+Provider Reported Toxicity;Required;Toxicity Coding System;Nei;Ja;CTCAE v5.0
+Provider Reported Toxicity;Required;Toxicity Measure;Nei;Ja;"No toxicity assessment; Rectal Hemorrhage (Priority 1); Urinary Incontinence (Priority 1); Urinary Retention (Priority 1); Erectile Dysfunction (Priority 1); Hematuria (Priority 1); Dysuria (Priority 1); Rectal Fistula (Priority 1); Urinary Urgency (Priority 1); Urinary Frequency (Priority 1); Urinary Fistula (Priority 1); Proctitis (Priority 1); Fecal Incontinence (Priority 1); Rectal Perforation (Priority 1); Diarrhea (Priority 1); Rectal Ulcer (Priority 1); Urinary Tract Obstruction (Priority 2); Rectal Pain (Priority 2); Cystitis Noninfective (Priority 2); Urinary Tract Pain (Priority 2); Bladder Spasms (Priority 2); Hot flashes (Priority 2); Rectal Stenosis (Priority 2); Fatigue (Priority 2); Rectal Mucositis (Priority 2); Hemorrhoids (Priority 2); Rectal Fissure (Priority 2); Depression (Priority 2); Ejaculation Disorder (Priority 2); Libido Decrease (Priority 2); Gynecomastia (Priority 2); (+ Other)"
+Provider Reported Toxicity;Required;Toxicity Value;Nei;Ja;"0; 1; 2; 3; 4; 5"
+Patient Reported Outcome;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Patient Reported Outcome;Required.;AgeAtRecord;Ja;;
+Patient Reported Outcome;Required;PRO Instrument;Nei;KRG;"EPIC-26 (Priority 1); EORTC QLQ-PR25; EORTC; FACT-P; PRO-CTCAE; MDASI-HN; MDADI; EQ5D; FACT-HN; XQ; EORTC HN35; HEART (aligns to ASTRO Health Policy recommendations)"
+Patient Reported Outcome;Required;PRO Question ID;Nei;KRG;
+Patient Reported Outcome;Required;PRO Question;Nei;KRG;
+Patient Reported Outcome;Required;PRO Question Response;Nei;KRG;
+Performance Score;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Performance Score;Required.;AgeAtRecord;Ja;;
+Performance Score;Required;Scoring System;Nei;Ja (ECOG + CFS);"Karnofsky; ECOG"
+Performance Score;Required;Performance Score Value;Nei;Ja (ECOG + CFS);Karnofsky = 0-100 (list 100 first since it is good performance and most common), ECOG =0-5 (list 0 first since it is good performance and most common)
+Radiation Therapy Course;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Radiation Therapy Course;Required.;AgeAtRecord;Ja;;
+Radiation Therapy Course;Required;Radiation Therapy Course Facility;Nei;Ja;
+Radiation Therapy Course;Required;Radiation Therapy Course Facility Postal Code;Nei;Ja;
+Radiation Therapy Course;Optional;Global Positioning System Code of Radiation Therapy Course Facility;Nei;Utledes;
+Radiation Therapy Course;Highly Desirable;Radiation Therapy Course Facility Address;Nei;Ja;
+Radiation Therapy Course;Highly Desirable;Name of Radiation Therapy Course;Nei;Ja;
+Radiation Therapy Course;Highly Desirable;Course Objective;Nei;Ja;"Definitive; Palliative; Supportive"
+Radiation Therapy Course;Required;Number Of Sessions in Course;Nei;Ja;
+Radiation Therapy Course;Required;Course Involves ReIrradiation;Nei;Ja;
+Radiation Therapy Course;Highly Desirable;ReIrradiation Doses Evaluated;Nei;Nei;
+Radiation Therapy Course;Optional;Residence During Treatment;Nei;Nei;"Primary Residence; Other Location; Other Location Subsidized"
+Radiation Therapy Course;Optional;Patient Helper Brought;Nei;Nei;
+Radiation Therapy Course;Optional;Distance To Patient Primary Residence Direct;Nei;Utledes;
+Radiation Therapy Course;Optional;Distance To Patient Primary Residence Direct Method;Nei;Utledes;"Country; State; Province; County; City; Postal Code; Address; GPS; (+Other)"
+Radiation Therapy Course;Optional;Distance To Patient Primary Residence Direct Units;Nei;Utledes;"Miles; Kilometers"
+Radiation Therapy Course;Optional;Distance To Patient Primary Residence Driving;Nei;Utledes;
+Radiation Therapy Course;Optional;Distance To Patient Primary Residence Driving Method;Nei;Utledes;
+Radiation Therapy Course;Optional;Distance To Patient Primary Residence Driving Units;Nei;Utledes;"Miles; Kilometers"
+Radiation Therapy Course - Target Dose;Required;Target Volume;Nei;Ja;AAPM/ASTRO BDSC list applied in CodeX
+Radiation Therapy Course - Target Dose;Required;Target Volume Dose;Nei;Ja;AAPM/ASTRO BDSC list applied in CodeX
+Radiation Therapy Course - Target Dose;Required;Dose Unit;Nei;Ja;"cGy; Gy; CGE; RBE"
+Radiation Therapy Course - Event;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Radiation Therapy Course - Event;Required.;AgeAtRecord;Ja;;
+Radiation Therapy Course - Event;Highly Desirable;Course Event Type;Nei;Usikker;"Simulation_RadOnc_CT; Simulation_RadOnc_MR; Simulation_RadOnc_OnSet; Simulation_RadOnc_PET; Simulation_Diagnostic_CT; Simulation_Diagnostic_MR; Simulation_Diagnostic_PET; Simulation_Diagnostic_SPECT; Simulation_Other; Treatment Started; Treatment Completed; Refusal of treatment by patient; Financial Problem; Patient Has Moved Away; No Response To Treatment; Treatment Not Available; Lost to Follow-up; Treatment Not Tolerated; Radiotherapy course changed due to toxicity(Request SNOMED Code); Treatment Break Due to Toxicity (Request SNOMED Code); Treatment Break Due to Patient Non-Toxicity (Request SNOMED Code); Treatment Missed-Patient lacking transportation; Treatment Missed -Patient cannot secure time away from work; Treatment Missed- Patient cannot secure dependent care; Patient Died During Course (Request SNOMED Code); Patient Transferred to Different Institution"
+Radiation Therapy Course - Session;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Radiation Therapy Course - Session;Required.;AgeAtRecord;Ja;;
+Radiation Therapy Course - Session;Required;Session Number In Course;Nei;Ja;
+Radiation Therapy Course - Session;Desirable;Duration of Session;Nei;Ja;
+Radiation Therapy Course - Session;Optional;Duration of Radiation Delivery in Session;Nei;Ja;
+Radiation Therapy Course - Session;Optional;Number of CT Images Used in Session;Nei;Usikker;
+Radiation Therapy Course - Session;Optional;Number of kV Images Used in Session;Nei;Usikker;
+Radiation Therapy Course - Session;Optional;Number of MV Images Used in Session;Nei;Usikker;
+Radiation Therapy Course - Session;Optional;Setup Details;Nei;Nei;"Used Anesthesia; Used Conscious Sedation; Used Medication for Anxiety; (+Other)"
+Radiation Therapy Phase;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Radiation Therapy Phase;Required.;AgeAtRecord;Ja;;
+Radiation Therapy Phase;Required;Phase Name;Nei;Ja;
+Radiation Therapy Phase;Required;Technique;Nei;Ja;"IMRT; VMAT; 3D; 2D; IORT"
+Radiation Therapy Phase;Required;Modality;Nei;Ja;"Photon; Electron; Proton; Carbon; Neutron; LDR-PERM; LDR-TEMP; PDR; HDR; EBRACHY; RADPHARM"
+Radiation Therapy Phase;Required;Number of Phase Fractions;Nei;Ja;
+Radiation Therapy Phase - Target Dose;Required;Target Volume;Nei;Ja;AAPM/ASTRO BDSC list applied in CodeX
+Radiation Therapy Phase - Target Dose;Required;Target Volume Dose;Nei;Ja;AAPM/ASTRO BDSC list applied in CodeX
+Radiation Therapy Phase - Target Dose;Required;Dose Unit;Nei;Ja;"cGy; Gy; CGE"
+Radiation Therapy Prescription;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Radiation Therapy Prescription;Required.;AgeAtRecord;Ja;;
+Radiation Therapy Prescription;Required;Name of Radiation Therapy Prescription;Nei;Ja;
+Radiation Therapy Prescription;Required;Number of Treatment Sessions;Nei;Ja;
+Radiation Therapy Prescription;Required;RTPrescription_NSessionsPerDay;Nei;Ja;
+Radiation Therapy Prescription;Required;Number of Sessions Per Week;Nei;Utledes;
+Radiation Therapy Prescription;Highly Desirable;Is Plan Prescription;Nei;Utledes;
+Radiation Therapy Prescription;Highly Desirable;Is Phase Prescription;Nei;Utledes;
+Radiation Therapy Prescription;Highly Desirable;Is Course Cumulative Prescription;Nei;Utledes;
+Radiation Therapy Prescription - Target Dose;Required;Target Volume;Nei;Ja;AAPM/ASTRO BDSC list applied in CodeX
+Radiation Therapy Prescription - Target Dose;Required;Target Volume Dose;Nei;Ja;AAPM/ASTRO BDSC list applied in CodeX
+Radiation Therapy Prescription - Target Dose;Required;Dose Unit;Nei;Ja;"cGy; Gy; CGE"
+Radiation Therapy Prescription - Dose Objective;Required;Structure Type;Nei;Nei;"Target; Organ at Risk"
+Radiation Therapy Prescription - Dose Objective;Desirable;Component Structures;Nei;Nei;TG-263 for structure names and SNOMED for Codes.
+Radiation Therapy Prescription - Dose Objective;Required;Structure Name;Nei;Nei;AAPM TG-263
+Radiation Therapy Prescription - Dose Objective;Highly Desirable;Objective Priority;Nei;Nei;"Required (1); Highly Desirable (2); Desirable (3)"
+Radiation Therapy Prescription - Dose Objective;Required;Dose Objective;Nei;Nei;AAPM TG-263
+Radiation Therapy Prescription - Dose Objective;Required;Objective Condition;Nei;Nei;"=; <; <=; >; >=; ALARA"
+Radiation Therapy Prescription - Dose Objective;Required;Value;Nei;Nei;
+Treated Radiation Therapy Plan;Required;Plan Name;Nei;Ja;
+Treated Radiation Therapy Plan;Highly Desirable;Treatment Planning System;Nei;Ja;
+Treated Radiation Therapy Plan;Highly Desirable;Treatment Planning Algorithm;Nei;Ja;
+Treated Radiation Therapy Plan;Highly Desirable;Dose Calculation Voxel Size;Nei;Ja;
+Treated Radiation Therapy Plan;Highly Desirable;UsedHeterogeneityCorrection;Nei;Ja;
+Treated Radiation Therapy Plan;Desirable;Treatment Planning Generation;Nei;Nei;"Manual; Automatic; Automated-Commercial System; Automated-In-house System"
+Treated Radiation Therapy Plan;Required;Number of Fractions Intended;Nei;Ja;
+Treated Radiation Therapy Plan;Required;Number of Fractions Treated;Nei;Ja;
+Treated Radiation Therapy Plan;Required;Adaptation Or Revision;Nei;Utledes;"Intra-fraction adaptation; Inter-fraction adaptation; Revision"
+Treated Radiation Therapy Plan;Optional;Reason For Adaptation Or Revision;Nei;Nei;
+Treated Radiation Therapy Plan;Optional;Adaptation Or Revision Of Plan Name;Nei;Ja;
+Treated Radiation Therapy Plan;Required;Modality;Nei;Ja;"Photon; Electron; Proton; Carbon; Neutron; LDR-PERM; LDR-TEMP; PDR; HDR; EBRACHY; RADPHARM"
+Treated Radiation Therapy Plan;Highly Desirable;Dose Expressed To Material;Nei;Ja;"Water; Muscle"
+Treated Radiation Therapy Plan;Required;Dose Delivery Category;Nei;Utledes;"Conventional; Hypofractionation; Moderately Hypofractionated; Ultrahypofractionated; SBRT; SRS; IORT"
+Treated Radiation Therapy Plan;Required;Is plan representing cumulative phase;Nei;Ja;
+Treated Radiation Therapy Plan;Required;Is plan representing cumulative course;Nei;Ja;
+Treated Radiation Therapy Plan;Required;Is Plan Sum;Nei;Ja;
+Treated Radiation Therapy Plan;Highly Desirable;DicomImageSeries_UID;Nei;Ja;
+Treated Radiation Therapy Plan;Highly Desirable;DicomStructureSet_UID;Nei;Ja;
+Treated Radiation Therapy Plan;Highly Desirable;DicomPlan_UID;Nei;Ja;
+Treated Radiation Therapy Plan;Highly Desirable;DicomDose_UID;Nei;Ja;
+Treated Radiation Therapy Plan;Highly Desirable;Plan Sum Registration Method;Nei;Nei;"Rigid; Deformable"
+Treated Radiation Therapy Plan;Highly Desirable;Plan Sum Basis;Nei;Nei;"Planned Doses; Accumulated Dose (i.e. Dose Calculated from CBCT at Delivery )"
+Treated Radiation Therapy Plan;Highly Desirable;Image Guidance Used;Nei;Nei;"None; kV - radiograph; kV - fluorograph; MV - radiograph; CT - kV; CT - MV; Conebeam CT - kV; Conebeam CT - MV; CT On Rails; MR; Ultrasound; Optical Monitoring System"
+Treated Radiation Therapy Plan;Highly Desirable;Patient Position;Nei;Ja;"Supine; Prone; Inclined; Decubitus; Standing; Sitting; Knee-chest; Dorsal recumbent; Squatting; Lithotomy"
+Treated Radiation Therapy Plan;Desirable;Used Fiducial Markers for Image Guidance;Nei;Nei;Boolean
+Treated Radiation Therapy Plan;Desirable;Fiducial Marker Types;Nei;Nei;"None; Gold Seed; Radiofrequency; Carbon Seed; Stents; Surgical Clips; Coil"
+Treated Radiation Therapy Plan;Desirable;Used Surface Guidance;Nei;Nei;
+Treated Radiation Therapy Plan;Desirable;Used Spacer;Nei;Nei;
+Treated Radiation Therapy Plan;Desirable;Used Plan Assessment;Nei;Nei;
+Treated Radiation Therapy Plan;Desirable;Frequency of Plan Assessment;Nei;Nei;"Once; Weekly; Biweekly; Per Session; Per Session - Before Plan Delivery; Per Session - After Plan Delivery; Per Session - Midpoint of Plan Delivery"
+Treated Radiation Therapy Plan;Optional;Intrafraction Verification Category;Nei;Nei;"Points or fiducials; Projection; Surface; Volumetric Anatomic; Volumetric Biological"
+Treated Radiation Therapy Plan;Optional;Intrafraction Verification Modality;Nei;Nei;"Radiofrequency; Ultrasound; Orthogonal X Rays; Single field X Rays; Computed Tomography; Optical; Thermal; MRI"
+Treated Radiation Therapy Plan;Desirable;Intrafraction Treatment Modulation;Nei;Nei;"Gating; MLC Tracking; Gantry Tracking; None; (+ Other)"
+Treated Radiation Therapy Plan;Desirable;Used Breath Control as Part of Treatment;Nei;Nei;
+Treated Radiation Therapy Plan;Desirable;Breath Control Methods Used;Nei;Nei;"None; Active Breath Control; SDX; Compression; Voluntary Breath Hold; Gating; (+Other)"
+Treated Radiation Therapy Plan;Optional;Type Of Patient Positioning Device;Nei;Nei;"None; Mask Regular Thickness; Mask Reinforced Thickness; Bite Block; Mask Includes Shoulders; Mask Does Not Include Shoulders; Custom Cradle Full Body; Custom Cradle Treatment Area; 3D Printed Device; Foot Blocks; Breast Board Supine; Breast Board Prone; Angle Board; Device Indexed to Couch; Vendor Specific; (+Other)"
+Treated Radiation Therapy Plan;Desirable;Daily Bowel And Or Bladder Management;Nei;Nei;"None; Bowel; Bladder Empty; Bladder Full; Gastric Filling"
+Radiation Therapy Treated Plan - Target Dose;Required;Target Volume;Nei;Ja;AAPM/ASTRO BDSC list applied in CodeX
+Radiation Therapy Treated Plan - Target Dose;Required;Target Volume Dose;Nei;Ja;AAPM/ASTRO BDSC list applied in CodeX
+Radiation Therapy Treated Plan - Target Dose;Required;Dose Unit;Nei;Ja;"cGy; Gy; CGE"
+Reirradiation Evaluation;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Reirradiation Evaluation;Required.;AgeAtRecord;Ja;;
+Reirradiation Evaluation;Required;Reirradiation Value Type;Nei;Nei;"Component; Cumulative"
+Reirradiation Evaluation;Desirable;Reirradiation Evaluation Course Names;Nei;Nei;
+Reirradiation Evaluation;Required;ComponentValueNumberOfSessions;Nei;Nei;
+Reirradiation Evaluation;Required;Years From Prior Treatment;Nei;Ja;
+Reirradiation Evaluation;Required;Tissue Recovery Weighting Factor;Nei;Nei;
+Reirradiation Evaluation;Optional;Standardized Minimal Time Before Tissue Recovery Weighting Factor;Nei;Nei;
+Reirradiation Evaluation;Required;Prior Dose Estimate Basis;Nei;Nei;"DICOM RT; Radiation Treatment Plan Documents; Clinician Notes; Mockup Prior Plan on Current Structure Set; No information available"
+Reirradiation Evaluation;Required;Registration Basis;Nei;Nei;"Rigid Registration; Deformable Registration; Point Dose Estimate"
+Reirradiation Evaluation;Desirable;Primary Organs Directing Registration;Nei;Ja;TG-263
+Reirradiation Evaluation Dose Volume Histogram Metric;Required;Structure Name;Nei;Nei;TG263
+Reirradiation Evaluation Dose Volume Histogram Metric;Required;DVH Metric Name;Nei;Nei;TG263
+Reirradiation Evaluation Dose Volume Histogram Metric;Required;DVH Metric Value;Nei;Nei;TG263
+Reirradiation Evaluation Dose Volume Histogram Metric;Required;DVH Metric Comparison Type;Nei;Nei;">=; <=; >; <; =; !="
+Treatment Plan Details - BeamCalculationParameters;Required;Parameter Name;Nei;Nei;
+Treatment Plan Details - BeamCalculationParameters;Required;Parameter Description;Nei;Nei;
+Treatment Plan Details - BeamCalculationParameters;Required;Parameter Type;Nei;Nei;"Algorithm; Calculation; (+ Other)"
+Treatment Plan Details - BeamCalculationParameters;Required;Parameter Units;Nei;Nei;
+Treatment Plan Details - BeamCalculationParameters;Required;Parameter Value;Nei;Nei;
+Treatment Plan Details - External Beam Radiation Therapy;Required;Technique;Nei;Ja;"IMRT; VMAT; 3D; 2D; IORT"
+Treatment Plan Details - External Beam Radiation Therapy;Optional;IMRT Leaf Motion;Nei;Ja;"Sliding Window; Multiple Static Segments; None"
+Treatment Plan Details - External Beam Radiation Therapy;Required;Delivery Device;Nei;Ja;"Linac; Ring Linac; MR Linac; Robotic Linac; kV; Multi-Source"
+Treatment Plan Details - External Beam Radiation Therapy;Required;Energy;Nei;Ja;None specified
+Treatment Plan Details - Brachytherapy;Required;Technique;Nei;Nei;"CAV; CAV-IMB; INSTIT; VASC; LUM; IORT; SURF"
+Treatment Plan Details - Brachytherapy;Required;Delivery Device;Nei;Nei;"Tandem; Ovoid; Ring; Cylinder; Heyman Capsules; Seeds; Catheter; Catheter Flap; Eye Plaque; Mold Applicator; Balloon Style; Strut Style; Hybrid"
+Treatment Plan Details - Brachytherapy;Required;Energy;Nei;Nei;None specified
+Treatment Plan Details - Radiopharmaceutical;Required;Technique;Nei;Nei;"Oral; Vascular"
+Treatment Plan Details - Radiopharmaceutical;Required;Energy;Nei;Nei;None specified
+Treatment Plan Details - Hadrons;Required;Area Coverage Method;Nei;Ja;"Passive Scattering; Spot Scanning; Uniform Active Scanning; Continuous Scanning; Mixed"
+Treatment Plan Details - Hadrons;Highly Desirable;Field Optimization Method;Nei;Ja;"Single field; Multi-field"
+Treatment Plan Details - Hadrons;Required;Robust Optimization;Nei;Usikker;"Optimization to CTV; Optimization to PTV"
+Treatment Plan Details - Hadrons;Required;Relative Biological Effectiveness (RBE) Basis;Nei;Usikker;"Fixed; LET based; Variable biologic model"
+Treatment Plan Details - Hadrons;Required;Relative Biological Effectiveness (RBE);Nei;Usikker;
+Treatment Plan Details - Hadrons;Required;Used Repainting;Nei;Usikker;
+Treatment Plan Details - Hadrons;Highly Desirable;Repainting Technique;Nei;Usikker;"Volumetric repainting; Layer Repainting; Spot dose repainting; Phase correlated repainting"
+Treatment Plan Details - Hadrons;Highly Desirable;Ridge Filter;Nei;Nei;
+Treatment Plan - Field Details - Hadrons;Required;Field Name;Nei;Ja;
+Treatment Plan - Field Details - Hadrons;Required;Range Shifter;Nei;Ja;"None; Patient Level Bolus; In Beam Range Shifter; 2D patient Compensator"
+Treatment Plan - Field Details - Hadrons;Highly Desirable;UsedAperture;Nei;Ja;
+Treatment Plan Quality Assurance Measurement;Required;Name;Nei;Nei;
+Treatment Plan Quality Assurance Measurement;Required;References;Nei;Nei;
+Treatment Plan Quality Assurance Measurement;Required;Description;Nei;Nei;
+Treatment Plan Quality Assurance Measurement;Required;Device Make;Nei;Nei;
+Treatment Plan Quality Assurance Measurement;Required;Device Model;Nei;Nei;
+Treatment Plan Quality Assurance Measurement;Required;Device Type;Nei;Nei;"Ionization Chamber; Diode Detector; Diamond Detector; Film; Chamber Array; Diode Array; Portal Imager; (+Other)"
+Treatment Plan Quality Assurance Measurement;Required;Setup Information;Nei;Nei;
+Treatment Plan Quality Assurance Measurement;Required;Parameters;Nei;Nei;
+Treatment Plan Quality Assurance Measurement;Required;Value Units;Nei;Nei;
+Treatment Plan Quality Assurance Measurement;Required;Comparison Value;Nei;Nei;
+Treatment Plan Quality Assurance Measurement;Required;Comparison Condition;Nei;Nei;"=; <; <=; >; >=; ALARA"
+Treatment Plan Quality Assurance Measurement;Required;Comparison Tolerance;Nei;Nei;
+Treatment Plan Quality Assurance Measurement;Required;Measured Value;Nei;Nei;
+Treatment Plan Quality Assurance Measurement;Required;PassFail;Nei;Nei;"Pass; Fail; Report"
+Treatment Plan Quality Assurance Measurement;Optional;Duration of Measurement;Nei;Nei;
+Treatment Plan Quality Assurance Measurement;Optional;Duration of Reporting;Nei;Nei;
+Treated Radiation Therapy Plan - Fraction;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Treated Radiation Therapy Plan - Fraction;Required.;AgeAtRecord;Ja;;
+Treated Radiation Therapy Plan - Fraction;Required;Fraction Number of Treated Plan;Nei;Ja;
+Treated Radiation Therapy Plan - Fraction;Required;Session Number;Nei;Ja;
+Treated Radiation Therapy Plan - Fraction;Desirable;Duration Treating Plan Radiation in Fraction;Nei;Ja;
+Treated Radiation Therapy Plan - Fraction;Desirable;Dicom RT Treatment Record UID;Nei;Ja;
+Treated Field in Treated Radiation Therapy Plan Fraction;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Treated Field in Treated Radiation Therapy Plan Fraction;Required.;AgeAtRecord;Ja;;
+Treated Field in Treated Radiation Therapy Plan Fraction;Required;Field Name;Nei;Ja;
+Treated Field in Treated Radiation Therapy Plan Fraction;Required;Fraction of Plan Dose Associated with Field;Nei;Ja;
+Treated Field in Treated Radiation Therapy Plan Fraction;Highly Desirable;Treated in Plan Fraction Number;Nei;Ja;
+Treated Field in Treated Radiation Therapy Plan Fraction;Desirable;Duration Treating Field Radiation in Fraction;Nei;Ja;
+Treated Field in Treated Radiation Therapy Plan Fraction Log File;Required;File Name;Nei;Nei;
+Treated Field in Treated Radiation Therapy Plan Fraction Log File;Required;GUID;Nei;Nei;
+Treated Field in Treated Radiation Therapy Plan Fraction Log File;Desireable;HashCode;Nei;Nei;
+Dose Volume Histogram Curve;Required;Structure Name;Nei;Ja;TG263
+Dose Volume Histogram Curve;Required;Volume;Nei;Ja;
+Dose Volume Histogram Curve;Required;Dose Units;Nei;Ja;"cGy; Gy; cGE; EQD2Gy"
+Dose Volume Histogram Curve;Required if dose units are EQD2Gy;Alpha Beta for EQD2Gy;Nei;Nei;BDSC
+Dose Volume Histogram Curve;Required;Minimum Dose;Nei;Ja;
+Dose Volume Histogram Curve;Required;Maximum Dose;Nei;Ja;
+Dose Volume Histogram Curve;Required;Mean Dose;Nei;Ja;
+Dose Volume Histogram Curve;Required;Standard Deviation of Dose;Nei;Ja;
+Dose Volume Histogram Curve;Required;Median Dose;Nei;Ja;
+Dose Volume Histogram Curve;Required;DVH Curve;Nei;Ja;
+Dose Volume Histogram Metric;Required;Structure Name;Nei;Ja;TG263
+Dose Volume Histogram Metric;Required;DVH Metric Name;Nei;Ja;TG263
+Dose Volume Histogram Metric;Required;DVH Metric Value;Nei;Ja;TG263
+Dose Volume Histogram Metric;Required;DVH Metric Comparison Type;Nei;Ja;">=; <=; >; <; =; !="
+Planning Structure Set;Optional;Planning Structure Set Name;Nei;Ja;
+Planning Structure Set;Optional;DICOM_RS;Nei;Ja;
+RTPlanning Structure;Required;Planning Structure Name;Nei;Nei;TG-263
+RTPlanning Structure;Optional;Local Instance Planning Structure Name;Nei;Nei;
+RTPlanning Structure;Desirable;Planning Structure Type;Nei;Nei;"Target; Organ At Risk; Implanted Electronic Device (e.g. pacemaker); Dose Monitoring; Dose Tuning; Image Guidance"
+RTPlanning Structure;Desirable;Planning Structure Generation;Nei;Nei;"Manual; Automated Multi-Institution Validated - Atlas Based; Automated Multi-Institution Validated - Algorithm Based; Automated Multi-Institution Validated - AI/ML; Automated Single Institution Validated - Atlas Based; Automated Single Institution Validated - Algorithm Based; Automated Single Institution Validated - AI/ML"
+Image;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Image;Required.;AgeAtRecord;Ja;;
+Image;Optional;Image Type;Nei;Nei;"Computed Tomography; Magnetic Resonance Imaging; Positron Emission Tomography; Single Photon Emission Computed Tomography; Ultrasound; Fluoroscopy; Fluoroscopy-kV; Fluoroscopy-MV; Cone Beam Computed Tomography; DEXA (Bone Density); Synthetic Computed Tomography; Paired Onboard MV-kV; Paired Onboard kV-kV"
+Image;Optional;Body Structure;Nei;Nei;SNOMED body structure
+Image;Optional;Patient Orientation;Nei;Nei;
+Image;Optional;DICOM Image;Nei;Nei;
+Image;Optional;DICOM Series UID;Nei;Nei;
+Image Radiomics Measure;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Image Radiomics Measure;Required.;AgeAtRecord;Ja;;
+Image Radiomics Measure;Required;Name;Nei;Nei;
+Image Radiomics Measure;Desireable;Region of Interest;Nei;Nei;
+Image Radiomics Measure;Optional;Description;Nei;Nei;
+Image Radiomics Measure;Required;Reference;Nei;Nei;
+Image Radiomics Measure;Required;Units;Nei;Nei;
+Image Radiomics Measure;Required;Value;Nei;Nei;
+Genomics Marker;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Genomics Marker;Required.;AgeAtRecord;Ja;;
+Genomics Marker;Required;Symbol Name;Nei;Nei;
+Genomics Marker;Desirable;Specimen Source;Nei;Nei;"Somatic (tissue); Liquid Biopsy (blood)"
+Genomics Marker;Desireable;Functional Form;Nei;Nei;"Wild Type; Variant; (+ Other)"
+Genomics Marker;Desirable;Zygosity;Nei;Nei;"Homozygous; Homozygous Dominant; Homozygous Recessive; Heterozygous; Hemizygous; Nullizygous; (+ Other)"
+Genomics Marker;Desirable;Variant Allele Frequency;Nei;Nei;
+Genomics Marker;Desirable;Variant Identifiers;Nei;Nei;
+Genomics Marker;Desirable;Variant Type;Nei;Nei;
+Genomics Marker;Desirable;Copy Number Value;Nei;Nei;
+Genomics Marker;Desirable;Genomic Coordinate;Nei;Nei;
+Genomics Marker;Desirable;Change in Genomic DNA;Nei;Nei;"Single Nucleotide Variant; Insertion; Deletion; Structural; (+ Other)"
+Genomics Marker;Desirable;Change in Protein;Nei;Nei;"Substitution- Missense; Substitution-Nonsense; Insertion; Deletion; Deletion-Insertion; Duplication; Inversion; Loss-of-function; Gain-of-function; Altered regulation; Dominant-negative; (+ Other)"
+Genomics File;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Genomics File;Required.;AgeAtRecord;Ja;;
+Genomics File;Optional;Name;Nei;Nei;
+Genomics File;Optional;UID;Nei;Nei;
+Genomics File;Optional;HashCode;Nei;Nei;
+Genomics File;Optional;FileType;Nei;Nei;"VCF; gVCF; MAF; SV VCF; (+ Other)"
+Genomics File;Optional;Format;Nei;Nei;"Text; Binary; (+ Other)"
+Lab Result;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Lab Result;Required.;AgeAtRecord;Ja;;
+Lab Result;Optional;Lab Name;Nei;Ja;"PSA; Testosterone; (+Other)"
+Lab Result;Optional;Lab Value;Nei;Ja;
+Lab Result;Optional;Lab Value Units;Nei;Ja;
+Supportive Medication;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Supportive Medication;Required.;AgeAtRecord;Ja;;
+Supportive Medication;Required;Medication Name;Nei;Nei;
+Supportive Medication;Desirable;Medication Dosage;Nei;Nei;
+Supportive Medication;Desirable;Medication Dosage Units;Nei;Nei;
+Supportive Medication;Desirable;Medication to Support Therapy;Nei;Nei;"Radiation Therapy; Systemic Therapy; (+ Other)"
+Function Test Result;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Function Test Result;Required.;AgeAtRecord;Ja;;
+Function Test Result;Required;Function Test Name;Nei;Nei;
+Function Test Result;Required;Function Test Measure;Nei;Nei;
+Function Test Result;Required;Function Test Measure Value;Nei;Nei;
+Systemic Therapy Course;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Systemic Therapy Course;Required.;AgeAtRecord;Ja;;
+Systemic Therapy Course;Required;Systemic Therapy Course Facility;Nei;Ja;
+Systemic Therapy Course;Required;Systemic Therapy Course Facility Postal Code;Nei;Ja;
+Systemic Therapy Course;Optional;Global Positioning System Code of Systemic Therapy Facility;Nei;Ja;
+Systemic Therapy Course;Highly Desirable;Systemic Therapy Course Facility Address;Nei;Ja;
+Systemic Therapy Course;Highly Desirable;Systemic Therapy Course Name;Nei;Usikker;
+Systemic Therapy Course;Required;Systemic Therapy Course Type;Nei;Ja;"Androgen Deprivation; Targeted; Chemotherapy; Immunotherapy; Radiopharmaceutical"
+Systemic Therapy Course;Highly Desireable;Systemic Therapy Course Duration;Nei;Ja;
+Systemic Therapy Course;Optional;Patient Helper Brought;Nei;Nei;
+Systemic Therapy Course;Optional;Residence During Treatment;Nei;Usikker;"Primary Residence; Other Location; Other Location Subsidized"
+Systemic Therapy Course;Optional;Distance To Patient Primary Residence Direct;Nei;Utledes;
+Systemic Therapy Course;Optional;Distance To Patient Primary Residence Direct Method;Nei;Utledes;"Country; State; Province; County; City; Postal Code; Address; GPS; (+Other)"
+Systemic Therapy Course;Optional;Distance To Patient Primary Residence Direct Units;Nei;Utledes;"Miles; Kilometers"
+Systemic Therapy Course;Optional;Distance To Patient Primary Residence Driving;Nei;Utledes;
+Systemic Therapy Course;Optional;Distance To Patient Primary Residence Driving Method;Nei;Utledes;
+Systemic Therapy Course;Optional;Distance To Patient Primary Residence Driving Units;Nei;Utledes;"Miles; Kilometers"
+SystemicTherapyCycle;Required-PHI;DateOfRecord;Ja;;ISO 8601
+SystemicTherapyCycle;Required.;AgeAtRecord;Ja;;
+SystemicTherapyCycle;Required;Systemic Therapy Cycle Name;Nei;Ja;
+SystemicTherapyCycle;Required;Cycle Status;Nei;Nei;"Completed; Started but not Completed"
+SystemicTherapyCycle;Highly Desirable;Systemic Therapy Administration Frequency;Nei;Nei;"Every Other Day; Once Daily; Two Times per Day; Three Times Per Day; Every two weeks; Every three weeks; Every six weeks"
+SystemicTherapyCycle;Highly Desirable;Systemic Therapy Cycle Duration;Nei;Ja;
+Systemic Therapy Cycle Drugs Used - Chemotherapy;Desirable;Systemic Therapy Cycle Name;Nei;Ja;
+Systemic Therapy Cycle Drugs Used - Chemotherapy;Highly Desirable;Drug Administration Method;Nei;Ja;"Oral; Intravascular Infusion; Intramuscular"
+Systemic Therapy Cycle Drugs Used - Chemotherapy;Required;Drug Name;Nei;Ja;"Prednisone; Dexamethasone; Hydrocortisone; Docetaxel; Cabazitaxel; Mitoxantrone; Methylprednisolone; Carboplatin; Cisplatin; Paclitaxel; 5FU; Pembrolizumab; Gemcitabine; Cetuximab; (+ Other)"
+Systemic Therapy Cycle Drugs Used - Chemotherapy;Highly Desirable;Drug Dosage;Nei;Ja;NCCN guidelines version 2.2021
+Systemic Therapy Cycle Drugs Used - Chemotherapy;Highly Desirable;Drug Dosage Unit;Nei;Ja;
+Systemic Therapy Drugs Used - Hormone Therapy;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Systemic Therapy Drugs Used - Hormone Therapy;Required.;AgeAtRecord;Ja;;
+Systemic Therapy Drugs Used - Hormone Therapy;Required;Drug Name;Nei;Ja;"Leuprolide; Bicalutamide; Casodex; Goserelin; Triptorelin; Histrelin; Degarelix; Relugolix; Flutamide; Apalutamide; Abiraterone; Prednisone; Fine-particle abiraterone; Methylprednisolone; Enzalutamide; Darolutamide; Nilutamide; Ketoconazole; Ketoconazole plus hydrocortisone; Hydrocortisone; Dexamethasone; Estrogens; Diethylstilbestrol (DES); (+ Other)"
+Systemic Therapy Drugs Used - Hormone Therapy;Highly Desirable;Drug Dosage;Nei;Ja;
+Systemic Therapy Drugs Used - Hormone Therapy;Highly Desirable;Drug Dosage Unit;Nei;Ja;
+Systemic Therapy Drugs Used - Immunotherapy;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Systemic Therapy Drugs Used - Immunotherapy;Required.;AgeAtRecord;Ja;;
+Systemic Therapy Drugs Used - Immunotherapy;Required;Drug Name;Nei;Ja;"Pembrolizumab; Sipuleucel-t; Cemiplimab; Durvalumab; Avelumab; (+ Other)"
+Systemic Therapy Drugs Used - Immunotherapy;Highly Desirable;Drug Dosage;Nei;Ja;NCCN guidelines version 2.2021
+Systemic Therapy Drugs Used - Immunotherapy;Highly Desirable;Drug Dosage Unit;Nei;Ja;
+Interventional Procedure;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Interventional Procedure;Required.;AgeAtRecord;Ja;;
+Interventional Procedure;Required;Interventional Procedure Facility;Nei;Ja;
+Interventional Procedure;Highly Desirable;Interventional Procedure Facility Address;Nei;Ja;
+Interventional Procedure;Required;Facility Postal Code;Nei;Ja;
+Interventional Procedure;Optional;Global Positioning System Code of Facility;Nei;Ja;
+Interventional Procedure;Required;Interventional Procedure Type;Nei;Ja;"Biopsy; Prostatectomy; Lymph Node Dissection; Metastatectomy; GI cauterization; Bladder cauterization; Kyphoplasty; Other bone stabilization; Orchiectomy; Urethral dilation; Artificial urinary sphincter; Suprapubic tube; TURP; Penile implant; Hyperbaric oxygen; (+ Other)"
+Interventional Procedure;Desirable;Interventional Intent;Nei;Annet verdisett;"Diagnostic; Curative; Prophylactic; Palliative; Functional improvement; Chronic management"
+Interventional Procedure;Desirable;Interventional Attribution;Nei;Annet verdisett;"Curative; Hormonal; Oncologic Palliation; Therapeutic; Mechanical Stabilization; Iatrogenic Toxicity Management (e.g. proctoscopy with cauterization for rectal bleeding, urethral stricture dilation)"
+Interventional Procedure;Desirable;Intervention to Support Therapy;Nei;Nei;"Radiation Therapy; Systemic Therapy; (+ Other)"
+Interventional Procedure;Desirable;Therapy Support Type;Nei;Nei;"Relocate electronic device implant; Add feeding tube; Breast expander; Gel Spacer; (+ Other)"
+Interventional Procedure;Desirable;Therapy Support Type Used;Nei;Nei;"Yes; No; Unknown; (+ Other)"
+Interventional Procedure;Highly Desirable;Biopsy Status;Nei;Nei;
+Interventional Procedure;Required;Is PreIrradiation;Nei;Ja;
+Interventional Procedure;Optional;Patient Helper Brought;Nei;Nei;
+Interventional Procedure;Optional;Residence During Treatment;Nei;Nei;"Primary Residence; Other Location; Other Location Subsidized"
+Interventional Procedure;Optional;Distance To Patient Primary Residence Direct;Nei;Utledes;
+Interventional Procedure;Optional;Distance To Patient Primary Residence Direct Method;Nei;Utledes;"Country; State; Province; County; City; Postal Code; Address; GPS; (+Other)"
+Interventional Procedure;Optional;Distance To Patient Primary Residence Direct Units;Nei;Utledes;"Miles; Kilometers"
+Interventional Procedure;Optional;Distance To Patient Primary Residence Driving;Nei;Utledes;
+Interventional Procedure;Optional;Distance To Patient Primary Residence Driving Method;Nei;Utledes;
+Interventional Procedure;Optional;Distance To Patient Primary Residence Driving Units;Nei;Utledes;"Miles; Kilometers"
+Patient Encounter;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Patient Encounter;Required.;AgeAtRecord;Ja;;
+Patient Encounter;Highly Desirable;Facility;Nei;Nei;
+Patient Encounter;Highly Desirable;Encounter Facility Postal Code;Nei;Nei;
+Patient Encounter;Optional;Global Positioning System Code of Encounter Facility;Nei;Nei;
+Patient Encounter;Highly Desirable;Department Name;Nei;Nei;
+Patient Encounter;Highly Desirable;Department Category;Nei;Nei;"Radiation Oncology; Medical Oncology; Hematology; Radiology; Surgery; Neurology; Psychiatry; Behavioral; Urology; Emergency Medicine; Infusion Clinic; Ambulatory Care; Wound Care; Pain Clinic; Breast Care; Hepatology; General Medicine; Ophthalmology; Obstetrics; Gynecology; Allergy; Physical Therapy; Sleep Disorders; Speech Pathology; Pediatrics; Cardiology; Cardiovascular; Pulmonary; Genetics; Rheumatology; Nephrology; Podiatry; Sports Medicine; Endocrinology; Gastroenterology; Gerontology; (+ Other)"
+Patient Encounter;Highly Desirable;Encounter Environment;Nei;Nei;"In Patient; Out Patient"
+Patient Encounter;Highly Desirable;Encounter Type;Nei;Nei;"Office Visit; Hospital Encounter; Telemedicine Encounter; Emergency Room Visit; Home Care Visit; OTV Visit; Completion Visit; Consultation Visit; Radiation Oncology Consultation; CT Simulation; MR Simulation"
+Patient Encounter;Highly Desirable;Patient Postal Code;Nei;Nei;
+Patient Encounter;Optional;Global Positioning System Code of Patient Domicile;Nei;Nei;
+Patient Encounter;Desirable;Interpreter Present;Nei;Nei;
+Patient Encounter;Desirable;Patient Language Used in Encounter;Nei;Nei;https://www.loc.gov/standards/iso639-2/php/code_list.php
+Patient Encounter;Highly Desirable;Primary Diagnosis Code;Nei;Nei;Current ICD standard value set
+Patient Encounter;Highly Desirable;Other Diagnosis;Nei;Nei;Current ICD standard value set e.g. ICD10
+Patient Encounter;Desirable;Multi-Specialty Consults;Nei;Nei;"Radiation Oncology; Medical Oncology; Hematology; Radiology; Surgery; Neurology; Psychiatry; Behavioral; Urology; Emergency Medicine; Infusion Clinic; Ambulatory Care; Wound Care; Pain Clinic; Breast Care; Hepatology; General Medicine; Ophthalmology; Obstetrics; Gynecology; Allergy; Physical Therapy; Sleep Disorders; Speech Pathology; Pediatrics; Cardiology; Cardiovascular; Pulmonary; Genetics; Rheumatology; Nephrology; Podiatry; Sports Medicine; Endocrinology; Gastroenterology; Gerontology"
+Patient Encounter;Optional;Residence During Treatment;Nei;Nei;"Primary Residence; Other Location; Other Location Subsidized"
+Patient Encounter;Optional;Patient Helper Brought;Nei;Nei;
+Patient Encounter;Optional;Distance To Patient Primary Residence Direct;Nei;Nei;
+Patient Encounter;Optional;Distance To Patient Primary Residence Direct Method;Nei;Nei;"Country; State; Province; County; City; Postal Code; Address; GPS; (+Other)"
+Patient Encounter;Optional;Distance To Patient Primary Residence Direct Units;Nei;Nei;"Miles; Kilometers"
+Patient Encounter;Optional;Distance To Patient Primary Residence Driving;Nei;Nei;
+Patient Encounter;Optional;Distance To Patient Primary Residence Driving Method;Nei;Nei;
+Patient Encounter;Optional;Distance To Patient Primary Residence Driving Units;Nei;Nei;"Miles; Kilometers"
+Charge;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Charge;Required.;AgeAtRecord;Ja;;
+Charge;Optional;Charge Code;Nei;Nei;CPT Code Sets
+Charge;Optional;Charge Code Quantity;Nei;Nei;
+TimeLineItem;Optional;Type;Nei;Nei;"Task; Appointment; (+ Other)"
+TimeLineItem;Optional;Standard Name;Nei;Nei;"Task; Appointment; Precursor Condition Item; (+ Other)"
+TimeLineItem;;Local Instance Name;Nei;Nei;
+TimeLineItem;Optional;Description;Nei;Nei;
+TimeLineItem;Optional;Comment;Nei;Nei;
+TimeLineItemStatus;Optional;Status;Nei;Nei;"Not Available to Start; Available to Start; Started; Completed; ReStarted; Cancelled; Precursor Conditions Met; Precursor Conditions Not Met; (+ Other)"
+TimeLineItemStatus;Optional;Associated Person;Nei;Nei;
+TimeLineItemStatus;Optional;Associated Person Role;Nei;Nei;"Physician; Physician Resident; Physicist; Physicist Resident; Dosimetrist; Radiation Therapist; Nurse; Nurse Practitioner; (+ Other)"
+TimeLineItemStatus;Optional;Associated Location;Nei;Nei;
+TimeLineItemStatus;Optional;Associated Location Type;Nei;Nei;"Treatment Machine; CT Simulator; MRI Simulator; Exam Room; Clinical Area; Office; Remote; (+ Other)"
+TimeLineItemStatusPrecursor;Optional;Status to Match;Nei;Nei;"Not Available to Start; Available to Start; Started; Completed; Restarted; Cancelled; (+ Other)"
+TimeLineItemStatusPrecursor;Optional;Boolean Operator;Nei;Nei;"AND; OR"
+Health Care Organization;Required - For PHI Systems;HealthCareOrganization_Name;Nei;Utledes;
+Health Care Organization;Required;HealthCareOrganization_IDCode;Nei;Utledes;
+Health Care Organization;Required;Date of Operation Initiation;Nei;Utledes;
+Health Care Organization;Required;Country;Nei;Utledes;
+Site;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Site;Required.;AgeAtRecord;Ja;;
+Site;Required;Name;Nei;Utledes;
+Site;Required;IDCode;Nei;Utledes;
+Site;Required;Address;Nei;Utledes;
+Site;Required;Date of Operation Initiation;Nei;Utledes;
+Site;Required;SiteType;Nei;Utledes;"Imaging; Nuclear Medicine; Radiation Therapy; Systemic Therapy; Surgery"
+Site;Required;Image Storage Methods Used;Nei;Utledes;"PACS; Films; ROIS; (+) Other"
+Site Counts;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Site Counts;Required.;AgeAtRecord;Ja;;
+Site Counts;Highly Desirable;Site Counts Time Point Type;Nei;Utledes;"Calendar Year; Fiscal Year; (+) Other"
+Site Counts;Highly Desirable;Site Counts Time Point Value;Nei;Utledes;None
+Site Counts;Highly Desirable;Count Type;Nei;Utledes;"Number of Patients; Number of Radiation Therapy Treatment Courses; Number of Radiation Therapy Treatment Sessions; Number of External Beam Treatment Sessions; Number of Hadron Beam Treatment Sessions; Number of HDR Brachytherapy Treatment Sessions; Number of LDR Brachytherapy Treatment Sessions; Number of Systemic Brachytherapy Treatment Sessions; Number of Imaging Exams; (+) Other"
+Site Counts;Highly Desirable;Count Value;Nei;Utledes;None
+Site Unit Count;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Site Unit Count;Required.;AgeAtRecord;Ja;;
+Site Unit Count;Highly Desirable;Summary Time Point Type;Nei;Utledes;"Calendar Year; Fiscal Year; (+) Other"
+Site Unit Count;Highly Desirable;Summary Time Point Value;Nei;Utledes;None
+Site Unit Count;Highly Desirable;Unit Count Type;Nei;Utledes;"Linear Accelerator Treatment Units; Cobalt Therapy Units; HDR Units; CT Simulators; MR Simulators; kV Simulators; PETCT Scanners; SPECT Scanners; CT Scanners; Mammography Units; Ultrasound Units; Fluoro Units; C-Arm Units; (+) Other"
+Site Unit Count;Highly Desirable;Unit Count Value;Nei;Utledes;None
+Site Unit Utilization Count;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Site Unit Utilization Count;Required.;AgeAtRecord;Ja;;
+Site Unit Utilization Count;Required;Name of Unit;Nei;Utledes;None
+Site Unit Utilization Count;Required;Summary Time Point Type;Nei;Utledes;"Calendar Year; Fiscal Year; (+) Other"
+Site Unit Utilization Count;Required;Summary Time Point Value;Nei;Utledes;None
+Site Unit Utilization Count;Highly Desirable;Unit Utilization Count Type;Nei;Utledes;"Number of Patients; Number of Courses; Number of Sessions; Number of Procedures"
+Site Unit Utilization Count;Highly Desirable;Unit Utilization Count Value;Nei;Utledes;None
+Site Capabilities;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Site Capabilities;Required.;AgeAtRecord;Ja;;
+Site Capabilities;Highly Desirable;Summary Time Point Type;Nei;Utledes;"Calendar Year; Fiscal Year; (+) Other"
+Site Capabilities;Highly Desirable;Summary Time Point Value;Nei;Utledes;None
+Site Capabilities;Highly Desirable;Treatment Planning System Capabilities Available;Nei;Utledes;"2D; 3D; IMRT; VMAT; Hadrons; Brachytherapy HDR; Brachytherapy LDR"
+Site Capabilities;Highly Desirable;Treatment Planning System Capabilities Used;Nei;Utledes;"2D; 3D; IMRT; VMAT; Hadrons; Brachytherapy HDR; Brachytherapy LDR"
+Site Capabilities;Highly Desirable;Treatment Planning Support;Nei;Utledes;"Local; Centralized within Organization; Centralized with 3rd Party Vendor; (+) Other"
+Site Staff;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Site Staff;Required.;AgeAtRecord;Ja;;
+Site Staff;Required;Summary Time Point Type;Nei;Nei;"Calendar Year; Fiscal Year; (+) Other"
+Site Staff;Required;Summary Time Point Value;Nei;Nei;None
+Site Staff;Required;Staff Identifier for Count;Nei;Nei;
+Site Staff;Required;Staff Type;Nei;Nei;"Physician-Radiation Therapy; Physician-Radiology; Physician-Nuclear Medicine; Nurse-Radiation Therapy; Nurse-Imaging; Nurse-Nuclear Medicine; Medical Physicist-Radiation Therapy; Medical Physicist-Imaging; Medical Physicist-Nuclear Medicine; Dosimetrist-Radiation Therapy; Radiation Therapist - Radiation Therapy; Imaging Technologist - Imaging; Nuclear Medicine Technologist - Nuclear Medicine"
+Site Staff;Highly Desirable;Staff FTE;Nei;Nei;
+Site Staff;Desirable;Staff Subspecialization;Nei;Nei;"ABR Board categorizations; (+ Other)"
+Site Staff;Desirable;Staff_Qualification;Nei;Nei;"Board Certification; (+ Other)"
+Site Staff;Desirable;Staff Educational Degrees;Nei;Nei;
+Site Staff;Optional;Staff Clinical Roles;Nei;Nei;"Physician; Medical Physicist; Treatment Planning; Radiation Therapy Treatment Delivery; Imaging Operation Therapist; (+ Other)"
+Site Staff;Desirable;Staff Employer Category;Nei;Nei;"Site; 3rd Party Vendor; Government; (+ Other)"
+Site Imaging or Treatment Unit Information;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Site Imaging or Treatment Unit Information;Required.;AgeAtRecord;Ja;;
+Site Imaging or Treatment Unit Information;Required;Summary Time Point Type;Nei;Ja;"Calendar Year; Fiscal Year; (+ Other)"
+Site Imaging or Treatment Unit Information;Required;Summary Time Point Value;Nei;Ja;None
+Site Imaging or Treatment Unit Information;Desirable;Name;Nei;Ja;
+Site Imaging or Treatment Unit Information;Required;Device_Type;Nei;Ja;"Linear Accelerator; Cobalt Unit; HDR Unit; Proton Therapy Unit; Cobalt Therapy Unit; Neutron Therapy Unit; CT Simulator; MR Simulator; kV Simulator; CT Scanner; MR Scanner; PETCT Scanner; SPECT Scanner; Mammography Unit; Ultrasound Unit; Fluoro Unit; C-Arm Unit; (+ Other)"
+Site Imaging or Treatment Unit Information;Required;Unit Make;Nei;Ja;
+Site Imaging or Treatment Unit Information;Required;Unit Model;Nei;Ja;
+Site Imaging or Treatment Unit Information;Required;MLC Model;Nei;Ja;
+Site Imaging or Treatment Unit Information;Required;Unit Serial Number;Nei;Ja;
+Site Imaging or Treatment Unit Information;Highly Desirable;Year Of Manufacture;Nei;Ja;
+Site Imaging or Treatment Unit Information;Highly Desirable;Year Of Installation;Nei;Ja;
+Site Imaging or Treatment Unit Information;Desirable;Unit Date Of Last Vendor Performed Preventative Maintenance Inspection;Nei;Nei;
+Site Imaging or Treatment Unit Information;Desirable;PMI Schedule Maintenance Plan;Nei;Nei;"Vendor Recommended Maintenance Plan-By Vendor; Vendor Recommended Maintenance Plan-By Site; Vendor Recommended Maintenance Plan-By 3rd Party; Alternative Maintenance Plan- By Vendor; Alternative Maintenance Plan-By Site; Alternative Maintenance Plan-By 3rd Party; (+Other)"
+Site Imaging or Treatment Unit Information;Desirable;Date of Last Annual Testing Performed by Medical Physicist;Nei;Nei;
+Site Imaging or Treatment Unit Information;Highly Desirable;Primary Capabilities;Nei;Ja;"Therapy-Photons; Therapy-Brachy; Therapy-Electrons; Therapy-Protons; Therapy-Carbon; Therapy-Neutrons; Therapy-IGRT; Therapy-6DOF; Therapy-IMRT; Therapy-VMAT; Imaging-Dual Energy CT; (+ Other)"
+Site Imaging or Treatment Unit Information;Desirable;Unit Patient Count;Nei;Nei;
+Site Imaging or Treatment Unit Information;Optional;Unit Course Count;Nei;Nei;
+Site Imaging or Treatment Unit Information;Highly Desirable;Unit_ProcedureCount;Nei;Nei;
+Site Imaging or Treatment Unit Quality Assurance Measurement;Required-PHI;DateOfRecord;Ja;;ISO 8601
+Site Imaging or Treatment Unit Quality Assurance Measurement;Required.;AgeAtRecord;Ja;;
+Site Imaging or Treatment Unit Quality Assurance Measurement;Desirable;Unit Name;Nei;Nei;
+Site Imaging or Treatment Unit Quality Assurance Measurement;Required;Measurement Group Name;Nei;Nei;
+Site Imaging or Treatment Unit Quality Assurance Measurement;Desirable;Measurement Group Type;Nei;Nei;"Annual; Monthly QA; Daily QA; PMI; Post Repair; (+Other)"
+Site Imaging or Treatment Unit Quality Assurance Measurement;Desireable;Regulatory Requirement;Nei;Nei;"Yes; No; (+Other)"
+Site Imaging or Treatment Unit Quality Assurance Measurement;Required;Name;Nei;Nei;
+Site Imaging or Treatment Unit Quality Assurance Measurement;Required;Modality;Nei;Nei;"Photon; Electron; Proton; Carbon; Neutron; LDR-PERM; LDR-TEMP; PDR; HDR; EBRACHY; RADPHARM; (+ Other)"
+Site Imaging or Treatment Unit Quality Assurance Measurement;Required;Energy;Nei;Nei;None specified
+Site Imaging or Treatment Unit Quality Assurance Measurement;Desireable;References;Nei;Nei;
+Site Imaging or Treatment Unit Quality Assurance Measurement;Required;Description;Nei;Nei;
+Site Imaging or Treatment Unit Quality Assurance Measurement;Required;Device Make;Nei;Nei;
+Site Imaging or Treatment Unit Quality Assurance Measurement;Required;Device Model;Nei;Nei;
+Site Imaging or Treatment Unit Quality Assurance Measurement;Desireable;Device Serial Number;Nei;Nei;
+Site Imaging or Treatment Unit Quality Assurance Measurement;Required;Device Type;Nei;Nei;"Ionization Chamber; Diode Detector; Diamond Detector; Film; Chamber Array; Diode Array; Portal Imager; TLD; Water Tank Scanner; (+ Other)"
+Site Imaging or Treatment Unit Quality Assurance Measurement;Desirable;Setup Information;Nei;Nei;
+Site Imaging or Treatment Unit Quality Assurance Measurement;Optional;Parameters;Nei;Nei;
+Site Imaging or Treatment Unit Quality Assurance Measurement;Required;Value Units;Nei;Nei;
+Site Imaging or Treatment Unit Quality Assurance Measurement;Required;Comparison Value;Nei;Nei;
+Site Imaging or Treatment Unit Quality Assurance Measurement;Required;Value Comparison;Nei;Nei;"=; <; <=; >; >=; ALARA"
+Site Imaging or Treatment Unit Quality Assurance Measurement;Required;Comparison Tolerance;Nei;Nei;
+Site Imaging or Treatment Unit Quality Assurance Measurement;Required;Measured Value;Nei;Nei;
+Site Imaging or Treatment Unit Quality Assurance Measurement;Required;PassFail;Nei;Nei;"Pass; Fail; Report"
+Site Imaging or Treatment Unit Quality Assurance Measurement;Optional;Duration of Measurement;Nei;Nei;
+Site Imaging or Treatment Unit Quality Assurance Measurement;Optional;Duration of Reporting;Nei;Nei;
