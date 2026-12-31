@@ -76,28 +76,31 @@ Kolonnen *LLM-beskrivelse* er kilden til `description` i [clinical_journal_llm_s
 | Staging | Annen klassifisering av tumorstadie: resultat | 3 | Numerisk/tekst | string | Resultatet i valgt system, f.eks. «IIB» eller «3». |
 
 Mulige resultater per staging-type. Listene er veiledende der klassifikasjonen
-avhenger av tumorgruppe eller utgave. Bevar resultatet slik det står i teksten;
-ikke velg staging-type bare fordi resultatstrengen passer flere systemer.
+avhenger av tumorgruppe eller utgave. CodeForlopstype bruker de aggregerte
+forløpstypene fra skjemaet; «Alle» angir at ingen delmengde er ment å avgrense
+typen. Dette er kontekstuell hjelp, ikke en klinisk valideringsregel. Bevar
+resultatet slik det står i teksten; ikke velg staging-type bare fordi
+resultatstrengen passer flere systemer.
 
-| staging-type | verdisett |
-|---|---|
-| FIGO stadium | 0; I; IA; IA1; IA2; IB; IB1; IB2; IB3; IC; IC1; IC2; IC3; II; IIA; IIA1; IIA2; IIB; III; IIIA; IIIA1; IIIA2; IIIB; IIIC; IIIC1; IIIC2; IV; IVA; IVB; FIGO-spesifikke underinndelinger etter tumorsted og utgave |
-| FNCLCC bløtvev | Grad 1; Grad 2; Grad 3 |
-| WHO-gradering (spesifiser tumorgruppe) | WHO grad 1; WHO grad 2; WHO grad 3; WHO grad 4; tumorgruppespesifikke grader/termer |
-| Modifisert NIH criteria | Svært lav risiko; Lav risiko; Intermediær risiko; Høy risiko |
-| Ann Arbor | I; II; III; IV; suffiks A; suffiks B; suffiks E; suffiks X; sammensatte stadier/modifikatorer slik de er rapportert |
-| Lugano | I; II; III; IV; suffiks E; bulky-modifikator der den er rapportert; sammensatte stadier slik de er rapportert |
-| Rai | 0; I; II; III; IV |
-| Binet | A; B; C |
-| International Staging System (ISS) for myelomatose | I; II; III |
-| Revised International Staging System (R-ISS) for myelomatose | I; II; III |
-| R2-ISS for myelomatose | I; II; III; IV |
-| Enneking | IA; IB; IIA; IIB; III |
-| AFIP/Miettinen | Ingen risiko; Svært lav risiko; Lav risiko; Intermediær risiko; Høy risiko |
-| Gleason score | Gleason sum 6–10; rapporterte mønstre, f.eks. 3+3=6; 3+4=7; 4+3=7; 4+4=8; 4+5=9; 5+4=9; 5+5=10 |
-| ISUP grade group | Gruppe 1; Gruppe 2; Gruppe 3; Gruppe 4; Gruppe 5 |
-| INRGSS | L1; L2; M; MS |
-| Annen | Fritekst: bevar type/resultat ordrett når systemet ikke finnes i listen eller ikke kan bestemmes sikkert. |
+| Aktuelle kreftforløp | staging-type | verdisett |
+|---|---|---|
+| Gynekologisk kreft | FIGO stadium | 0; I; IA; IA1; IA2; IB; IB1; IB2; IB3; IC; IC1; IC2; IC3; II; IIA; IIA1; IIA2; IIB; III; IIIA; IIIA1; IIIA2; IIIB; IIIC; IIIC1; IIIC2; IV; IVA; IVB; FIGO-spesifikke underinndelinger etter tumorsted og utgave |
+| Sarkom | FNCLCC bløtvev | Grad 1; Grad 2; Grad 3 |
+| Alle | WHO-gradering (spesifiser tumorgruppe) | WHO grad 1; WHO grad 2; WHO grad 3; WHO grad 4; tumorgruppespesifikke grader/termer |
+| Kreft i fordøyelsessystemet | Modifisert NIH criteria | Svært lav risiko; Lav risiko; Intermediær risiko; Høy risiko |
+| Lymfom | Ann Arbor | I; II; III; IV; suffiks A; suffiks B; suffiks E; suffiks X; sammensatte stadier/modifikatorer slik de er rapportert |
+| Lymfom | Lugano | I; II; III; IV; suffiks E; bulky-modifikator der den er rapportert; sammensatte stadier slik de er rapportert |
+| Benmargs- og blodkreft | Rai | 0; I; II; III; IV |
+| Benmargs- og blodkreft | Binet | A; B; C |
+| Benmargs- og blodkreft | International Staging System (ISS) for myelomatose | I; II; III |
+| Benmargs- og blodkreft | Revised International Staging System (R-ISS) for myelomatose | I; II; III |
+| Benmargs- og blodkreft | R2-ISS for myelomatose | I; II; III; IV |
+| Sarkom | Enneking | IA; IB; IIA; IIB; III |
+| Kreft i fordøyelsessystemet | AFIP/Miettinen | Ingen risiko; Svært lav risiko; Lav risiko; Intermediær risiko; Høy risiko |
+| Kreft i mannlige kjønnsorganer | Gleason score | Gleason sum 6–10; rapporterte mønstre, f.eks. 3+3=6; 3+4=7; 4+3=7; 4+4=8; 4+5=9; 5+4=9; 5+5=10 |
+| Kreft i mannlige kjønnsorganer | ISUP grade group | Gruppe 1; Gruppe 2; Gruppe 3; Gruppe 4; Gruppe 5 |
+| Barnekreft | INRGSS | L1; L2; M; MS |
+| Alle | Annen | Fritekst: bevar type/resultat ordrett når systemet ikke finnes i listen eller ikke kan bestemmes sikkert. |
 
 FIGO- og WHO-resultater er ikke universelle skalaer: tilgjengelige stadier/grader
 avhenger av tumorsted, klassifikasjonsutgave og eventuelle underinndelinger.

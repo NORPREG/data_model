@@ -95,24 +95,54 @@
       },
       "staging": {
         "tnm_versjon": "AJCC v8",
-        "klinisk_tnm": {
-          "T": "cT2",
-          "N": "cN1",
-          "M": "cM0",
-          "residiv_r": "Nei"
+        "klinisk_t": {
+          "v": null,
+          "dn": "cT2",
+          "term": null
         },
-        "patologisk_tnm": {
-          "T": "pT2",
-          "N": "pN1",
-          "M": "pM0",
-          "residiv_r": "Nei"
+        "klinisk_n": {
+          "v": null,
+          "dn": "cN1",
+          "term": null
         },
-        "annen_klassifisering": [
-          {
-            "type": "FIGO stadium",
-            "grad": "Ikke relevant"
-          }
-        ]
+        "klinisk_m": {
+          "v": null,
+          "dn": "cM0",
+          "term": null
+        },
+        "klinisk_residiv": {
+          "v": null,
+          "dn": "Nei",
+          "term": null
+        },
+        "patologisk_t": {
+          "v": null,
+          "dn": "pT2",
+          "term": null
+        },
+        "patologisk_n": {
+          "v": null,
+          "dn": "pN1",
+          "term": null
+        },
+        "patologisk_m": {
+          "v": null,
+          "dn": "pM0",
+          "term": null
+        },
+        "patologisk_residiv": {
+          "v": null,
+          "dn": "Nei",
+          "term": null
+        },
+        "annen_klassifisering": {
+          "type": {
+            "v": null,
+            "dn": "Annen",
+            "term": null
+          },
+          "resultat": "Nottingham grad 2"
+        }
       },
       "metastaser": {
         "regionale_lymfeknutemetastaser": {
