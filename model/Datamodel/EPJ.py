@@ -138,8 +138,29 @@ class Clinic(BaseModel):
 
     cln_diagnosis: Optional[Code] = field_with_meta(title="Primærdiagnose", terminology="ICD10")
 
-    cln_other_method: Optional[Code] = field_with_meta(title="Annen klassifisering (metode)")
-    cln_other_result: Optional[Code] = field_with_meta(title="Annen klassifisering (resultat)")
+    cln_other_method: Optional[Code] = field_with_meta(
+        title="Annen klassifisering av tumorstadie: type",
+        values=[
+            "FIGO stadium",
+            "FNCLCC bløtvev",
+            "WHO-gradering (spesifiser tumorgruppe)",
+            "Modifisert NIH criteria",
+            "Ann Arbor",
+            "Lugano",
+            "Rai",
+            "Binet",
+            "International Staging System (ISS) for myelomatose",
+            "Revised International Staging System (R-ISS) for myelomatose",
+            "R2-ISS for myelomatose",
+            "Enneking",
+            "AFIP/Miettinen",
+            "Gleason score",
+            "ISUP grade group",
+            "INRGSS",
+            "Annen",
+        ],
+    )
+    cln_other_result: Optional[Code] = field_with_meta(title="Annen klassifisering av tumorstadie: resultat")
 
     cln_multifocal: Optional[Code] = field_with_meta(title="Multifokal tumor")
     cln_multifocal_basis: Optional[Code] = field_with_meta(title="Multifokal tumor (grunnlag)")

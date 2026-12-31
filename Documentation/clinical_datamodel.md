@@ -37,6 +37,7 @@ Kolonnen *LLM-beskrivelse* er kilden til `description` i [clinical_journal_llm_s
 | **Vitale tegn** |  |  |  |  | **Kontekst:** Kroppsvekt og høyde målt ved diagnose eller ved oppstart av behandling.<br>**Synonymer:** vekt, kroppsvekt, kg, høyde, cm, BMI, «veier», «er … cm høy», vektnedgang (gir indirekte vekt).<br>**Ikke forveksle med:** Vektendring («gått ned 5 kg») er ikke vekt. Ta bare med en absolutt verdi.<br>**Eksempler:** «Vekt 78 kg, høyde 180 cm» → vekt 78, høyde 180. |
 | Vitale tegn | Vekt [kg] | 78 | Numerisk | number | Kroppsvekt i kg nærmest diagnosetidspunkt/behandlingsstart. |
 | Vitale tegn | Høyde [cm] | 180 | Numerisk | number | Kroppshøyde i cm. |
+| Vitale tegn | Dato for vekt/høyde | ISO-dato | date | Dato vekt/høyde ble målt. |
 | **Sosialt** |  |  |  |  | **Kontekst:** Sosial bakgrunn: utdanning, arbeid, samlivsforhold og omsorgsansvar.<br>**Synonymer:** sosialt, sos.: (vanlig overskrift i journal), bor med, bor alene, gift, samboer, enke/enkemann, skilt, særbo, barn, barnebarn, pårørende, jobber som, yrke, ufør, uføretrygdet, sykmeldt, pensjonist, AAP, student, utdannet, fagbrev, høyskole, universitet.<br>**Ikke forveksle med:** Pårørende uten omsorgsansvar. «Pensjonist» kan være alderspensjon eller uføretrygd; velg alderspensjonist bare ved alderspensjon.<br>**Eksempler:** «Gift, bor sammen med kona. To voksne barn. Jobber som snekker.» → Samlivsstatus: Gift/Registrert partner; Samlivsform: Samboer/lever i parforhold; Arbeidsstatus: I arbeid. |
 | Sosialt | Høyeste fullførte utdanningsnivå |  | Ingen utdanning; Grunnskole; Videregående; Universitet/høyskole < 4 år; Universitet/høyskole >= 4 år; Ukjent | enum | Høyeste fullførte utdanning. Fagbrev/yrkesfag regnes som videregående. |
 | Sosialt | Arbeidsstatus |  | I arbeid; Ikke i arbeid; Alderspensjonist; Under utdanning/studerer; Ukjent | enum | Nåværende tilknytning til arbeidslivet. Sykmeldt fra jobb regnes som i arbeid. |
@@ -71,8 +72,39 @@ Kolonnen *LLM-beskrivelse* er kilden til `description` i [clinical_journal_llm_s
 | Staging solide svulster | Patologisk residiv (r) |  | Ja; Nei | enum | Om klassifikasjonen gjelder residiv (r-prefiks). |
 | Staging solide svulster | TNM-versjon | AJCC v8 | Tekst | string | Utgave av TNM/AJCC, f.eks. «AJCC v8» eller «UICC 8». Dersom ikke noe er angitt, brukes vanligvis UICC. |
 | **Staging** |  |  |  |  | **Kontekst:** Andre stadie- eller gradsystemer enn TNM.<br>**Synonymer:** FIGO, FNCLCC, Ann Arbor, Lugano, ISS, Gleason, ISUP, WHO-grad, grad 1–3, Binet, Rai.<br>**Ikke forveksle med:** CTCAE-grad (bivirkninger) og ECOG (funksjonsstatus). |
-| Staging | Annen klassifisering av tumorstadie: type |  | FIGO stadium; FNCLCC bløtvev; WHO ben; Modifisert NIH criteria; Annen | enum | Hvilket klassifikasjonssystem som er brukt. |
-| Staging | Annen klassifisering av tumorstadie: grad | 3 | Numerisk/tekst | string | Resultatet i valgt system, f.eks. «IIB» eller «3». |
+| Staging | Annen klassifisering av tumorstadie: type |  | FIGO stadium; FNCLCC bløtvev; WHO-gradering (spesifiser tumorgruppe); Modifisert NIH criteria; Ann Arbor; Lugano; Rai; Binet; International Staging System (ISS) for myelomatose; Revised International Staging System (R-ISS) for myelomatose; R2-ISS for myelomatose; Enneking; AFIP/Miettinen; Gleason score; ISUP grade group; INRGSS; Annen | enum | Hvilket klassifikasjonssystem som er brukt. |
+| Staging | Annen klassifisering av tumorstadie: resultat | 3 | Numerisk/tekst | string | Resultatet i valgt system, f.eks. «IIB» eller «3». |
+
+Mulige resultater per staging-type. Listene er veiledende der klassifikasjonen
+avhenger av tumorgruppe eller utgave. Bevar resultatet slik det står i teksten;
+ikke velg staging-type bare fordi resultatstrengen passer flere systemer.
+
+| staging-type | verdisett |
+|---|---|
+| FIGO stadium | 0; I; IA; IA1; IA2; IB; IB1; IB2; IB3; IC; IC1; IC2; IC3; II; IIA; IIA1; IIA2; IIB; III; IIIA; IIIA1; IIIA2; IIIB; IIIC; IIIC1; IIIC2; IV; IVA; IVB; FIGO-spesifikke underinndelinger etter tumorsted og utgave |
+| FNCLCC bløtvev | Grad 1; Grad 2; Grad 3 |
+| WHO-gradering (spesifiser tumorgruppe) | WHO grad 1; WHO grad 2; WHO grad 3; WHO grad 4; tumorgruppespesifikke grader/termer |
+| Modifisert NIH criteria | Svært lav risiko; Lav risiko; Intermediær risiko; Høy risiko |
+| Ann Arbor | I; II; III; IV; suffiks A; suffiks B; suffiks E; suffiks X; sammensatte stadier/modifikatorer slik de er rapportert |
+| Lugano | I; II; III; IV; suffiks E; bulky-modifikator der den er rapportert; sammensatte stadier slik de er rapportert |
+| Rai | 0; I; II; III; IV |
+| Binet | A; B; C |
+| International Staging System (ISS) for myelomatose | I; II; III |
+| Revised International Staging System (R-ISS) for myelomatose | I; II; III |
+| R2-ISS for myelomatose | I; II; III; IV |
+| Enneking | IA; IB; IIA; IIB; III |
+| AFIP/Miettinen | Ingen risiko; Svært lav risiko; Lav risiko; Intermediær risiko; Høy risiko |
+| Gleason score | Gleason sum 6–10; rapporterte mønstre, f.eks. 3+3=6; 3+4=7; 4+3=7; 4+4=8; 4+5=9; 5+4=9; 5+5=10 |
+| ISUP grade group | Gruppe 1; Gruppe 2; Gruppe 3; Gruppe 4; Gruppe 5 |
+| INRGSS | L1; L2; M; MS |
+| Annen | Fritekst: bevar type/resultat ordrett når systemet ikke finnes i listen eller ikke kan bestemmes sikkert. |
+
+FIGO- og WHO-resultater er ikke universelle skalaer: tilgjengelige stadier/grader
+avhenger av tumorsted, klassifikasjonsutgave og eventuelle underinndelinger.
+Ann Arbor/Lugano-resultater kan inneholde flere suffikser samtidig, for eksempel
+«IIIEBX»; registrer hele uttrykket i resultatfeltet og ikke normaliser bort
+suffiksene.
+
 | **Metastaser** |  |  |  |  | **Kontekst:** Regionale lymfeknutemetastaser og fjernmetastaser ved diagnose, med lokalisasjon og utredningsmetode. Må sees i sammenheng med TNM-gradering: Med N/M > 0 og uten disse, anta likevel metastase men uten tilleggsinformasjonen som angitt her.<br>**Synonymer:** metastase, met., mets, spredning, lymfeknutemetastase, glandelmetastase, patologiske glandler, «forstørrede lymfeknuter», fjernspredning, skjelettmetastaser, levermetastaser, lungemetastaser, hjernemetastaser, oligometastatisk, SN/sentinel node, schildvaktlymfeknute.<br>**Ikke forveksle med:** Reaktive/uspesifikke lymfeknuter. «Ingen tegn til metastaser» skal gi Nei, ikke tomt felt. |
 | Metastaser | Regional lymfeknutemetastase |  | Ja; Nei | enum | Om det er påvist metastaser i regionale lymfeknuter. |
 | Metastaser | Utredningsmetode regionale lymfeknutemetastaser |  | Biopsi; Annet; Bildediagnostikk; Cytologi; Fjerning av SN; Reseksjon; Ukjent | enum | Hvordan lymfeknutemetastasene er påvist. SN = sentinel node / vaktpostlymfeknute. |
@@ -107,9 +139,9 @@ Kolonnen *LLM-beskrivelse* er kilden til `description` i [clinical_journal_llm_s
 | Biomarkører | Analyseverdi | positiv | Fritekst | string | Resultat som angitt, f.eks. «positiv», «90 %». |
 | Biomarkører | Målingstype | dybde | Fritekst | string | Type mål, f.eks. dybde, størrelse, margin. |
 | Biomarkører | Målingsverdi | 2 mm | Fritekst | string | Målt verdi med enhet. |
-| **Funksjonsvurdering** |  |  |  |  | **Kontekst:** Allmenntilstand/funksjonsnivå ved diagnose eller behandlingsstart.<br>**Synonymer:** ECOG, WHO-status, WHO performance status, PS, allmenntilstand, AT, Karnofsky, KPS, CFS, Clinical Frailty Scale, skrøpelighet, «oppegående», «sengeliggende», «i full jobb».<br>**Ikke forveksle med:** «WHO-grad» for tumor (staging). CTCAE-grad.<br>**Mønstre:** «ECOG 1», «WHO 0–1», «PS 2». Ved intervall, velg høyeste verdi og marker usikkerhet. Karnofsky kan oversettes omtrentlig (100–90 → 0, 80–70 → 1, 60–50 → 2, 40–30 → 3, 20–10 → 4). |
-| Funksjonsvurdering | ECOG-grad |  | 0-5 | integer | ECOG/WHO funksjonsstatus 0–5. |
-| Funksjonsvurdering | CFS-grad |  | 1-9 | integer | Clinical Frailty Scale 1–9. Benyttes vanligvis for eldre pasienter, over 65 eller 70 år. |
+| **Funksjonsstatus** |  |  |  |  | **Kontekst:** Allmenntilstand/funksjonsnivå ved diagnose eller behandlingsstart.<br>**Synonymer:** ECOG, WHO-status, WHO performance status, PS, allmenntilstand, AT, Karnofsky, KPS, CFS, Clinical Frailty Scale, skrøpelighet, «oppegående», «sengeliggende», «i full jobb».<br>**Ikke forveksle med:** «WHO-grad» for tumor (staging). CTCAE-grad.<br>**Mønstre:** «ECOG 1», «WHO 0–1», «PS 2». Ved intervall, velg høyeste verdi og marker usikkerhet. Karnofsky kan oversettes omtrentlig (100–90 → 0, 80–70 → 1, 60–50 → 2, 40–30 → 3, 20–10 → 4). |
+| Funksjonsstatus | ECOG-grad |  | 0-5 | integer | ECOG/WHO funksjonsstatus 0–5. |
+| Funksjonsstatus | CFS-grad |  | 1-9 | integer | Clinical Frailty Scale 1–9. Benyttes vanligvis for eldre pasienter, over 65 eller 70 år. |
 | **Baseline (CTCAE)** |  |  |  |  | **Kontekst:** Symptomer/plager før behandlingsstart, gradert etter CTCAE v5. Brukes som referanse for senere bivirkninger.<br>**Synonymer:** plager, symptomer, «CTCAE grad», «gr. 2».<br>**Ikke forveksle med:** Bivirkninger etter behandlingsstart (hører til oppfølging). Kreftsymptomer kan likevel registreres som baseline. |
 | Baseline (CTCAE) | CTCAE v5-term | Xerostomia | MedDRA | coded_value | CTCAE v5-term (MedDRA), f.eks. «Dry mouth». |
 | Baseline (CTCAE) | CTCAE v5-grad |  | 0-5 | integer | Grad 0–5. Angi bare grad som er eksplisitt gitt eller tydelig beskrevet. |

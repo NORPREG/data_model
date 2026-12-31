@@ -34,6 +34,113 @@
     }
   },
   "required": ["filtype", "format", "versjon", "språk", "pasientforløp"],
+  "x-llm-hjelp": {
+    "staging_type_resultat": {
+      "instruksjoner": [
+        "Bruk staging-type som står eksplisitt i teksten når den finnes.",
+        "Bruk diagnose, tumorgruppe og øvrig kontekst som støtte ved valg av type.",
+        "relevante_forløpstyper inneholder nøyaktige dn-verdier fra CodeForlopstype-definisjonen. Bruk dem som kontekstuelle holdepunkter, ikke som uttømmende eller eksklusive regler.",
+        "Veiledende resultater er eksempler og ikke uttømmende valideringslister; resultat lagres som fritekst.",
+        "Ikke velg staging-type bare fordi resultatstrengen passer. Samme resultat kan forekomme i flere systemer.",
+        "Hvis type ikke kan bestemmes sikkert, la type være null og bevar resultatet ordrett.",
+        "Bevar sammensatte stadier og suffikser, for eksempel IIIEBX, som ett resultat uten å normalisere dem bort."
+      ],
+      "typer": [
+        {
+          "staging_type": "FIGO stadium",
+          "relevante_forløpstyper": ["Gynekologisk kreft"],
+          "veiledende_resultater": ["0", "I", "IA", "IA1", "IA2", "IB", "IB1", "IB2", "IB3", "IC", "IC1", "IC2", "IC3", "II", "IIA", "IIA1", "IIA2", "IIB", "III", "IIIA", "IIIA1", "IIIA2", "IIIB", "IIIC", "IIIC1", "IIIC2", "IV", "IVA", "IVB"],
+          "merknad": "Ikke uttømmende. Tilgjengelige stadier og underinndelinger avhenger av tumorsted og FIGO-utgave."
+        },
+        {
+          "staging_type": "FNCLCC bløtvev",
+          "relevante_forløpstyper": ["Sarkom"],
+          "veiledende_resultater": ["Grad 1", "Grad 2", "Grad 3"]
+        },
+        {
+          "staging_type": "WHO-gradering (spesifiser tumorgruppe)",
+          "relevante_forløpstyper": ["Barnekreft", "Benmargs- og blodkreft", "Brystkreft", "Gynekologisk kreft", "Hjernesvulst", "Hode- og halskreft", "Hudkreft", "Kreft i endokrine kjertler", "Kreft i fordøyelsessystemet", "Kreft i mannlige kjønnsorganer", "Kreft i nyre og urinveier", "Lungekreft", "Lymfom", "Nevroendokrin kreft", "Sarkom", "Øyekreft"],
+          "veiledende_resultater": ["WHO grad 1", "WHO grad 2", "WHO grad 3", "WHO grad 4"],
+          "merknad": "Eksemplene er ikke uttømmende. Tumorgruppespesifikke grader og termer kan avvike; oppgi konkret tumorgruppe når den finnes i teksten."
+        },
+        {
+          "staging_type": "Modifisert NIH criteria",
+          "relevante_forløpstyper": ["Kreft i fordøyelsessystemet"],
+          "veiledende_resultater": ["Svært lav risiko", "Lav risiko", "Intermediær risiko", "Høy risiko"]
+        },
+        {
+          "staging_type": "Ann Arbor",
+          "relevante_forløpstyper": ["Lymfom"],
+          "veiledende_resultater": ["I", "II", "III", "IV", "suffiks A", "suffiks B", "suffiks E", "suffiks X"],
+          "eksempel_sammensatt_resultat": "IIIEBX",
+          "merknad": "Suffikser kan kombineres. Bevar hele det rapporterte stadiet i resultatfeltet."
+        },
+        {
+          "staging_type": "Lugano",
+          "relevante_forløpstyper": ["Lymfom"],
+          "veiledende_resultater": ["I", "II", "III", "IV", "suffiks E", "bulky-modifikator"],
+          "merknad": "Bevar sammensatte stadier og eventuelle modifikatorer slik de er rapportert."
+        },
+        {
+          "staging_type": "Rai",
+          "relevante_forløpstyper": ["Benmargs- og blodkreft"],
+          "veiledende_resultater": ["0", "I", "II", "III", "IV"]
+        },
+        {
+          "staging_type": "Binet",
+          "relevante_forløpstyper": ["Benmargs- og blodkreft"],
+          "veiledende_resultater": ["A", "B", "C"]
+        },
+        {
+          "staging_type": "International Staging System (ISS) for myelomatose",
+          "relevante_forløpstyper": ["Benmargs- og blodkreft"],
+          "veiledende_resultater": ["I", "II", "III"]
+        },
+        {
+          "staging_type": "Revised International Staging System (R-ISS) for myelomatose",
+          "relevante_forløpstyper": ["Benmargs- og blodkreft"],
+          "veiledende_resultater": ["I", "II", "III"]
+        },
+        {
+          "staging_type": "R2-ISS for myelomatose",
+          "relevante_forløpstyper": ["Benmargs- og blodkreft"],
+          "veiledende_resultater": ["I", "II", "III", "IV"]
+        },
+        {
+          "staging_type": "Enneking",
+          "relevante_forløpstyper": ["Sarkom"],
+          "veiledende_resultater": ["IA", "IB", "IIA", "IIB", "III"]
+        },
+        {
+          "staging_type": "AFIP/Miettinen",
+          "relevante_forløpstyper": ["Kreft i fordøyelsessystemet"],
+          "veiledende_resultater": ["Ingen risiko", "Svært lav risiko", "Lav risiko", "Intermediær risiko", "Høy risiko"]
+        },
+        {
+          "staging_type": "Gleason score",
+          "relevante_forløpstyper": ["Kreft i mannlige kjønnsorganer"],
+          "veiledende_resultater": ["Gleason sum 6–10", "3+3=6", "3+4=7", "4+3=7", "4+4=8", "4+5=9", "5+4=9", "5+5=10"],
+          "merknad": "Bevar rapportert mønster og sum, ikke bare den summerte scoren."
+        },
+        {
+          "staging_type": "ISUP grade group",
+          "relevante_forløpstyper": ["Kreft i mannlige kjønnsorganer"],
+          "veiledende_resultater": ["Gruppe 1", "Gruppe 2", "Gruppe 3", "Gruppe 4", "Gruppe 5"]
+        },
+        {
+          "staging_type": "INRGSS",
+          "relevante_forløpstyper": ["Barnekreft"],
+          "veiledende_resultater": ["L1", "L2", "M", "MS"]
+        },
+        {
+          "staging_type": "Annen",
+          "relevante_forløpstyper": ["Barnekreft", "Benmargs- og blodkreft", "Brystkreft", "Gynekologisk kreft", "Hjernesvulst", "Hode- og halskreft", "Hudkreft", "Kreft i endokrine kjertler", "Kreft i fordøyelsessystemet", "Kreft i mannlige kjønnsorganer", "Kreft i nyre og urinveier", "Lungekreft", "Lymfom", "Nevroendokrin kreft", "Sarkom", "Svulst av ukjent opprinnelse / Annen kreft", "Øyekreft"],
+          "veiledende_resultater": [],
+          "merknad": "Bruk fritekst og bevar systemnavn og resultat ordrett når systemet ikke finnes i listen eller ikke kan bestemmes sikkert."
+        }
+      ]
+    }
+  },
   "$defs": {
     "Code": {
       "type": "object",
@@ -79,6 +186,189 @@
             "dn": {
               "enum": ["Ja", "Nei", "Usikker", null]
             }
+          }
+        }
+      ]
+    },
+    "CodeMetodePrimærdiagnose": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Code"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "dn": {
+              "enum": ["Klinisk", "Histologisk", "Patologisk", "Radiologisk", "Annen diagnostikk", null]
+            }
+          }
+        }
+      ]
+    },
+    "CodeTypePrøvemateriale": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Code"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "dn": {
+              "enum": ["Celler", "vev", "spinalvæskeprøve", null]
+            }
+          }
+        }
+      ]
+    },
+    "CodeKliniskT": {
+      "allOf": [
+        { "$ref": "#/$defs/Code" },
+        {
+          "type": "object",
+          "properties": {
+            "dn": { "enum": ["cTx", "cT0", "cTis", "cT1", "cT1mic", "cT1a", "cT1b", "cT1c", "cT2", "cT2a", "cT2b", "cT3", "cT4", "cT4a", "cT4b", "cT4c", "cT4d", null] }
+          }
+        }
+      ]
+    },
+    "CodeKliniskN": {
+      "allOf": [
+        { "$ref": "#/$defs/Code" },
+        {
+          "type": "object",
+          "properties": {
+            "dn": { "enum": ["cNx", "cN0", "cN1", "cN2", "cN2a", "cN2b", "cN3", "cN3a", "cN3b", null] }
+          }
+        }
+      ]
+    },
+    "CodeKliniskM": {
+      "allOf": [
+        { "$ref": "#/$defs/Code" },
+        {
+          "type": "object",
+          "properties": {
+            "dn": { "enum": ["cM0", "cM1", "cM1a", "cM1b", null] }
+          }
+        }
+      ]
+    },
+    "CodePatologiskT": {
+      "allOf": [
+        { "$ref": "#/$defs/Code" },
+        {
+          "type": "object",
+          "properties": {
+            "dn": { "enum": ["pTx", "pT0", "pTis", "pT1", "pT1mic", "pT1a", "pT1b", "pT1c", "pT2", "pT2a", "pT2b", "pT3", "pT4", "pT4a", "pT4b", "pT4c", "pT4d", null] }
+          }
+        }
+      ]
+    },
+    "CodePatologiskN": {
+      "allOf": [
+        { "$ref": "#/$defs/Code" },
+        {
+          "type": "object",
+          "properties": {
+            "dn": { "enum": ["pNx", "pN0", "pN1", "pN2", "pN2a", "pN2b", "pN3", "pN3a", "pN3b", null] }
+          }
+        }
+      ]
+    },
+    "CodePatologiskM": {
+      "allOf": [
+        { "$ref": "#/$defs/Code" },
+        {
+          "type": "object",
+          "properties": {
+            "dn": { "enum": ["pM0", "pM1", "pM1a", "pM1b", null] }
+          }
+        }
+      ]
+    },
+    "CodeAnnenStagingType": {
+      "allOf": [
+        { "$ref": "#/$defs/Code" },
+        {
+          "type": "object",
+          "properties": {
+            "dn": {
+              "enum": [
+                "FIGO stadium",
+                "FNCLCC bløtvev",
+                "WHO-gradering (spesifiser tumorgruppe)",
+                "Modifisert NIH criteria",
+                "Ann Arbor",
+                "Lugano",
+                "Rai",
+                "Binet",
+                "International Staging System (ISS) for myelomatose",
+                "Revised International Staging System (R-ISS) for myelomatose",
+                "R2-ISS for myelomatose",
+                "Enneking",
+                "AFIP/Miettinen",
+                "Gleason score",
+                "ISUP grade group",
+                "INRGSS",
+                "Annen",
+                null
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "CodeUtdanning": {
+      "allOf": [
+        { "$ref": "#/$defs/Code" },
+        {
+          "type": "object",
+          "properties": {
+            "dn": { "enum": ["Ingen utdanning", "Grunnskole", "Videregående", "Universitet/høyskole < 4 år", "Universitet/høyskole >= 4 år", "Ukjent", null] }
+          }
+        }
+      ]
+    },
+    "CodeArbeidsstatus": {
+      "allOf": [
+        { "$ref": "#/$defs/Code" },
+        {
+          "type": "object",
+          "properties": {
+            "dn": { "enum": ["I arbeid", "Ikke i arbeid", "Alderspensjonist", "Under utdanning/studerer", "Ukjent", null] }
+          }
+        }
+      ]
+    },
+    "CodeSamlivsstatus": {
+      "allOf": [
+        { "$ref": "#/$defs/Code" },
+        {
+          "type": "object",
+          "properties": {
+            "dn": { "enum": ["Ugift", "Gift/Registrert partner", "Enke/enkemann/gjenlevende partner", "Skilt", "Separert", "Ukjent", null] }
+          }
+        }
+      ]
+    },
+    "CodeSamlivsform": {
+      "allOf": [
+        { "$ref": "#/$defs/Code" },
+        {
+          "type": "object",
+          "properties": {
+            "dn": { "enum": ["Ikke i parforhold", "Samboer/lever i parforhold", "Parforhold, lever ikke sammen/særbo", "Ukjent", null] }
+          }
+        }
+      ]
+    },
+    "CodeRøykestatus": {
+      "allOf": [
+        { "$ref": "#/$defs/Code" },
+        {
+          "type": "object",
+          "properties": {
+            "dn": { "enum": ["Aldri brukt", "Nåværende bruker", "Tidligere bruker", null] }
           }
         }
       ]
@@ -141,7 +431,7 @@
           "type": "object",
           "properties": {
             "dn": {
-              "enum": ["Biopsi", "Annet", "Bildediagnostikk", "Cytologi", "Fjerning av SN", "Reseksjon", "Ukjent", "PET", null]
+              "enum": ["Biopsi", "Annet", "Bildediagnostikk", "Cytologi", "Fjerning av SN", "Reseksjon", "Ukjent", null]
             }
           }
         }
@@ -186,8 +476,16 @@
           "type": "object",
           "properties": {
             "dn": {
-              "type": ["string", "null"],
-              "description": "Ett eller flere av: Neoadjuvant, Konkomitant, Adjuvant"
+              "enum": [
+                "Neoadjuvant",
+                "Konkomitant",
+                "Adjuvant",
+                "Neoadjuvant + konkomitant",
+                "Neoadjuvant + adjuvant",
+                "Konkomitant + adjuvant",
+                "Neoadjuvant + konkomitant + adjuvant",
+                null
+              ]
             }
           }
         }
@@ -284,7 +582,7 @@
           "type": "object",
           "properties": {
             "dn": {
-              "enum": ["Klinisk undersøkelse", "Bildediagnostikk", "Patologi / Histologi", "Patologi/Histologi", "Biokjemi", "Annet", null]
+              "enum": ["Klinisk undersøkelse", "Bildediagnostikk", "Patologi/Histologi", "Biokjemi", "Annet", null]
             }
           }
         }
@@ -356,6 +654,20 @@
         "kroppsside": {
           "$ref": "#/$defs/CodeKroppsside",
           "description": "Kroppsside ved parede organer eller sidelokaliserte funn."
+        }
+      }
+    },
+    "AnatomiskLokaliseringPrimærdiagnose": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lokalisering": {
+          "$ref": "#/$defs/Code",
+          "description": "Organ/kroppssted for primærtumor."
+        },
+        "kroppsside": {
+          "type": ["string", "null"],
+          "description": "Side for primærtumor ved parede organer, som fritekst i tråd med datamodellen."
         }
       }
     },
@@ -454,7 +766,7 @@
           "description": "Hvordan prøven ble tatt, f.eks. «grovnålsbiopsi», «reseksjon»."
         },
         "type_prøvemateriale": {
-          "$ref": "#/$defs/Code",
+          "$ref": "#/$defs/CodeTypePrøvemateriale",
           "description": "Celler, vev eller spinalvæske."
         },
         "analysenavn": {
@@ -478,6 +790,24 @@
         "ctcae_v5_grad": {
           "$ref": "#/$defs/CodeCTCAEGrad",
           "description": "Grad 0–5. Angi bare grad som er eksplisitt gitt eller tydelig beskrevet."
+        }
+      }
+    },
+    "Funksjonsstatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ecog_grad": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "maximum": 5,
+          "description": "ECOG/WHO funksjonsstatus 0–5."
+        },
+        "cfs_grad": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 9,
+          "description": "Clinical Frailty Scale 1–9."
         }
       }
     },
@@ -510,6 +840,7 @@
         },
         "status": {
           "type": ["string", "null"],
+          "enum": ["vurdert/screenet", "inkludert", "avslått/ikke aktuell", "avsluttet", null],
           "description": "Deltakelsesstatus utledet av verbet i teksten: vurdert/screenet, inkludert, avslått/ikke aktuell eller avsluttet."
         }
       }
@@ -700,6 +1031,10 @@
           },
           "description": "Kontekst: Sykdomsstatus ved kontroll etter behandling.\nSynonymer: kontroll, oppfølging, «ingen tegn til residiv», NED, tumorfri, komplett respons, CR, partiell respons, PR, stabil sykdom, SD, progresjon, PD, residiv, tilbakefall, lokalt residiv, regionalt residiv, biokjemisk residiv, PSA-stigning, nyoppståtte metastaser, RECIST, RANO.\nIkke forveksle med: «PR» kan bety partiell respons eller progesteronreseptor (biomarkør). «Stabil» om allmenntilstand er ikke stabil sykdom."
         },
+        "funksjonsstatus": {
+          "$ref": "#/$defs/Funksjonsstatus",
+          "description": "ECOG/WHO funksjonsstatus 0–5 og Clinical Frailty Scale 1–9 ved kontrollen."
+        },
         "ctcae_scoringer": {
           "type": "array",
           "items": {
@@ -745,17 +1080,67 @@
             "høyde_cm": {
               "$ref": "#/$defs/CodeValue",
               "description": "Kroppshøyde i cm."
+            },
+            "dato_for_vekt_høyde": {
+              "type": ["string", "null"],
+              "format": "date",
+              "description": "Dato vekt/høyde ble målt."
             }
           },
           "description": "Kontekst: Kroppsvekt og høyde målt ved diagnose eller ved oppstart av behandling.\nSynonymer: vekt, kroppsvekt, kg, høyde, cm, BMI, «veier», «er … cm høy», vektnedgang (gir indirekte vekt).\nIkke forveksle med: Vektendring («gått ned 5 kg») er ikke vekt. Ta bare med en absolutt verdi.\nEksempler: «Vekt 78 kg, høyde 180 cm» → vekt 78, høyde 180."
         },
         "sosialt": {
           "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "høyeste_fullførte_utdanningsnivå": {
+              "$ref": "#/$defs/CodeUtdanning"
+            },
+            "arbeidsstatus": {
+              "$ref": "#/$defs/CodeArbeidsstatus"
+            },
+            "samlivsstatus": {
+              "$ref": "#/$defs/CodeSamlivsstatus"
+            },
+            "samlivsform": {
+              "$ref": "#/$defs/CodeSamlivsform"
+            },
+            "ansvar_for_barn_under_18_år": {
+              "$ref": "#/$defs/CodeJaNei"
+            },
+            "ansvar_for_egne_barn_andre_over_18_år": {
+              "$ref": "#/$defs/CodeJaNei"
+            }
+          },
           "description": "Kontekst: Sosial bakgrunn: utdanning, arbeid, samlivsforhold og omsorgsansvar.\nSynonymer: sosialt, sos.: (vanlig overskrift i journal), bor med, bor alene, gift, samboer, enke/enkemann, skilt, særbo, barn, barnebarn, pårørende, jobber som, yrke, ufør, uføretrygdet, sykmeldt, pensjonist, AAP, student, utdannet, fagbrev, høyskole, universitet.\nIkke forveksle med: Pårørende uten omsorgsansvar. «Pensjonist» kan være alderspensjon eller uføretrygd; velg alderspensjonist bare ved alderspensjon.\nEksempler: «Gift, bor sammen med kona. To voksne barn. Jobber som snekker.» → Samlivsstatus: Gift/Registrert partner; Samlivsform: Samboer/lever i parforhold; Arbeidsstatus: I arbeid.\nFelt:\n- Høyeste fullførte utdanningsnivå: Høyeste fullførte utdanning. Fagbrev/yrkesfag regnes som videregående.\n- Arbeidsstatus: Nåværende tilknytning til arbeidslivet. Sykmeldt fra jobb regnes som i arbeid.\n- Samlivsstatus: Sivilstand (juridisk).\n- Samlivsform: Faktisk boforhold/parforhold, uavhengig av sivilstand.\n- Ansvar for barn under 18 år: Om pasienten har daglig omsorgsansvar for barn under 18 år.\n- Ansvar for egne barn/andre over 18 år: Om pasienten har omsorgsansvar for voksne (f.eks. syk ektefelle, voksent barn med funksjonsnedsettelse)."
         },
         "stimulantia": {
           "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "røykestatus": {
+              "$ref": "#/$defs/CodeRøykestatus"
+            },
+            "røyk_samlet_pakkeår": {
+              "type": ["number", "null"],
+              "description": "Antall pakkeår (pakker à 20 per dag × antall år)."
+            },
+            "røykfri_tobakkstatus": {
+              "$ref": "#/$defs/CodeRøykestatus"
+            },
+            "alkoholstatus": {
+              "$ref": "#/$defs/CodeRøykestatus"
+            },
+            "alkohol_typisk_bruk_enheter_i_uken": {
+              "type": ["number", "null"],
+              "description": "Typisk antall alkoholenheter per uke."
+            }
+          },
           "description": "Kontekst: Bruk av tobakk og alkohol, nåværende og tidligere.\nSynonymer: røyk, røyker, røykfri, sigaretter, sig./dag, pakkeår, py, pack-years, snus, snuser, e-sigarett, tobakk, alkohol, alk., drikker, enheter/uke, AE/uke, «moderat forbruk», avholds, abstinent, tidligere storrøyker, sluttet å røyke.\nIkke forveksle med: Passiv røyking. Snus/e-sigarett hører til røykfri tobakk, ikke røykestatus.\nMønstre: Pakkeår kan beregnes fra «20 sig/dag i 30 år» (= 30 pakkeår); oppgi bare beregnet verdi dersom begge tall står i teksten.\nFelt:\n- Røykestatus: Røyking av tobakk (sigaretter, sigar, pipe).\n- Røyk samlet pakkeår: Antall pakkeår (pakker à 20 per dag × antall år).\n- Røykfri tobakkstatus: Snus, skrå, e-sigarett o.l.\n- Alkoholstatus: Bruk av alkohol.\n- Alkohol typisk bruk, enheter i uken: Typisk antall alkoholenheter per uke."
+        },
+        "funksjonsstatus": {
+          "$ref": "#/$defs/Funksjonsstatus",
+          "description": "Allmenntilstand/funksjonsnivå ved diagnose eller behandlingsstart. Synonymer omfatter ECOG, WHO-status, PS, Karnofsky, CFS og Clinical Frailty Scale."
         },
         "primærdiagnose": {
           "type": "object",
@@ -772,13 +1157,26 @@
             "anatomiske_lokaliseringer": {
               "type": "array",
               "items": {
-                "$ref": "#/$defs/AnatomiskLokalisering"
+                "$ref": "#/$defs/AnatomiskLokaliseringPrimærdiagnose"
               },
               "description": "Organ/kroppssted for primærtumor. Side for primærtumor ved parede organer."
             },
             "metode_for_primærdiagnose": {
-              "$ref": "#/$defs/Code",
+              "$ref": "#/$defs/CodeMetodePrimærdiagnose",
               "description": "Sikreste grunnlag for diagnosen."
+            },
+            "dato_tid_for_klinisk_bekreftelse": {
+              "type": ["string", "null"],
+              "format": "date-time",
+              "description": "Dato/tid diagnosen ble bekreftet, typisk dato for PAD eller biopsisvar."
+            },
+            "multifokal_tumor": {
+              "$ref": "#/$defs/CodeJaNei",
+              "description": "Flere tumorfokus i samme organ av samme krefttype."
+            },
+            "multiple_primærtumorer": {
+              "$ref": "#/$defs/CodeJaNei",
+              "description": "To eller flere uavhengige primære kreftsykdommer samtidig."
             },
             "morfologisk_diagnose": {
               "type": ["string", "null"],
@@ -789,7 +1187,60 @@
         },
         "staging": {
           "type": "object",
-          "description": "Kontekst: TNM-klassifikasjon (klinisk og patologisk) for primærtumor, lymfeknuter og fjernmetastaser.\nSynonymer: TNM, stadium, stage, cT, cN, cM, pT, pN, pM, ycT/ypT (etter neoadjuvant behandling), rT (residiv), «T2N1M0», UICC, AJCC.\nIkke forveksle med: ypTNM etter neoadjuvant behandling er ikke primær patologisk TNM; ta det med bare om skjemaet har felt for det. Gleason, ISUP, grad, Ki-67 er ikke TNM.\nMønstre: Sammensatte strenger som «cT3bN1M0» eller «pT2 pN0 (0/12)» skal deles opp i T, N og M.\nFelt:\n- Klinisk TNM: Primærtumor (T): Klinisk T-kategori (fra undersøkelse og bildediagnostikk).\n- Klinisk TNM: Regionale lymfeknuter (N): Klinisk N-kategori.\n- Klinisk TNM: Fjernmetastase (M): Klinisk M-kategori.\n- Klinisk residiv (r): Om klassifikasjonen gjelder residiv (r-prefiks).\n- Patologisk TNM: Primærtumor (T): Patologisk T-kategori fra operasjonspreparat.\n- Patologisk TNM: Regionale lymfeknuter (N): Patologisk N-kategori.\n- Patologisk TNM: Fjernmetastase (M): Patologisk M-kategori.\n- Patologisk residiv (r): Om klassifikasjonen gjelder residiv (r-prefiks).\n- TNM-versjon: Utgave av TNM/AJCC, f.eks. «AJCC v8» eller «UICC 8». Dersom ikke noe er angitt, brukes vanligvis UICC.\n\nAnnen klassifisering: Kontekst: Andre stadie- eller gradsystemer enn TNM.\nSynonymer: FIGO, FNCLCC, Ann Arbor, Lugano, ISS, Gleason, ISUP, WHO-grad, grad 1–3, Binet, Rai.\nIkke forveksle med: CTCAE-grad (bivirkninger) og ECOG (funksjonsstatus).\nFelt:\n- Annen klassifisering av tumorstadie: type: Hvilket klassifikasjonssystem som er brukt.\n- Annen klassifisering av tumorstadie: grad: Resultatet i valgt system, f.eks. «IIB» eller «3»."
+          "additionalProperties": false,
+          "properties": {
+            "klinisk_t": {
+              "$ref": "#/$defs/CodeKliniskT",
+              "description": "Klinisk T-kategori fra undersøkelse og bildediagnostikk."
+            },
+            "klinisk_n": {
+              "$ref": "#/$defs/CodeKliniskN",
+              "description": "Klinisk N-kategori."
+            },
+            "klinisk_m": {
+              "$ref": "#/$defs/CodeKliniskM",
+              "description": "Klinisk M-kategori."
+            },
+            "klinisk_residiv": {
+              "$ref": "#/$defs/CodeJaNei",
+              "description": "Om den kliniske klassifikasjonen gjelder residiv (r-prefiks)."
+            },
+            "patologisk_t": {
+              "$ref": "#/$defs/CodePatologiskT",
+              "description": "Patologisk T-kategori fra operasjonspreparat."
+            },
+            "patologisk_n": {
+              "$ref": "#/$defs/CodePatologiskN",
+              "description": "Patologisk N-kategori."
+            },
+            "patologisk_m": {
+              "$ref": "#/$defs/CodePatologiskM",
+              "description": "Patologisk M-kategori."
+            },
+            "patologisk_residiv": {
+              "$ref": "#/$defs/CodeJaNei",
+              "description": "Om den patologiske klassifikasjonen gjelder residiv (r-prefiks)."
+            },
+            "tnm_versjon": {
+              "type": ["string", "null"],
+              "description": "Utgave av TNM/AJCC, f.eks. AJCC v8 eller UICC 8."
+            },
+            "annen_klassifisering": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "$ref": "#/$defs/CodeAnnenStagingType",
+                  "description": "Hvilket klassifikasjonssystem som er brukt."
+                },
+                "resultat": {
+                  "type": ["string", "null"],
+                  "description": "Resultatet i valgt system, f.eks. IIB eller 3."
+                }
+              }
+            }
+          },
+          "description": "Kontekst: TNM-klassifikasjon (klinisk og patologisk) for primærtumor, lymfeknuter og fjernmetastaser.\nSynonymer: TNM, stadium, stage, cT, cN, cM, pT, pN, pM, ycT/ypT (etter neoadjuvant behandling), rT (residiv), «T2N1M0», UICC, AJCC.\nIkke forveksle med: ypTNM etter neoadjuvant behandling er ikke primær patologisk TNM; ta det med bare om skjemaet har felt for det. Gleason, ISUP, grad, Ki-67 er ikke TNM.\nMønstre: Sammensatte strenger som «cT3bN1M0» eller «pT2 pN0 (0/12)» skal deles opp i T, N og M.\nFelt:\n- Klinisk TNM: Primærtumor (T): Klinisk T-kategori (fra undersøkelse og bildediagnostikk).\n- Klinisk TNM: Regionale lymfeknuter (N): Klinisk N-kategori.\n- Klinisk TNM: Fjernmetastase (M): Klinisk M-kategori.\n- Klinisk residiv (r): Om klassifikasjonen gjelder residiv (r-prefiks).\n- Patologisk TNM: Primærtumor (T): Patologisk T-kategori fra operasjonspreparat.\n- Patologisk TNM: Regionale lymfeknuter (N): Patologisk N-kategori.\n- Patologisk TNM: Fjernmetastase (M): Patologisk M-kategori.\n- Patologisk residiv (r): Om klassifikasjonen gjelder residiv (r-prefiks).\n- TNM-versjon: Utgave av TNM/AJCC, f.eks. «AJCC v8» eller «UICC 8». Dersom ikke noe er angitt, brukes vanligvis UICC.\n\nAnnen klassifisering: Kontekst: Andre stadie- eller gradsystemer enn TNM.\nSynonymer: FIGO, FNCLCC, Ann Arbor, Lugano, ISS, Gleason, ISUP, WHO-grad, grad 1–3, Binet, Rai.\nIkke forveksle med: CTCAE-grad (bivirkninger) og ECOG (funksjonsstatus).\nFelt:\n- Annen klassifisering av tumorstadie: type: Hvilket klassifikasjonssystem som er brukt.\n- Annen klassifisering av tumorstadie: resultat: Resultatet i valgt system, f.eks. «IIB» eller «3»."
         },
         "metastaser": {
           "type": "object",
