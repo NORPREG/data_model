@@ -16,7 +16,8 @@ NORPREG er et nasjonalt kvalitetsregister som dokumenterer stråleterapibehandli
 Den fullstendige dokumentasjonen av datamodellen er tilgjengelig på [Read the Docs](https://norpreg-data-model.readthedocs.io/).
 Mer informasjon om registeret finnes også på https://norpreg.no.
 
-Dokumentasjonen genereres automatisk fra Pydantic-datamodellene ved hjelp av `sphinx-pydantic`.
+Dokumentasjonen genereres automatisk fra Pydantic-datamodellene ved hjelp av `sphinx-pydantic`. Dette skjer i mappen `html_docs`.
+
 
 ## Struktur
 
