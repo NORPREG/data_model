@@ -108,6 +108,8 @@ Ann Arbor/Lugano-resultater kan inneholde flere suffikser samtidig, for eksempel
 «IIIEBX»; registrer hele uttrykket i resultatfeltet og ikke normaliser bort
 suffiksene.
 
+| Kategori | Parameternavn | Eksempel | Verdisett | Type | Beskrivelse |
+|---|---|---|---|---|---|
 | **Metastaser** |  |  |  |  | **Kontekst:** Regionale lymfeknutemetastaser og fjernmetastaser ved diagnose, med lokalisasjon og utredningsmetode. Må sees i sammenheng med TNM-gradering: Med N/M > 0 og uten disse, anta likevel metastase men uten tilleggsinformasjonen som angitt her.<br>**Synonymer:** metastase, met., mets, spredning, lymfeknutemetastase, glandelmetastase, patologiske glandler, «forstørrede lymfeknuter», fjernspredning, skjelettmetastaser, levermetastaser, lungemetastaser, hjernemetastaser, oligometastatisk, SN/sentinel node, schildvaktlymfeknute.<br>**Ikke forveksle med:** Reaktive/uspesifikke lymfeknuter. «Ingen tegn til metastaser» skal gi Nei, ikke tomt felt. |
 | Metastaser | Regional lymfeknutemetastase |  | Ja; Nei | enum | Om det er påvist metastaser i regionale lymfeknuter. |
 | Metastaser | Utredningsmetode regionale lymfeknutemetastaser |  | Biopsi; Annet; Bildediagnostikk; Cytologi; Fjerning av SN; Reseksjon; Ukjent | enum | Hvordan lymfeknutemetastasene er påvist. SN = sentinel node / vaktpostlymfeknute. |
